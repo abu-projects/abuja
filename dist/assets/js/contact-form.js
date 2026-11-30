@@ -7,7 +7,8 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('contact-form');
-        if (!form) return;
+        if (!form || form.dataset.delivery === 'draft') return;
+        const english = document.documentElement.lang === 'en';
         const recaptchaSiteKey = (form.getAttribute('data-recaptcha-site-key') || '').trim();
         const recaptchaAktiv =
             recaptchaSiteKey &&
@@ -71,25 +72,25 @@
             const id = field.id;
 
             if (id === 'vorname' && !value) {
-                showFieldError(field, 'Vorname ist erforderlich');
+                showFieldError(field, english ? 'First name is required.' : 'Vorname ist erforderlich');
                 return false;
             }
             if (id === 'nachname' && !value) {
-                showFieldError(field, 'Nachname ist erforderlich');
+                showFieldError(field, english ? 'Last name is required.' : 'Nachname ist erforderlich');
                 return false;
             }
             if (id === 'email') {
                 if (!value) {
-                    showFieldError(field, 'E-Mail ist erforderlich');
+                    showFieldError(field, english ? 'Email is required.' : 'E-Mail ist erforderlich');
                     return false;
                 }
                 if (!isValidEmail(value)) {
-                    showFieldError(field, 'Bitte gültige E-Mail-Adresse eingeben');
+                    showFieldError(field, english ? 'Please enter a valid email address.' : 'Bitte gültige E-Mail-Adresse eingeben');
                     return false;
                 }
             }
             if (id === 'message' && !value) {
-                showFieldError(field, 'Nachricht ist erforderlich');
+                showFieldError(field, english ? 'Please describe your project.' : 'Nachricht ist erforderlich');
                 return false;
             }
 
@@ -157,7 +158,7 @@
             // Check privacy checkbox
             const privacyBox = document.getElementById('privacy');
             if (!privacyBox.checked) {
-                showStatus('error', 'Bitte stimmen Sie der Datenschutzerklärung zu.');
+                showStatus('error', english ? 'Please agree to the privacy policy.' : 'Bitte stimmen Sie der Datenschutzerklärung zu.');
                 isValid = false;
             }
 
@@ -186,7 +187,7 @@
 
                 if (result.ok && result.data.success) {
                     setButtonState('success');
-                    showStatus('success', result.data.message);
+                    showStatus('success', english ? 'Your enquiry has been sent.' : result.data.message);
                     form.reset();
 
                     // Reset button after 5 seconds
@@ -199,11 +200,11 @@
                     if (result.data && result.data.details) {
                         errorMessage += ' (' + result.data.details + ')';
                     }
-                    showStatus('error', errorMessage);
+                    showStatus('error', english ? 'Your enquiry could not be sent. Please email tanja@marknate.ch.' : errorMessage);
                 }
             } catch (_) {
                 setButtonState('default');
-                showStatus('error', 'Verbindungsfehler. Bitte versuchen Sie es erneut oder schreiben Sie an tanja@marknate.ch.');
+                showStatus('error', english ? 'Please try again or email tanja@marknate.ch.' : 'Verbindungsfehler. Bitte versuchen Sie es erneut oder schreiben Sie an tanja@marknate.ch.');
             }
         });
 
