@@ -24,7 +24,14 @@
     <meta property="og:image" content="https://marknate.ch/assets/imgs/work/rail-screen.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="fav.png" />
-    <link rel="stylesheet" href="assets/css/studio.css" />
+    <link rel="stylesheet" href="assets/css/studio.css?v=2" />
+    <link rel="stylesheet" href="/src/ui/experience.css" />
+    <link rel="stylesheet" href="/src/ui/devices.css" />
+    <link rel="stylesheet" href="/src/ui/editorial.css" />
+    <link rel="stylesheet" href="/src/ui/toolkit.css" />
+    <link rel="stylesheet" href="/src/ui/contact.css" />
+    <link rel="stylesheet" href="/src/ui/process.css" />
+    <link rel="stylesheet" href="/src/ui/faq.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,10 +53,10 @@
         }
       }
     </script>
-    <script defer src="assets/js/studio.js"></script>
-    <script defer src="assets/js/contact-form.js?v=20261130"></script>
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body id="top">
+    <noscript><style>.mobile-nav { display: grid; padding-block: 1rem; }.menu-toggle { display: none; }</style></noscript>
     <a class="skip" href="#inhalt">Skip to content</a>
     <header class="site-head">
       <div class="wrap bar">
@@ -61,7 +68,7 @@
           ><a href="#team">Team</a>
         </nav>
         <div class="nav-end">
-          <a class="pill small" href="#kontakt">Talk about your project</a>
+          <a class="pill small" href="#kontakt">Start an enquiry</a>
           <a class="lang" lang="de" hreflang="de-CH" aria-label="Deutsch" href="index.html">DE</a>
           <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">
             Menu
@@ -70,54 +77,116 @@
       </div>
       <nav id="mobile-nav" class="wrap mobile-nav" aria-label="Mobile navigation">
         <a href="#projekte">Projects</a><a href="#schwerpunkte">Services</a><a href="#ablauf">Process</a
-        ><a href="#team">Team</a><a href="#kontakt">Talk about your project</a>
+        ><a href="#team">Team</a><a href="#kontakt">Start an enquiry</a>
       </nav>
     </header>
     <main id="inhalt">
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
-            <p class="kicker">Tanja Jans × Abu Designs</p>
+            <p class="kicker">Strategy. Design. Development.</p>
             <h1>Marketing,<br />Websites <span>and apps.</span></h1>
             <p class="lead">
               We bring your business online. Tanja works with you on the message. Abu designs and builds the
               website, shop or app that puts it to work.
             </p>
             <div class="actions">
-              <a class="pill" href="#kontakt">Talk about your project</a
-              ><a class="sub-link" href="#projekte">Explore our work</a>
+              <a class="pill" href="#kontakt">Start an enquiry</a
+              ><a class="sub-link" href="#projekte">See our work</a>
             </div>
           </div>
-          <a class="feature" href="#rail" aria-label="View the RAIL Cycles project">
-            <img src="assets/imgs/work/rail-workshop.webp" alt="" class="feature-bg" fetchpriority="high" />
-            <span class="device laptop"
-              ><img src="assets/imgs/work/rail-screen.webp" alt="" fetchpriority="high"
-            /></span>
-            <span class="feature-caption"><b>RAIL Cycles</b><span>From workshop to website</span></span>
-          </a>
+<div class="hero-art" data-device-carousel role="region" aria-roledescription="carousel" aria-label="Selected projects"><div class="device-slides"><div class="device-slide is-current" data-project="shuttle"><div class="device-pair" aria-hidden="true"><div class="hardware macbook"><div class="hardware-screen"><img src="assets/imgs/work/transpara-desktop.webp" alt="" fetchpriority="high" /></div><img class="hardware-frame" src="assets/imgs/devices/macbook-pro.webp" width="4256" height="2834" alt="" fetchpriority="high" /></div><div class="hardware iphone"><div class="hardware-screen"><img src="assets/imgs/work/transpara-booking.webp" alt="" fetchpriority="high" /></div><img class="hardware-frame" src="assets/imgs/devices/iphone-pro.png" width="1406" height="2822" alt="" fetchpriority="high" /></div></div></div></div><div class="device-carousel-footer"><div><span class="showcase-label">Designed & built together</span><span class="showcase-project">TransPARA</span></div></div></div>
         </div>
-      </section>
-      <section class="wrap section" id="projekte">
+<div class="wrap hero-foot"><span>Steinhausen, Switzerland</span><a href="#fuer-wen">Scroll to explore<span class="scroll-mark" aria-hidden="true"></span></a></div></section>
+<section class="audience wrap" id="fuer-wen">
+<p class="kicker">For your business</p>
+<h2>Websites and apps for small businesses in Switzerland.</h2>
+<p>A clear message. Thoughtful design. Technology that works every day.</p>
+</section>
+<section class="service-section" id="schwerpunkte">
+<div class="wrap service-layout">
+<div class="service-copy">
+<div class="section-heading">
+<p class="kicker">What we do</p>
+<h2 class="editorial-heading">Give your business<br /><span class="title-accent">a place online.</span></h2>
+<p>Start with one service or work with us all the way from the first idea to launch.</p>
+</div>
+<div class="services">
+<article data-service="brand" id="service-brand">
+<span class="service-label">Marketing &amp; branding</span>
+<h3>Marketing &amp; branding</h3>
+<p>We work out who you want to reach and what makes your business different. The result is a clear message and an identity people recognise.</p>
+<p class="examples">Positioning · Brand messaging · Visual identity</p>
+</article>
+<article data-service="web" id="service-web">
+<span class="service-label">Websites &amp; online shops</span>
+<h3>Websites &amp; online shops</h3>
+<p>From a landing page to a shop with payments and shipping. Fast, easy to use on mobile and built so you can manage your content yourself.</p>
+<p class="examples">Business websites · WordPress · E-commerce</p>
+</article>
+<article data-service="app" id="service-app">
+<span class="service-label">Apps &amp; customer portals</span>
+<h3>Apps &amp; customer portals</h3>
+<p>Booking systems, customer portals and apps for iOS and Android. We build what your team and customers need in their everyday work.</p>
+<p class="examples">Booking systems · Customer portals · Mobile apps</p>
+</article>
+<article data-service="design" id="service-design">
+<span class="service-label">Design &amp; prototypes</span>
+<h3>Design &amp; prototypes</h3>
+<p>See your idea before it is built: as a clickable prototype you can try out and refine.</p>
+<p class="examples">User journeys · Interface design · Prototypes</p>
+</article>
+<article data-service="connect" id="service-connect">
+<span class="service-label">Integrations &amp; automation</span>
+<h3>Integrations &amp; automation</h3>
+<p>Orders, appointments and data arrive where your team needs them. Without copying and pasting between systems.</p>
+<p class="examples">Integrations · Data flows · Automation</p>
+</article>
+</div>
+<div class="service-controls" aria-label="Choose a service">
+<button type="button" data-service-index="0" aria-label="Marketing &amp; branding" aria-pressed="true">
+<span>
+</span>
+</button>
+<button type="button" data-service-index="1" aria-label="Websites &amp; online shops" aria-pressed="false">
+<span>
+</span>
+</button>
+<button type="button" data-service-index="2" aria-label="Apps &amp; customer portals" aria-pressed="false">
+<span>
+</span>
+</button>
+<button type="button" data-service-index="3" aria-label="Design &amp; prototypes" aria-pressed="false">
+<span>
+</span>
+</button>
+<button type="button" data-service-index="4" aria-label="Integrations &amp; automation" aria-pressed="false">
+<span>
+</span>
+</button>
+<span class="service-count" aria-hidden="true">01 / 05</span>
+</div>
+</div>
+<div class="service-space" aria-hidden="true"><div class="service-device-preview"><div class="device-pair" aria-hidden="true"><div class="hardware macbook"><div class="hardware-screen"><img src="assets/imgs/work/transpara-desktop.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/macbook-pro.webp" width="4256" height="2834" alt="" loading="lazy" /></div><div class="hardware iphone"><div class="hardware-screen"><img src="assets/imgs/work/transpara-booking.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/iphone-pro.png" width="1406" height="2822" alt="" loading="lazy" /></div></div></div>
+<span class="scene-caption">An idea becomes your digital product.</span>
+</div>
+</div>
+</section>
+      <section class="section work-section" id="projekte"><div class="wrap">
         <div class="section-heading">
           <p class="kicker">Selected work</p>
-          <h2>Projects we built together.</h2>
+          <h2 class="editorial-heading">Projects we built <span class="title-accent">together.</span></h2>
         </div>
         <div class="projects">
-          <article class="project" id="rail">
-            <div class="mock rail">
-              <span class="device laptop"
-                ><img src="assets/imgs/work/rail-screen.webp" alt="RAIL Cycles home page" loading="lazy"
-              /></span>
-            </div>
+          <article class="project" id="rail"><div class="project-copy">
             <span class="meta">Framebuilding · Central Switzerland</span>
             <h3>RAIL Cycles</h3>
             <p>
               Sam builds steel bicycle frames by hand. His bilingual website introduces the four models and
               the workshop where he makes them.
             </p>
-            <a class="inline-link" href="https://railcycles.ch/">Visit website</a>
             <details class="story">
-              <summary>View project</summary>
+              <summary>View case study</summary>
               <h4>Handcrafted bikes from central Switzerland</h4>
               <p>
                 Each model page pairs close-up photography with frame details. Riders can explore the
@@ -129,27 +198,17 @@
                 loading="lazy"
               />
             </details>
-          </article>
-          <article class="project" id="physio">
-            <div class="mock physio">
-              <span class="device laptop"
-                ><img
-                  src="assets/imgs/work/physio-screen.webp"
-                  alt="Evi Winkler’s practice home page"
-                  loading="lazy" /></span
-              ><span class="phone"
-                ><img src="assets/imgs/work/physio-mobile.webp" alt="" loading="lazy"
-              /></span>
-            </div>
+            <a class="inline-link" href="https://railcycles.ch/">Visit website</a>
+          </div><div class="mock rail"><div class="device-pair laptop-only" aria-hidden="true"><div class="hardware macbook"><div class="hardware-screen"><img src="assets/imgs/work/rail-screen.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/macbook-pro.webp" width="4256" height="2834" alt="" loading="lazy" /></div></div></div></article>
+          <article class="project" id="physio"><div class="project-copy">
             <span class="meta">Practice · Sankt Wolfgang</span>
             <h3>Physio, Beckenboden &amp; Yoga</h3>
             <p>
               Evi Winkler’s practice brings physiotherapy, pelvic health and yoga together. We organised the
               services so first-time patients can find their way around.
             </p>
-            <a class="inline-link" href="https://physio-beckenboden-yoga.de/">Visit website</a>
             <details class="story">
-              <summary>View project</summary>
+              <summary>View case study</summary>
               <h4>From a first visit to the right service</h4>
               <p>
                 Each service has its own entry point. Practice photography gives visitors a sense of the
@@ -161,96 +220,47 @@
                 loading="lazy"
               />
             </details>
-          </article>
-          <article class="project" id="shuttle">
-            <div class="mock shuttle">
-              <span class="phone"
-                ><img
-                  src="assets/imgs/work/transpara-screen.webp"
-                  alt="TransPARA mobile project preview"
-                  loading="lazy" /></span
-              ><span class="phone"
-                ><img src="assets/imgs/work/transpara-booking.webp" alt="Booking view" loading="lazy"
-              /></span>
-            </div>
-            <span class="meta">Shuttle · Tenerife</span>
+            <a class="inline-link" href="https://physio-beckenboden-yoga.de/">Visit website</a>
+          </div><div class="mock physio"><div class="device-pair" aria-hidden="true"><div class="hardware macbook"><div class="hardware-screen"><img src="assets/imgs/work/physio-screen.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/macbook-pro.webp" width="4256" height="2834" alt="" loading="lazy" /></div><div class="hardware iphone"><div class="hardware-screen"><img src="assets/imgs/work/physio-mobile.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/iphone-pro.png" width="1406" height="2822" alt="" loading="lazy" /></div></div></div></article>
+          <article class="project" id="shuttle"><div class="project-copy">
+            <span class="meta">Website &amp; shuttle booking</span>
             <h3>TransPARA</h3>
             <p>
-              This Swiss operator takes paragliders to launch sites in Tenerife. We designed the website and
-              the booking flow for its shuttle service.
+              A shuttle booking website for Tenerife. Travellers choose a date and book a seat or an exclusive
+              ride.
             </p>
-            <a class="inline-link" href="https://marknate-ch.github.io/transpara/v3/#booking">Open demo</a>
             <details class="story">
-              <summary>View project</summary>
-              <h4>Shuttle booking in Tenerife</h4>
+              <summary>View case study</summary>
+              <h4>From the home page to booking</h4>
               <p>
-                Pilots choose a date, then individual seats or an exclusive ride for their group. The public
-                demo illustrates the experience with sample data.
+                The home page leads into booking, where you can check available dates and choose individual
+                seats or the whole vehicle.
               </p>
-              <img
-                src="assets/imgs/work/transpara-booking.webp"
-                alt="Shuttle booking in Tenerife"
-                loading="lazy"
-              />
+              <div class="story-screens">
+                <img
+                  src="assets/imgs/work/transpara-desktop.webp"
+                  width="1440"
+                  height="850"
+                  loading="lazy"
+                  alt="TransPARA desktop home page with navigation and a paraglider over Tenerife"
+                /><img
+                  src="assets/imgs/work/transpara-booking.webp"
+                  width="390"
+                  height="760"
+                  loading="lazy"
+                  alt="Mobile booking with seat selection and calendar"
+                />
+              </div>
             </details>
-          </article>
+            <a class="inline-link" href="https://marknate-ch.github.io/transpara/v3/">View demo</a>
+          </div><div class="mock shuttle"><div class="device-pair" aria-hidden="true"><div class="hardware macbook"><div class="hardware-screen"><img src="assets/imgs/work/transpara-desktop.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/macbook-pro.webp" width="4256" height="2834" alt="" loading="lazy" /></div><div class="hardware iphone"><div class="hardware-screen"><img src="assets/imgs/work/transpara-booking.webp" alt="" loading="lazy" /></div><img class="hardware-frame" src="assets/imgs/devices/iphone-pro.png" width="1406" height="2822" alt="" loading="lazy" /></div></div></div></article>
         </div>
-      </section>
-      <section class="dark section" id="schwerpunkte">
-        <div class="wrap split">
-          <div class="split-intro">
-            <p class="kicker">Services</p>
-            <h2>What we can build for you.</h2>
-            <p>Start with one service or work with us from the first strategy session through launch.</p>
-          </div>
-          <div class="services">
-            <article>
-              <h3>Marketing & branding</h3>
-              <p>
-                We work out who you want to reach, what makes your offer distinctive and how to talk about it.
-              </p>
-            </article>
-            <article>
-              <h3>Websites & WordPress</h3>
-              <p>
-                From a single landing page to a company website. With WordPress, your team can update the copy
-                and images after launch.
-              </p>
-            </article>
-            <article>
-              <h3>E-commerce</h3>
-              <p>
-                We design product pages and checkout, then connect the shop to the payment and shipping
-                services you use.
-              </p>
-            </article>
-            <article>
-              <h3>UX/UI design</h3>
-              <p>
-                We map the content and user journeys, then turn the interface into a clickable prototype you
-                can try.
-              </p>
-            </article>
-            <article>
-              <h3>Web & mobile apps</h3>
-              <p>
-                Booking systems, customer portals and apps for iOS and Android, built around what your users
-                need to do.
-              </p>
-            </article>
-            <article>
-              <h3>Integrations & automation</h3>
-              <p>
-                We connect existing systems so orders, data and notifications reach the people who need them.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="wrap section">
+      </div></section>
+
+<div class="content-surface">      <section class="wrap section">
         <div class="section-heading">
           <p class="kicker">Abu Designs</p>
-          <h2>More from the Abu Designs portfolio.</h2>
+          <h2 class="editorial-heading">More from the Abu Designs <span class="title-accent">portfolio.</span></h2>
         </div>
         <div class="more-grid">
           <figure>
@@ -286,151 +296,139 @@
           >Explore the Abu Designs portfolio</a
         >
       </section>
-      <section class="soft section" id="ablauf">
-        <div class="wrap split">
-          <div class="split-intro">
-            <p class="kicker">Process</p>
-            <h2>From first idea to launch.</h2>
-            <p>The tools depend on the project. For prototypes, websites and apps, our toolkit includes</p>
-            <div class="tools">Figma · WordPress · React · Next.js · Flutter · PostgreSQL</div>
+      <section class="soft section process-section" id="ablauf" aria-labelledby="process-heading">
+        <!-- marknate:process -->
+      </section>
+<section class="wrap section tech-section toolkit-section" id="technik" aria-labelledby="toolkit-heading">
+        <div class="toolkit-intro">
+          <p class="kicker editorial-kicker">Technology</p>
+          <h2 class="editorial-heading" id="toolkit-heading">What we <span class="title-accent">build with.</span></h2>
+          <p>We choose the tools to suit your project. You get something you can manage yourself and grow when you need to.</p>
+        </div>
+        <!-- marknate:toolkit -->
+      </section>      <section id="team" class="section team-section">
+        <div class="wrap team-layout">
+          <div class="team-intro">
+            <p class="kicker editorial-kicker">Marknate</p>
+            <h2>Our <span class="title-accent">team.</span></h2>
+            <p>You work directly with both of us. We plan content, design and technology together from the start.</p>
+            <div class="team-signature"><span><svg class="editorial-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M15 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg></span><p>Strategy · Design · Development</p></div>
           </div>
-          <ol class="steps">
-            <li>
-              <h3>Meet</h3>
-              <p>Tell Tanja about your business, your audience and what you want to achieve.</p>
-            </li>
-            <li>
-              <h3>Agree on the scope</h3>
-              <p>Together we agree on features, content, cost and milestones.</p>
-            </li>
-            <li>
-              <h3>Design and build</h3>
-              <p>Try the early designs and prototypes. Your feedback shapes what we build.</p>
-            </li>
-            <li>
-              <h3>Test and launch</h3>
-              <p>We test the main journeys and walk you through running the finished product.</p>
-            </li>
-          </ol>
+          <div class="people">
+          <article class="person-card" aria-labelledby="person-tanja">
+            <div class="person-portrait person-portrait--tanja"><img src="assets/imgs/hero.jpg" alt="Tanja Jans" loading="lazy" width="1280" height="1600" /></div>
+            <div class="person-content">
+              <span class="person-role"><svg class="editorial-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-4 0h4v4"/></svg>Strategy &amp; communication</span>
+              <h3 id="person-tanja">Tanja Jans</h3>
+              <p>Tanja is your first point of contact. She works with you on positioning, messaging and project scope.</p>
+              <a class="person-link" href="https://www.linkedin.com/in/tanja-jans-0a991395/"><span class="linkedin-mark" aria-hidden="true">in</span>LinkedIn · Tanja</a>
+            </div>
+          </article>
+          <article class="person-card" aria-labelledby="person-abu">
+            <div class="person-portrait person-portrait--abu"><img src="assets/imgs/team/abu.jpg" alt="Abu Designs" loading="lazy" width="768" height="1344" /></div>
+            <div class="person-content">
+              <span class="person-role"><svg class="editorial-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 21h22m-15-4-1 4m10-4 1 4"/></svg>UX/UI &amp; development</span>
+              <h3 id="person-abu">Abu Designs</h3>
+              <p>Abu translates the brief into user journeys and interfaces, then leads development.</p>
+              <a class="person-link" href="https://www.linkedin.com/in/aboelkheir-mohamed/"><span class="linkedin-mark" aria-hidden="true">in</span>LinkedIn · Abu</a>
+            </div>
+          </article>
+          </div>
         </div>
       </section>
-      <section id="team" class="wrap section split">
-        <div class="split-intro">
-          <p class="kicker">Marknate</p>
-          <h2>Your project team.</h2>
-          <p>
-            You work directly with both of us. We plan content, design and technology together from the start.
-          </p>
-        </div>
-        <div class="people">
-          <article>
-            <span class="meta">Strategy & communication</span>
-            <h3>Tanja Jans</h3>
-            <p>
-              Tanja is your first point of contact. She works with you on positioning, messaging and project
-              scope.
-            </p>
-            <a href="https://www.linkedin.com/in/tanja-jans-0a991395/">LinkedIn · Tanja</a>
-          </article>
-          <article>
-            <span class="meta">UX/UI &amp; development</span>
-            <h3>Abu Designs</h3>
-            <p>Abu translates the brief into user journeys and interfaces, then leads development.</p>
-            <a href="https://www.linkedin.com/in/aboelkheir-mohamed/">LinkedIn · Abu</a>
-          </article>
-        </div>
-      </section>
-      <section class="wrap section split questions" id="fragen">
-        <div>
-          <p class="kicker">FAQ</p>
-          <h2>Before we start.</h2>
-        </div>
-        <div>
-          <details>
-            <summary>Can I start with one service?</summary>
+      <section class="section questions faq-section" id="fragen" aria-labelledby="faq-heading">
+        <div class="wrap faq-layout">
+          <div class="faq-intro">
+            <p class="kicker">FAQ</p>
+            <h2 id="faq-heading" class="editorial-heading">Before we <span class="title-accent">start.</span></h2>
+            <p class="faq-description">The key questions before your project starts, clearly answered.</p>
+            <ul class="faq-assurances"><li><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v6a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="4" height="8" rx="2"/><rect x="18" y="11" width="4" height="8" rx="2"/></svg></span><span>Personal support</span></li><li><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></span><span>Clear steps</span></li><li><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></svg></span><span>Guidance from the start</span></li></ul>
+          </div>
+          <div class="faq-list">
+            <details open>
+            <summary><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></span><span class="faq-question">Can I start with one service?</span></summary>
             <p>Yes. We can start with a consultation, a prototype or one specific feature.</p>
-          </details>
-          <details>
-            <summary>Can you rework my current website?</summary>
+          </details><details>
+            <summary><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="1.5"/><path d="M2 21h20l-2-4H4Z"/></svg></span><span class="faq-question">Can you rework my current website?</span></summary>
             <p>We review what already works and agree on the pages or journeys you want to improve.</p>
-          </details>
-          <details>
-            <summary>Can I update content myself?</summary>
+          </details><details>
+            <summary><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5Zm-2 2 5 5"/></svg></span><span class="faq-question">Can I update content myself?</span></summary>
             <p>
               With WordPress we show you how to edit text, images and pages. For other systems we agree on
               editing needs up front.
             </p>
-          </details>
-          <details>
-            <summary>What will my project cost and how long will it take?</summary>
+          </details><details>
+            <summary><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h5"/></svg></span><span class="faq-question">What will my project cost and how long will it take?</span></summary>
             <p>Once the scope is clear, we send you a proposal with costs, milestones and a timeline.</p>
-          </details>
-          <details>
-            <summary>Can you help after launch?</summary>
+          </details><details>
+            <summary><span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m6 6 3 3m6 6 3 3M6 18l3-3m6-6 3-3"/></svg></span><span class="faq-question">Can you help after launch?</span></summary>
             <p>Yes. We can agree on maintenance, support and future improvements to match your needs.</p>
           </details>
+          </div>
         </div>
       </section>
-      <section class="contact section" id="kontakt">
-        <div class="wrap split">
+      <section class="contact section contact-redesign" id="kontakt" aria-labelledby="contact-heading">
+        <div class="wrap contact-layout">
           <div class="split-intro">
-            <p class="kicker">Contact</p>
-            <h2>Tell us about your project.</h2>
+            <p class="kicker editorial-kicker">Contact</p>
+            <h2 class="editorial-heading" id="contact-heading">Tell us about your <span class="title-accent">project.</span></h2>
             <p>A few lines about your business and what you have in mind are enough to get started.</p>
           </div>
-          <div>
-            <h3>Tanja Jans</h3>
+          <article class="contact-person" aria-labelledby="contact-person-heading">
+            <div class="contact-profile">
+              <img src="assets/imgs/hero.jpg" alt="Tanja Jans" width="1280" height="1600" loading="lazy" decoding="async" />
+              <div><h3 id="contact-person-heading">Tanja Jans</h3><p class="contact-role"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span>Strategy &amp; communication</span></p></div>
+            </div>
             <address>
-              <a class="pill" href="https://wa.me/41788129500">Message Tanja on WhatsApp</a>
+              <a class="pill contact-whatsapp" href="https://wa.me/41788129500"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.4 7.9L3 21l1.6-4.6A9 9 0 1 1 21 11.5Z"/><path d="m8 7 2 3-1 1a8 8 0 0 0 4 4l1-1 3 2"/></svg><span>Message Tanja on WhatsApp</span></a>
               <div class="contact-links">
-                <a href="tel:+41788129500">+41 78 812 95 00</a
-                ><a href="mailto:tanja@marknate.ch">tanja@marknate.ch</a>
+                <a href="tel:+41788129500"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 3 5-3 2a14 14 0 0 0 6 6l2-3 5 3v3a2 2 0 0 1-2 2C9 20 4 15 3 5a2 2 0 0 1 2-2Z"/></svg><span>+41 78 812 95 00</span></a>
+                <a href="mailto:tanja@marknate.ch"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>tanja@marknate.ch</span></a>
               </div>
+              <a class="contact-booking" href="https://calendly.com/janstanja1/30min"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span>Book a call with Tanja</span></a>
             </address>
-            <a href="https://calendly.com/janstanja1/30min">Book a call with Tanja</a>
-            <p class="contact-links">
-              Contact Abu directly <a href="https://wa.me/201062140214">WhatsApp</a>
-              <a href="https://www.linkedin.com/in/aboelkheir-mohamed/">LinkedIn</a>
-            </p>
-            <details id="anfrage">
-              <summary>Project enquiry by email</summary>
-              <form
-                id="contact-form"
-                action="/submit"
-                method="post"
-                data-recaptcha-site-key="6Ldk0HAsAAAAAOXJ7xYVmN080TEA9y0ZpcjRuixb"
+          </article>
+          <form
+            id="contact-form"
+            aria-labelledby="contact-form-heading"
+            action="/submit"
+            method="post"
+            data-recipient="tanja@marknate.ch"
+            data-recaptcha-site-key="6Ldk0HAsAAAAAOXJ7xYVmN080TEA9y0ZpcjRuixb"
+          >
+            <header class="contact-form-heading">
+              <span class="contact-icon-tile"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+              <div><h3 id="contact-form-heading">Project enquiry</h3><p>Tell us a little about what you have in mind.</p></div>
+            </header>
+            <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+            <div>
+              <label for="name">Your name</label><input required id="name" name="name" autocomplete="name" />
+            </div>
+            <div>
+              <label for="email">Email</label
+              ><input required type="email" id="email" name="email" autocomplete="email" />
+            </div><div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" /></div><div><label for="interest">What do you have in mind?</label><select id="interest" name="interest"><option value="">Choose an option (optional)</option><option>New website</option><option>Online shop</option><option>App</option><option>Marketing &amp; branding</option><option>I am not sure yet</option></select></div>
+            <div>
+              <label for="message">Your message</label
+              ><textarea required minlength="10" id="message" name="message" rows="4" placeholder="What would you like to achieve?"></textarea>
+            </div>
+            <div class="consent">
+              <input required type="checkbox" id="privacy" name="privacy" value="yes" /><label for="privacy"
+                >I agree to the <a data-legal href="#datenschutz-modal">Privacy Policy</a>.</label
               >
-                <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
-                <div>
-                  <label for="vorname">First name</label
-                  ><input required id="vorname" name="vorname" autocomplete="given-name" />
-                </div>
-                <div>
-                  <label for="nachname">Last name</label
-                  ><input required id="nachname" name="nachname" autocomplete="family-name" />
-                </div>
-                <div>
-                  <label for="email">Email</label
-                  ><input required type="email" id="email" name="email" autocomplete="email" />
-                </div>
-                <div>
-                  <label for="message">Your project</label
-                  ><textarea required minlength="10" id="message" name="message" rows="4"></textarea>
-                </div>
-                <label
-                  ><input required type="checkbox" id="privacy" name="privacy" value="yes" /> I agree to the
-                  <a href="#datenschutz-modal">privacy policy</a>.</label
-                >
-                <button class="pill" type="submit">
-                  <span class="btn-text">Send enquiry</span><span class="btn-loader hidden">Sending…</span
-                  ><span class="btn-success hidden">Sent</span>
-                </button>
-                <div id="form-status" class="hidden" role="status"></div>
-              </form>
-            </details>
-          </div>
+            </div>
+            <p id="delivery-note">
+              You will open a draft in your email app, where you can review it and send it to Tanja.
+            </p>
+            <button type="submit" class="pill" aria-describedby="delivery-note" disabled>
+              Open email draft
+            </button>
+            <noscript><a href="mailto:tanja@marknate.ch">Email Tanja</a></noscript>
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
+</div>
     </main>
     <footer>
       <div class="wrap">
@@ -439,9 +437,17 @@
             ><img src="assets/imgs/logo.png" alt="Marknate" width="425" height="112" /></a
           ><span>© 2026 Marknate · Tanja Jans GmbH · Steinhausen, CH</span>
         </div>
-        <div class="legal">
-          <details id="impressum-modal">
-            <summary>Imprint</summary>
+        <nav class="legal" aria-label="Legal">
+          <a href="#impressum-modal" data-legal>Legal Notice</a>
+          <a href="#datenschutz-modal" data-legal>Privacy Policy</a>
+          <a href="#agb-modal" data-legal>Terms &amp; Conditions</a>
+        </nav>
+        <dialog class="legal-dialog" id="impressum-modal" aria-labelledby="impressum-modal-title">
+          <header>
+            <h2 id="impressum-modal-title">Legal Notice</h2>
+            <button type="button" class="dialog-close" autofocus>Close</button>
+          </header>
+          <div class="legal-copy" tabindex="0">
             <div>
               <div>
                 <h3>Contact Address</h3>
@@ -473,9 +479,14 @@
                 </p>
               </div>
             </div>
-          </details>
-          <details id="datenschutz-modal">
-            <summary>Privacy Policy</summary>
+          </div>
+        </dialog>
+        <dialog class="legal-dialog" id="datenschutz-modal" aria-labelledby="datenschutz-modal-title">
+          <header>
+            <h2 id="datenschutz-modal-title">Privacy Policy</h2>
+            <button type="button" class="dialog-close" autofocus>Close</button>
+          </header>
+          <div class="legal-copy" tabindex="0">
             <div>
               <p>
                 <strong>1. General</strong><br />
@@ -516,9 +527,14 @@
 
               <p>As of: February 2026. Subject to change.</p>
             </div>
-          </details>
-          <details id="agb-modal">
-            <summary>Terms and Conditions</summary>
+          </div>
+        </dialog>
+        <dialog class="legal-dialog" id="agb-modal" aria-labelledby="agb-modal-title">
+          <header>
+            <h2 id="agb-modal-title">Terms &amp; Conditions</h2>
+            <button type="button" class="dialog-close" autofocus>Close</button>
+          </header>
+          <div class="legal-copy" tabindex="0">
             <div>
               <p>
                 <strong>1. Scope of Application</strong><br />
@@ -557,8 +573,8 @@
                 Swiss law shall apply. The place of jurisdiction is the registered office of Tanja Jans GmbH.
               </p>
             </div>
-          </details>
-        </div>
+          </div>
+        </dialog>
       </div>
     </footer>
   </body>

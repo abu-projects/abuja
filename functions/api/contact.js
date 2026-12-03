@@ -23,8 +23,11 @@ export async function onRequestPost(context) {
 
         const vorname = (formData.get('vorname') || '').trim();
         const nachname = (formData.get('nachname') || '').trim();
+        const name = (formData.get('name') || '').trim();
         const email = (formData.get('email') || '').trim();
         const message = (formData.get('message') || '').trim();
+        const company = String(formData.get('company') || '').trim().slice(0, 200);
+        const interest = String(formData.get('interest') || '').trim().slice(0, 120);
         const privacy = (formData.get('privacy') || '').trim();
         const honeypot = (formData.get('website') || '').trim();
 
@@ -39,8 +42,8 @@ export async function onRequestPost(context) {
 
         // ── Validation ──────────────────────────────────────────────
         const errors = [];
-        if (!vorname) errors.push('Bitte geben Sie Ihren Vornamen ein.');
-        if (!nachname) errors.push('Bitte geben Sie Ihren Nachnamen ein.');
+        if (!name && !vorname) errors.push('Bitte geben Sie Ihren Vornamen ein.');
+        if (!name && !nachname) errors.push('Bitte geben Sie Ihren Nachnamen ein.');
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             errors.push('Bitte geben Sie eine gültige E-Mail-Adresse ein.');
         }
@@ -76,7 +79,7 @@ export async function onRequestPost(context) {
         // Use your verified domain sender, or fallback to your domain
         const fromEmail = context.env?.MAIL_FROM || 'tanja@marknate.ch';
         const fromName = 'Marknate Website';
-        const fullName = `${vorname} ${nachname}`;
+        const fullName = name || `${vorname} ${nachname}`;
         const date = new Date().toLocaleString('de-CH');
         const ip =
             context.request.headers.get('cf-connecting-ip') ||
@@ -90,6 +93,8 @@ export async function onRequestPost(context) {
             '',
             `Name: ${fullName}`,
             `E-Mail: ${email}`,
+            `Firma: ${company || '—'}`,
+            `Thema: ${interest || '—'}`,
             '',
             'Nachricht:',
             message,
@@ -107,6 +112,8 @@ export async function onRequestPost(context) {
   <h2>Neue Kontaktanfrage</h2>
   <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
   <p><strong>E-Mail:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+  <p><strong>Firma:</strong> ${escapeHtml(company || '—')}</p>
+  <p><strong>Thema:</strong> ${escapeHtml(interest || '—')}</p>
   <p><strong>Nachricht:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
   <hr>
   <p><small>Gesendet am: ${escapeHtml(date)} | Datenschutz akzeptiert: Ja | IP: ${escapeHtml(ip)}</small></p>
@@ -166,10 +173,12 @@ export async function onRequestPost(context) {
     }
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context) {
     return new Response(null, {
         status: 204,
         headers: {
+            'X-Marknate-Delivery': context.env?.RESEND_API_KEY ? 'server' : 'draft',
+            'Cache-Control': 'no-store',
             'Access-Control-Allow-Origin': '*',
             'Access-Control-Allow-Methods': 'POST, OPTIONS',
             'Access-Control-Allow-Headers': 'Content-Type, Accept',

@@ -376,24 +376,32 @@ p {
   aspect-ratio: 0.51;
 }
 .mock.shuttle {
-  background: #193e3e url(../imgs/work/transpara-flight.webp) center/cover;
+  background: #d6e9e2;
 }
-.mock.shuttle:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #0d272f6e;
+.mock.shuttle .laptop {
+  width: 83%;
+  margin-right: 5%;
 }
 .mock.shuttle .phone {
-  position: relative;
-  width: 27%;
-  aspect-ratio: 0.55;
-  transform: rotate(-6deg);
-  margin-right: 0.55rem;
+  width: 20%;
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  aspect-ratio: 390/760;
 }
-.mock.shuttle .phone + .phone {
-  transform: rotate(5deg) translateY(6%);
-  margin-right: 0;
+.mock.shuttle img,
+.story-screens img {
+  height: auto;
+}
+.story .story-screens img {
+  display: block;
+  max-height: none;
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
+.story .story-screens img:last-child {
+  width: min(100%, 20rem);
+  margin-inline: auto;
 }
 .meta {
   display: block;
@@ -405,9 +413,7 @@ p {
 .project > p {
   margin: 0.65rem 0 1rem;
 }
-.project details,
-.questions details,
-.legal details {
+.questions details {
   border-top: 1px solid var(--line);
 }
 summary {
@@ -443,16 +449,24 @@ details[open] > summary:after {
   border-radius: 0.45rem;
   margin-bottom: 0.9rem;
 }
+.project .story summary {
+  display: inline-flex;
+  gap: 0.85rem;
+  background: var(--forest);
+  color: white;
+  padding: 0.65rem 1rem;
+  border-radius: 2rem;
+}
+.project .story summary:hover {
+  background: var(--green);
+}
+.story[open] h4 {
+  margin: 1rem 0 0.5rem;
+}
 .project > .inline-link {
   display: inline-block;
-  margin: 0.2rem 0 0.8rem;
-}
-.dark {
-  background: var(--forest);
-  color: #fff;
-}
-.dark .kicker {
-  color: var(--mint);
+  margin-top: 0.7rem;
+  font-size: 0.94rem;
 }
 .split {
   display: grid;
@@ -463,22 +477,39 @@ details[open] > summary:after {
   max-width: 30rem;
   margin-top: 1.2rem;
 }
-.dark p {
-  color: #d9ebdf;
+.service-section {
+  background: var(--pale);
+}
+.service-section .section-heading > p:last-child {
+  margin-top: 1rem;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 .services article {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 1.6rem;
-  padding: 1.35rem 0;
-  border-top: 1px solid #ffffff40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: clamp(1.25rem, 2.3vw, 2.1rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: white;
 }
 .services h3 {
-  font-size: 1.5rem;
-  color: #fff;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  overflow-wrap: anywhere;
 }
-.services p {
-  font-size: 0.97rem;
+.services .examples {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+  font-size: 0.94rem;
+}
+.examples strong {
+  display: block;
+  color: var(--green);
 }
 .more-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -565,14 +596,49 @@ details[open] > summary:after {
 .contact .contact-links {
   margin: 0.65rem 0;
 }
-.contact details {
-  margin-top: 1.1rem;
-  border-top: 1px solid #76b88c;
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "intro form" "person form";
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+.contact-layout .split-intro {
+  grid-area: intro;
+}
+.contact-person {
+  grid-area: person;
 }
 .contact form {
+  grid-area: form;
+  min-width: 0;
   display: grid;
   gap: 1rem;
-  margin: 1rem 0;
+  padding: clamp(1.1rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+}
+.contact textarea {
+  resize: vertical;
+}
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+.contact [aria-invalid="true"] {
+  outline: 2px solid #922d39;
+}
+#delivery-note,
+#form-status {
+  font-size: 0.94rem;
+}
+#form-status:empty {
+  display: none;
+}
+.contact button:disabled {
+  opacity: 0.7;
 }
 .contact label {
   display: block;
@@ -614,19 +680,70 @@ footer {
   font-size: 0.88rem;
 }
 .legal {
-  margin-top: 1.3rem;
-  max-width: 60rem;
+  display: flex;
+  gap: 0.5rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
 }
-.legal summary {
-  font-size: 0.9rem;
-  padding: 0.55rem 0;
+.legal a {
+  font-weight: 600;
+  padding: 0.4rem 0;
 }
-.legal h3 {
-  margin: 0.8rem 0;
-  font-size: 1.3rem;
+.modal-open {
+  overflow: hidden;
 }
-.legal p {
-  margin: 0.6rem 0;
+.legal-dialog {
+  border: 1px solid var(--line);
+  padding: 0;
+  border-radius: 0.9rem;
+  color: var(--ink);
+  width: min(43rem, calc(100% - 2rem));
+  max-height: 85dvh;
+  margin: auto;
+}
+.legal-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.legal-dialog::backdrop {
+  background: #10291f9c;
+}
+.legal-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.legal-dialog h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.dialog-close {
+  background: var(--forest);
+  color: white;
+  border: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 2rem;
+}
+.legal-copy {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.4rem;
+  min-height: 0;
+}
+.legal-copy h3 {
+  font-size: 1.25rem;
+  margin: 0.75rem 0;
+}
+.legal-copy p {
+  margin: 0.7rem 0;
+}
+@media (max-width: 980px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 850px) {
   .main-nav {
@@ -687,7 +804,7 @@ footer {
   .hero-grid,
   .split,
   .projects,
-  .services article {
+  .services {
     grid-template-columns: 1fr;
   }
   .hero-grid {
@@ -723,8 +840,29 @@ footer {
   .section-heading {
     margin-bottom: 1.5rem;
   }
-  .services article {
-    gap: 0.5rem;
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "form" "person";
+    grid-template-rows: auto;
+  }
+  .mock.shuttle {
+    height: auto;
+    aspect-ratio: auto;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1rem 0.65rem;
+  }
+  .mock.shuttle .laptop {
+    width: 96%;
+    margin: 0;
+  }
+  .mock.shuttle .phone {
+    width: min(100%, 20rem);
+    position: static;
+    aspect-ratio: auto;
+  }
+  .contact.section {
+    padding-top: 1.6rem;
   }
   .more-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

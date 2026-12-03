@@ -1,205 +1,142 @@
-/**
- * Marknate Contact Form Handler
- * Handles form validation, submission via AJAX, and UI feedback
- */
-(function () {
-    'use strict';
+(async function initialiseContact() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  const english = document.documentElement.lang === "en";
+  const copy = (de, en) => (english ? en : de);
+  const button = form.querySelector('[type="submit"]');
+  const note = document.getElementById("delivery-note");
+  const status = document.getElementById("form-status");
+  const messages = {
+    name: copy("Wie heisst du?", "Please enter your name."),
+    email: copy("Gib eine gültige E-Mail-Adresse ein.", "Enter a valid email address."),
+    message: copy(
+      "Beschreibe dein Projekt mit mindestens 10 Zeichen.",
+      "Describe your project in at least 10 characters.",
+    ),
+    privacy: copy("Bitte akzeptiere die Datenschutzerklärung.", "Please agree to the privacy policy."),
+  };
+  const fields = Array.from(form.querySelectorAll("[required]"));
+  function validate(field) {
+    field.setCustomValidity("");
+    const shortMessage = field.name === "message" && field.value.trim().length < 10;
+    if (!field.validity.valid || !field.value.trim() || shortMessage)
+      field.setCustomValidity(messages[field.name]);
+    field.setAttribute("aria-invalid", String(!field.validity.valid));
+    return field.validity.valid;
+  }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        const form = document.getElementById('contact-form');
-        if (!form || form.dataset.delivery === 'draft') return;
-        const english = document.documentElement.lang === 'en';
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const statusEl = document.getElementById('form-status');
-        const btnText = submitBtn.querySelector('.btn-text');
-        const btnLoader = submitBtn.querySelector('.btn-loader');
-        const btnSuccess = submitBtn.querySelector('.btn-success');
-
-        // Validate email format
-        function isValidEmail(email) {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        }
-
-        // Show inline field error
-        function showFieldError(field, message) {
-            field.classList.add('border-red-400', 'focus:border-red-400', 'focus:ring-red-200');
-            field.classList.remove('border-gray-200', 'focus:border-brand', 'focus:ring-brand/20');
-
-            let errorEl = field.parentElement.querySelector('.field-error');
-            if (!errorEl) {
-                errorEl = document.createElement('p');
-                errorEl.className = 'field-error text-red-500 text-xs mt-1 font-medium';
-                field.parentElement.appendChild(errorEl);
-            }
-            errorEl.textContent = message;
-        }
-
-        // Clear field error
-        function clearFieldError(field) {
-            field.classList.remove('border-red-400', 'focus:border-red-400', 'focus:ring-red-200');
-            field.classList.add('border-gray-200', 'focus:border-brand', 'focus:ring-brand/20');
-
-            const errorEl = field.parentElement.querySelector('.field-error');
-            if (errorEl) errorEl.remove();
-        }
-
-        // Real-time validation on blur
-        form.querySelectorAll('input, textarea').forEach(function (field) {
-            field.addEventListener('blur', function () {
-                validateField(field);
-            });
-
-            field.addEventListener('input', function () {
-                if (field.parentElement.querySelector('.field-error')) {
-                    validateField(field);
-                }
-            });
-        });
-
-        function validateField(field) {
-            const value = field.value.trim();
-            const id = field.id;
-
-            if (id === 'vorname' && !value) {
-                showFieldError(field, english ? 'First name is required.' : 'Vorname ist erforderlich');
-                return false;
-            }
-            if (id === 'nachname' && !value) {
-                showFieldError(field, english ? 'Last name is required.' : 'Nachname ist erforderlich');
-                return false;
-            }
-            if (id === 'email') {
-                if (!value) {
-                    showFieldError(field, english ? 'Email is required.' : 'E-Mail ist erforderlich');
-                    return false;
-                }
-                if (!isValidEmail(value)) {
-                    showFieldError(field, english ? 'Please enter a valid email address.' : 'Bitte gültige E-Mail-Adresse eingeben');
-                    return false;
-                }
-            }
-            if (id === 'message' && !value) {
-                showFieldError(field, english ? 'Please describe your project.' : 'Nachricht ist erforderlich');
-                return false;
-            }
-
-            clearFieldError(field);
-            return true;
-        }
-
-        // Show status message
-        function showStatus(type, message) {
-            statusEl.className = 'form-status mt-4 p-4 rounded-xl text-sm font-medium flex items-center gap-2';
-            const safeMessage = escapeHtml(message);
-
-            if (type === 'success') {
-                statusEl.classList.add('bg-brand-light/50', 'text-brand-dark', 'border', 'border-brand/20');
-                statusEl.innerHTML = '<span class="iconify shrink-0" data-icon="lucide:check-circle" data-width="20"></span>' + safeMessage;
-            } else if (type === 'error') {
-                statusEl.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-                statusEl.innerHTML = '<span class="iconify shrink-0" data-icon="lucide:alert-circle" data-width="20"></span>' + safeMessage;
-            }
-
-            statusEl.classList.remove('hidden');
-        }
-
-        // Set button state
-        function setButtonState(state) {
-            if (state === 'loading') {
-                submitBtn.disabled = true;
-                submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
-                btnText.classList.add('hidden');
-                btnLoader.classList.remove('hidden');
-                btnSuccess.classList.add('hidden');
-            } else if (state === 'success') {
-                submitBtn.disabled = true;
-                btnText.classList.add('hidden');
-                btnLoader.classList.add('hidden');
-                btnSuccess.classList.remove('hidden');
-                submitBtn.classList.remove('opacity-80');
-                submitBtn.classList.add('bg-brand-dark');
-            } else {
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed', 'bg-brand-dark');
-                btnText.classList.remove('hidden');
-                btnLoader.classList.add('hidden');
-                btnSuccess.classList.add('hidden');
-            }
-        }
-
-        // Handle form submit
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            // Clear previous status
-            statusEl.classList.add('hidden');
-
-            // Validate all fields
-            let isValid = true;
-            const fields = ['vorname', 'nachname', 'email', 'message'];
-            fields.forEach(function (id) {
-                const field = document.getElementById(id);
-                if (!validateField(field)) {
-                    isValid = false;
-                }
-            });
-
-            // Check privacy checkbox
-            const privacyBox = document.getElementById('privacy');
-            if (!privacyBox.checked) {
-                showStatus('error', english ? 'Please agree to the privacy policy.' : 'Bitte stimmen Sie der Datenschutzerklärung zu.');
-                isValid = false;
-            }
-
-            if (!isValid) return;
-
-            // Submit via AJAX
-            setButtonState('loading');
-
-            const formData = new FormData(form);
-
-            fetch('/api/contact', {
-                method: 'POST',
-                body: formData
-            })
-                .then(function (response) {
-                    return response.json().then(function (data) {
-                        return { ok: response.ok, data: data };
-                    });
-                })
-                .then(function (result) {
-                    if (result.ok && result.data.success) {
-                        setButtonState('success');
-                        showStatus('success', english ? 'Your enquiry has been sent.' : result.data.message);
-                        form.reset();
-
-                        // Reset button after 5 seconds
-                        setTimeout(function () {
-                            setButtonState('default');
-                        }, 5000);
-                    } else {
-                        setButtonState('default');
-                        var errorMessage = result.data.message || 'Es gab einen Fehler. Bitte versuchen Sie es erneut.';
-                        if (result.data && result.data.details) {
-                            errorMessage += ' (' + result.data.details + ')';
-                        }
-                        showStatus('error', english ? 'Your enquiry could not be sent. Please email tanja@marknate.ch.' : errorMessage);
-                    }
-                })
-                .catch(function () {
-                    setButtonState('default');
-                    showStatus('error', english ? 'Please try again or email tanja@marknate.ch.' : 'Verbindungsfehler. Bitte versuchen Sie es erneut oder schreiben Sie an tanja@marknate.ch.');
-                });
-        });
+  form.noValidate = true;
+  for (const field of fields) {
+    field.addEventListener("input", () => {
+      validate(field);
+      status.textContent = "";
     });
+  }
 
-    function escapeHtml(text) {
-        return String(text)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+  let endpoint;
+  if (location.protocol !== "file:" && !location.hostname.endsWith(".github.io")) {
+    for (const path of ["/submit", "/api/contact"]) {
+      try {
+        const check = await fetch(path, {
+          method: "OPTIONS",
+          cache: "no-store",
+          signal: AbortSignal.timeout(2000),
+        });
+        if (check.headers.get("X-Marknate-Delivery") === "draft") break;
+        if (check.ok && check.headers.get("X-Marknate-Delivery") === "server") {
+          endpoint = path;
+          break;
+        }
+      } catch {
+        /* File servers and offline previews use the email draft. */
+      }
     }
+  }
+  const sendLabel = copy("Anfrage senden", "Send enquiry");
+  let captchaReady;
+  if (endpoint) {
+    form.action = endpoint;
+    button.textContent = sendLabel;
+    note.textContent = copy("Deine Anfrage geht direkt an Tanja.", "Your enquiry goes directly to Tanja.");
+    const key = form.dataset.recaptchaSiteKey;
+    if (key) {
+      captchaReady = new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = "https://www.google.com/recaptcha/api.js?render=" + encodeURIComponent(key);
+        script.onload = () => window.grecaptcha?.ready(() => resolve(true));
+        script.onerror = () => resolve(false);
+        document.head.append(script);
+      });
+    }
+  }
+  form.dataset.delivery = endpoint ? "server" : "draft";
+  button.disabled = false;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const firstError = fields.filter((field) => !validate(field))[0];
+    if (firstError) {
+      status.textContent = firstError.validationMessage;
+      firstError.focus();
+      return;
+    }
+    const data = new FormData(form);
+    if (!endpoint) {
+      const body = [
+        data.get("message"), "", data.get("name"), data.get("email"),
+        data.get("company") ? copy("Firma: ", "Company: ") + data.get("company") : "",
+        data.get("interest") ? copy("Thema: ", "Service: ") + data.get("interest") : "",
+      ].filter((line) => line !== null).join("\n");
+      const subject = copy("Projektanfrage", "Project enquiry");
+      location.href =
+        "mailto:" +
+        form.dataset.recipient +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+      status.textContent = copy(
+        "Sende den Entwurf in deinem E-Mail-Programm.",
+        "Send the draft from your email app.",
+      );
+      return;
+    }
+    button.disabled = true;
+    button.textContent = copy("Wird gesendet…", "Sending…");
+    status.textContent = "";
+    try {
+      if (captchaReady) {
+        const token = await Promise.race([
+          captchaReady.then(
+            (ready) =>
+              ready &&
+              window.grecaptcha.execute(form.dataset.recaptchaSiteKey, { action: "kontaktformular" }),
+          ),
+          new Promise((resolve) => setTimeout(() => resolve(false), 10000)),
+        ]);
+        if (!token) throw new Error("Captcha unavailable");
+        data.set("recaptchaToken", token);
+      }
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      if (!response.ok || (await response.json()).success !== true) throw new Error("Delivery failed");
+      status.textContent = copy(
+        "Danke, deine Anfrage ist bei uns eingegangen.",
+        "Thank you. We have received your enquiry.",
+      );
+      form.reset();
+    } catch {
+      status.textContent = copy(
+        "Der Versand hat nicht geklappt. Versuch es erneut oder schreib an tanja@marknate.ch.",
+        "We could not send your enquiry. Try again or email tanja@marknate.ch.",
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = sendLabel;
+    }
+  });
 })();

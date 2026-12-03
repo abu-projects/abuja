@@ -24,7 +24,7 @@
     <meta property="og:image" content="https://marknate.ch/assets/imgs/work/rail-screen.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="fav.png" />
-    <link rel="stylesheet" href="assets/css/studio.css" />
+    <link rel="stylesheet" href="assets/css/studio.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,8 +46,8 @@
         }
       }
     </script>
-    <script defer src="assets/js/studio.js"></script>
-    <script defer src="assets/js/contact-form.js?v=20261130"></script>
+    <script defer src="assets/js/studio.js?v=2"></script>
+    <script defer src="assets/js/contact-form.js?v=2"></script>
   </head>
   <body id="top">
     <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -61,7 +61,7 @@
           ><a href="#team">Team</a>
         </nav>
         <div class="nav-end">
-          <a class="pill small" href="#kontakt">Projekt besprechen</a>
+          <a class="pill small" href="#kontakt">Anfrage starten</a>
           <a class="lang" lang="en" hreflang="en" aria-label="English" href="en.html">EN</a>
           <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">
             Menü
@@ -70,7 +70,7 @@
       </div>
       <nav id="mobile-nav" class="wrap mobile-nav" aria-label="Mobile Navigation">
         <a href="#projekte">Projekte</a><a href="#schwerpunkte">Leistungen</a><a href="#ablauf">Ablauf</a
-        ><a href="#team">Team</a><a href="#kontakt">Projekt besprechen</a>
+        ><a href="#team">Team</a><a href="#kontakt">Anfrage starten</a>
       </nav>
     </header>
     <main id="inhalt">
@@ -84,8 +84,8 @@
               entwickelt die Website, den Onlineshop oder die App, die dazu passt.
             </p>
             <div class="actions">
-              <a class="pill" href="#kontakt">Projekt besprechen</a
-              ><a class="sub-link" href="#projekte">Unsere Projekte</a>
+              <a class="pill" href="#kontakt">Anfrage starten</a
+              ><a class="sub-link" href="#projekte">Referenzen ansehen</a>
             </div>
           </div>
           <a class="feature" href="#rail" aria-label="Projekt RAIL Cycles ansehen">
@@ -115,9 +115,8 @@
               Sam baut Stahlrahmen von Hand. Auf seiner zweisprachigen Website zeigen wir die vier Velomodelle
               und die Werkstatt, in der sie entstehen.
             </p>
-            <a class="inline-link" href="https://railcycles.ch/">Website ansehen</a>
             <details class="story">
-              <summary>Projekt ansehen</summary>
+              <summary>Zur Projektstory</summary>
               <h4>Handgefertigte Velos aus der Zentralschweiz</h4>
               <p>
                 Die Modellseiten verbinden Detailfotos mit Angaben zum Rahmen. Wer sein Velo mit Sam
@@ -129,6 +128,7 @@
                 loading="lazy"
               />
             </details>
+            <a class="inline-link" href="https://railcycles.ch/">Website ansehen</a>
           </article>
           <article class="project" id="physio">
             <div class="mock physio">
@@ -147,9 +147,8 @@
               Evi Winklers Praxis vereint Physiotherapie, Beckenboden und Yoga. Wir haben die Angebote so
               geordnet, dass sich neue Patientinnen und Patienten schnell zurechtfinden.
             </p>
-            <a class="inline-link" href="https://physio-beckenboden-yoga.de/">Website ansehen</a>
             <details class="story">
-              <summary>Projekt ansehen</summary>
+              <summary>Zur Projektstory</summary>
               <h4>Vom ersten Besuch zur passenden Behandlung</h4>
               <p>
                 Die drei Bereiche haben eigene Einstiege. Bilder aus der Praxis geben einen ersten Eindruck,
@@ -161,44 +160,62 @@
                 loading="lazy"
               />
             </details>
+            <a class="inline-link" href="https://physio-beckenboden-yoga.de/">Website ansehen</a>
           </article>
           <article class="project" id="shuttle">
             <div class="mock shuttle">
-              <span class="phone"
+              <span class="device laptop"
                 ><img
-                  src="assets/imgs/work/transpara-screen.webp"
-                  alt="Mobile Projektvorschau von TransPARA"
-                  loading="lazy" /></span
+                  src="assets/imgs/work/transpara-desktop.webp"
+                  width="1440"
+                  height="850"
+                  loading="lazy"
+                  alt="TransPARA-Startseite mit Navigation und Gleitschirm über Teneriffa" /></span
               ><span class="phone"
-                ><img src="assets/imgs/work/transpara-booking.webp" alt="Buchungsansicht" loading="lazy"
+                ><img
+                  src="assets/imgs/work/transpara-booking.webp"
+                  width="390"
+                  height="760"
+                  loading="lazy"
+                  alt="Mobile Buchung mit Sitzplatzwahl und Kalender"
               /></span>
             </div>
-            <span class="meta">Shuttle · Teneriffa</span>
+            <span class="meta">Website &amp; Shuttlebuchung</span>
             <h3>TransPARA</h3>
             <p>
-              Der Schweizer Anbieter fährt Gleitschirmpiloten auf Teneriffa zum Startplatz. Wir haben die
-              Website und den Ablauf für die Buchung von Shuttlefahrten gestaltet.
+              Eine Website für Shuttlefahrten auf Teneriffa. Wer mitfährt, wählt einen Termin und bucht einen
+              Sitzplatz oder eine exklusive Fahrt.
             </p>
-            <a class="inline-link" href="https://marknate-ch.github.io/transpara/v3/#booking">Demo öffnen</a>
             <details class="story">
-              <summary>Projekt ansehen</summary>
-              <h4>Shuttlebuchung auf Teneriffa</h4>
+              <summary>Zur Projektstory</summary>
+              <h4>Vom Überblick zur Buchung</h4>
               <p>
-                Piloten wählen einen Termin und entscheiden, ob sie einzelne Plätze oder eine exklusive Fahrt
-                für ihre Gruppe brauchen. Die öffentliche Demo zeigt den Ablauf mit Beispieldaten.
+                Von der Startseite gelangst du zur Buchung. Dort siehst du freie Termine und wählst zwischen
+                einzelnen Plätzen und dem ganzen Fahrzeug.
               </p>
-              <img
-                src="assets/imgs/work/transpara-booking.webp"
-                alt="Shuttlebuchung auf Teneriffa"
-                loading="lazy"
-              />
+              <div class="story-screens">
+                <img
+                  src="assets/imgs/work/transpara-desktop.webp"
+                  width="1440"
+                  height="850"
+                  loading="lazy"
+                  alt="TransPARA-Startseite mit Navigation und Gleitschirm über Teneriffa"
+                /><img
+                  src="assets/imgs/work/transpara-booking.webp"
+                  width="390"
+                  height="760"
+                  loading="lazy"
+                  alt="Mobile Buchung mit Sitzplatzwahl und Kalender"
+                />
+              </div>
             </details>
+            <a class="inline-link" href="https://marknate-ch.github.io/transpara/v3/">Demo ansehen</a>
           </article>
         </div>
       </section>
-      <section class="dark section" id="schwerpunkte">
-        <div class="wrap split">
-          <div class="split-intro">
+      <section class="service-section section" id="schwerpunkte">
+        <div class="wrap">
+          <div class="section-heading">
             <p class="kicker">Leistungen</p>
             <h2>Was wir für dich umsetzen.</h2>
             <p>
@@ -209,45 +226,33 @@
           <div class="services">
             <article>
               <h3>Marketing & Branding</h3>
-              <p>
-                Wir klären, wen du erreichen willst, was dein Angebot besonders macht und wie du darüber
-                sprichst.
-              </p>
+              <p>Wir schärfen dein Angebot und die Botschaft, mit der du deine Zielgruppe erreichst.</p>
+              <p class="examples"><strong>Beispiele</strong> Positionierung, Markenbotschaft</p>
             </article>
             <article>
               <h3>Websites & WordPress</h3>
-              <p>
-                Von der Landingpage bis zur Unternehmenswebsite. Mit WordPress kannst du Texte und Bilder
-                später selbst pflegen.
-              </p>
+              <p>Wir gestalten deinen Webauftritt und zeigen dir, wie du Inhalte selbst pflegst.</p>
+              <p class="examples"><strong>Beispiele</strong> Unternehmenswebsite, Landingpage</p>
             </article>
             <article>
               <h3>Onlineshops</h3>
-              <p>
-                Wir gestalten Produktseiten und Checkout und verbinden deinen Shop mit den passenden Zahlungs-
-                und Versandlösungen.
-              </p>
+              <p>Wir gestalten den Weg vom ersten Produktblick bis zur Bestellung.</p>
+              <p class="examples"><strong>Beispiele</strong> Produktseiten, Checkout, Zahlung & Versand</p>
             </article>
             <article>
               <h3>UX/UI-Design</h3>
-              <p>
-                Wir ordnen Inhalte, zeichnen Nutzerwege und machen die Oberfläche als klickbaren Prototyp
-                erlebbar.
-              </p>
+              <p>Wir machen deine Idee als Oberfläche erlebbar, die du früh testen kannst.</p>
+              <p class="examples"><strong>Beispiele</strong> Nutzerführung, klickbare Prototypen</p>
             </article>
             <article>
               <h3>Web- & Mobile-Apps</h3>
-              <p>
-                Buchungssysteme, Kundenportale und Apps für iOS und Android, abgestimmt auf die Aufgaben
-                deiner Nutzer.
-              </p>
+              <p>Wir entwickeln Anwendungen für die Aufgaben deiner Kundschaft und deines Teams.</p>
+              <p class="examples"><strong>Beispiele</strong> Buchungssystem, Kundenportal, iOS & Android</p>
             </article>
             <article>
               <h3>Schnittstellen & Automatisierung</h3>
-              <p>
-                Wir verbinden bestehende Systeme, damit Bestellungen, Daten und Benachrichtigungen dort
-                ankommen, wo dein Team sie braucht.
-              </p>
+              <p>Wir verbinden deine Werkzeuge und automatisieren wiederkehrende Abläufe.</p>
+              <p class="examples"><strong>Beispiele</strong> Systemanbindung, Benachrichtigungen</p>
             </article>
           </div>
         </div>
@@ -394,13 +399,46 @@
         </div>
       </section>
       <section class="contact section" id="kontakt">
-        <div class="wrap split">
+        <div class="wrap contact-layout">
           <div class="split-intro">
             <p class="kicker">Kontakt</p>
             <h2>Erzähl uns von deinem Projekt.</h2>
             <p>Ein paar Sätze zu deinem Unternehmen und deinem Ziel reichen für das erste Gespräch.</p>
           </div>
-          <div>
+          <form
+            id="contact-form"
+            action="/submit"
+            method="post"
+            data-recipient="tanja@marknate.ch"
+            data-recaptcha-site-key="6Ldk0HAsAAAAAOXJ7xYVmN080TEA9y0ZpcjRuixb"
+          >
+            <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+            <div>
+              <label for="name">Dein Name</label><input required id="name" name="name" autocomplete="name" />
+            </div>
+            <div>
+              <label for="email">E-Mail</label
+              ><input required type="email" id="email" name="email" autocomplete="email" />
+            </div>
+            <div>
+              <label for="message">Deine Nachricht</label
+              ><textarea required minlength="10" id="message" name="message" rows="4"></textarea>
+            </div>
+            <div class="consent">
+              <input required type="checkbox" id="privacy" name="privacy" value="yes" /><label for="privacy"
+                >Ich akzeptiere die <a data-legal href="#datenschutz-modal">Datenschutzerklärung</a>.</label
+              >
+            </div>
+            <p id="delivery-note">
+              Du öffnest einen Entwurf und sendest ihn in deinem E-Mail-Programm an Tanja.
+            </p>
+            <button type="submit" class="pill" aria-describedby="delivery-note" disabled>
+              E-Mail-Entwurf öffnen
+            </button>
+            <noscript><a href="mailto:tanja@marknate.ch">Schreib Tanja per E-Mail</a></noscript>
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="contact-person">
             <h3>Tanja Jans</h3>
             <address>
               <a class="pill" href="https://wa.me/41788129500">Tanja auf WhatsApp schreiben</a>
@@ -410,47 +448,6 @@
               </div>
             </address>
             <a href="https://calendly.com/janstanja1/30min">Gespräch mit Tanja buchen</a>
-            <p class="contact-links">
-              Abu direkt erreichen <a href="https://wa.me/201062140214">WhatsApp</a>
-              <a href="https://www.linkedin.com/in/aboelkheir-mohamed/">LinkedIn</a>
-            </p>
-            <details id="anfrage">
-              <summary>Projektanfrage per E-Mail</summary>
-              <form
-                id="contact-form"
-                action="/submit"
-                method="post"
-                data-recaptcha-site-key="6Ldk0HAsAAAAAOXJ7xYVmN080TEA9y0ZpcjRuixb"
-              >
-                <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
-                <div>
-                  <label for="vorname">Vorname</label
-                  ><input required id="vorname" name="vorname" autocomplete="given-name" />
-                </div>
-                <div>
-                  <label for="nachname">Nachname</label
-                  ><input required id="nachname" name="nachname" autocomplete="family-name" />
-                </div>
-                <div>
-                  <label for="email">E-Mail</label
-                  ><input required type="email" id="email" name="email" autocomplete="email" />
-                </div>
-                <div>
-                  <label for="message">Dein Projekt</label
-                  ><textarea required minlength="10" id="message" name="message" rows="4"></textarea>
-                </div>
-                <label
-                  ><input required type="checkbox" id="privacy" name="privacy" value="yes" /> Ich akzeptiere
-                  die <a href="#datenschutz-modal">Datenschutzerklärung</a>.</label
-                >
-                <button class="pill" type="submit">
-                  <span class="btn-text">Anfrage senden</span
-                  ><span class="btn-loader hidden">Wird gesendet…</span
-                  ><span class="btn-success hidden">Gesendet</span>
-                </button>
-                <div id="form-status" class="hidden" role="status"></div>
-              </form>
-            </details>
           </div>
         </div>
       </section>
@@ -462,9 +459,17 @@
             ><img src="assets/imgs/logo.png" alt="Marknate" width="425" height="112" /></a
           ><span>© 2026 Marknate · Tanja Jans GmbH · Steinhausen, CH</span>
         </div>
-        <div class="legal">
-          <details id="impressum-modal">
-            <summary>Impressum</summary>
+        <nav class="legal" aria-label="Rechtliches">
+          <a href="#impressum-modal" data-legal>Impressum</a>
+          <a href="#datenschutz-modal" data-legal>Datenschutzerklärung</a>
+          <a href="#agb-modal" data-legal>AGB</a>
+        </nav>
+        <dialog class="legal-dialog" id="impressum-modal" aria-labelledby="impressum-modal-title">
+          <header>
+            <h2 id="impressum-modal-title">Impressum</h2>
+            <button type="button" class="dialog-close" autofocus>Schliessen</button>
+          </header>
+          <div class="legal-copy" tabindex="0">
             <div>
               <div>
                 <h3>Kontaktadresse</h3>
@@ -497,9 +502,14 @@
                 </p>
               </div>
             </div>
-          </details>
-          <details id="datenschutz-modal">
-            <summary>Datenschutzerklärung</summary>
+          </div>
+        </dialog>
+        <dialog class="legal-dialog" id="datenschutz-modal" aria-labelledby="datenschutz-modal-title">
+          <header>
+            <h2 id="datenschutz-modal-title">Datenschutzerklärung</h2>
+            <button type="button" class="dialog-close" autofocus>Schliessen</button>
+          </header>
+          <div class="legal-copy" tabindex="0">
             <div>
               <p>
                 <strong>1. Allgemeines</strong><br />
@@ -541,9 +551,14 @@
 
               <p>Stand: Februar 2026. Änderungen vorbehalten.</p>
             </div>
-          </details>
-          <details id="agb-modal">
-            <summary>Allgemeine Geschäftsbedingungen</summary>
+          </div>
+        </dialog>
+        <dialog class="legal-dialog" id="agb-modal" aria-labelledby="agb-modal-title">
+          <header>
+            <h2 id="agb-modal-title">AGB</h2>
+            <button type="button" class="dialog-close" autofocus>Schliessen</button>
+          </header>
+          <div class="legal-copy" tabindex="0">
             <div>
               <p>
                 <strong>1. Geltungsbereich</strong><br />
@@ -582,8 +597,8 @@
                 Es gilt schweizerisches Recht. Gerichtsstand ist am Sitz der Tanja Jans GmbH.
               </p>
             </div>
-          </details>
-        </div>
+          </div>
+        </dialog>
       </div>
     </footer>
   </body>

@@ -15,39 +15,38 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Bookmarks and the consent link can point directly at a closed legal disclosure.
-function openDisclosure() {
-  const target = document.getElementById(window.location.hash.slice(1));
-  if (target instanceof HTMLDetailsElement) target.open = true;
+// Both the footer and the consent field open the same native dialog.
+function showLegal(dialog, trigger) {
+  if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+  dialog.addEventListener(
+    "close",
+    () => {
+      document.documentElement.classList.remove("modal-open");
+      trigger?.focus({ preventScroll: true });
+    },
+    { once: true },
+  );
+  dialog.showModal();
+  document.documentElement.classList.add("modal-open");
+  dialog.querySelector(".legal-copy").scrollTop = 0;
 }
-window.addEventListener("hashchange", openDisclosure);
-openDisclosure();
 
-const form = document.getElementById("contact-form");
-const isStaticPreview =
-  location.protocol === "file:" ||
-  ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
-  location.hostname.endsWith(".github.io");
-
-if (isStaticPreview) {
-  // Static hosts have no mail endpoint. The visitor reviews and sends a draft.
-  const english = document.documentElement.lang === "en";
-  form.dataset.delivery = "draft";
-  form.querySelector(".btn-text").textContent = english ? "Open email draft" : "E-Mail-Entwurf öffnen";
-  form.addEventListener("submit", (event) => {
+document.querySelectorAll("a[data-legal]").forEach((link) => {
+  link.addEventListener("click", (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    const subject = english ? "Project enquiry" : "Projektanfrage";
-    const body =
-      data.get("message") +
-      "\n\n" +
-      data.get("vorname") +
-      " " +
-      data.get("nachname") +
-      "\n" +
-      data.get("email");
-    const recipient = document.querySelector('a[href^="mailto:"]').href;
-    location.href =
-      recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    showLegal(document.getElementById(link.hash.slice(1)), link);
   });
+});
+
+document.querySelectorAll(".dialog-close").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+
+function openLegalBookmark() {
+  const dialog = document.getElementById(location.hash.slice(1));
+  if (dialog instanceof HTMLDialogElement) {
+    showLegal(dialog, document.querySelector('.legal a[href="#' + dialog.id + '"]'));
+  }
 }
+window.addEventListener("hashchange", openLegalBookmark);
+openLegalBookmark();

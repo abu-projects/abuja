@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" fill="none" role="img" aria-labelledby="mn-title mn-desc">
+<title id="mn-title">Website and mobile application being assembled</title>
+<desc id="mn-desc">A browser with navigation, a landing page hero image, an action button and content sections, alongside a mobile application with image thumbnails, a form and bottom navigation.</desc>
+<defs>
+<linearGradient id="mn-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64756d"/><stop offset=".22" stop-color="#253a30"/><stop offset=".7" stop-color="#111e19"/><stop offset="1" stop-color="#53695b"/></linearGradient>
+<linearGradient id="mn-edge" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#b9f1d1" stop-opacity=".82"/><stop offset=".46" stop-color="#129d63" stop-opacity=".26"/><stop offset="1" stop-color="#b9f1d1" stop-opacity=".54"/></linearGradient>
+<linearGradient id="mn-surface" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0e9"/></linearGradient>
+<linearGradient id="mn-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24af76"/><stop offset="1" stop-color="#087544"/></linearGradient>
+<linearGradient id="mn-mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcf8e7"/><stop offset="1" stop-color="#b9f1d1"/></linearGradient>
+<linearGradient id="mn-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fdf9"/><stop offset="1" stop-color="#e2ece4"/></linearGradient>
+<filter id="mn-shadow" x="-25%" y="-35%" width="160%" height="185%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="20" stdDeviation="19" flood-color="#020b07" flood-opacity=".28"/></filter>
+<filter id="mn-panel-shadow" x="-35%" y="-35%" width="180%" height="190%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="14" stdDeviation="15" flood-color="#020b07" flood-opacity=".22"/></filter>
+<clipPath id="mn-browser-content"><rect x="102" y="292" width="832" height="473" rx="12"/></clipPath>
+<clipPath id="mn-phone-content"><rect x="901" y="333" width="205" height="500" rx="27"/></clipPath></defs><style><![CDATA[
+svg{overflow:hidden}
+.arrive{transform-box:fill-box;transform-origin:center;animation:mn-assemble 1.45s cubic-bezier(.16,1,.3,1) both}
+.browser-nav{animation-delay:.14s}.hero-copy{animation-delay:.24s}.hero-image{animation-delay:.34s}.site-sections{animation-delay:.42s}
+.phone-frame{animation-delay:.20s}.app-content{animation-delay:.48s}.app-form{animation-delay:.52s}.app-navigation{animation-delay:.40s}.accent-layer{animation-delay:.52s}
+.float-a{animation:mn-float-a 8s 2s ease-in-out infinite}.float-b{animation:mn-float-b 8s 2s ease-in-out infinite}
+@keyframes mn-assemble{from{opacity:0;transform:translate(0,32px) scale(.975)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes mn-float-a{0%,100%{transform:translate(0,0)}25%{transform:translate(0,-6px)}75%{transform:translate(0,3px)}}
+@keyframes mn-float-b{0%,100%{transform:translate(0,0)}25%{transform:translate(0,4px)}75%{transform:translate(0,-5px)}}
+svg[data-motion="off"] .arrive,svg[data-motion="off"] .float-a,svg[data-motion="off"] .float-b{animation:none!important;transform:none!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){.arrive,.float-a,.float-b{animation:none!important;transform:none!important;opacity:1!important}}
+]]></style>
+<g id="screen" transform="matrix(.94 .065 -.11 .96 85 0)" aria-label="Website browser frame">
+ <g class="float-a"><g class="arrive" id="frame">
+  <rect x="78" y="235" width="884" height="551" rx="27" fill="url(#mn-metal)" filter="url(#mn-shadow)"/>
+  <rect x="79" y="236" width="882" height="549" rx="26" stroke="url(#mn-edge)" stroke-width="1.5"/>
+  <rect x="92" y="250" width="856" height="521" rx="18" fill="url(#mn-surface)"/>
+  <path d="M110 250H930Q948 250 948 268V292H92V268Q92 250 110 250Z" fill="#e0e9e1"/>
+  <circle cx="115" cy="272" r="4" fill="#92a69a"/><circle cx="130" cy="272" r="4" fill="#a6b8ab"/><circle cx="145" cy="272" r="4" fill="#b9c8bd"/>
+  <path d="M178 267L173 272L178 277M193 267L198 272L193 277" stroke="#789382" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="260" width="414" height="24" rx="8" fill="#f5f9f4" stroke="#c7d6cb"/>
+  <path d="M302 269V275M299 272H305" stroke="#a1b5a7" stroke-width="2" stroke-linecap="round"/>
+  <rect x="317" y="270" width="161" height="5" rx="2.5" fill="#c6d5c9"/>
+  <path d="M915 267H925M915 272H925M915 277H925" stroke="#92a99a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M105 781H933" stroke="#8cb49d" stroke-opacity=".22"/>
+ </g></g>
+</g>
+<g id="navigation" transform="matrix(.94 .065 -.11 .96 85 0)">
+ <g class="float-a"><g class="arrive browser-nav">
+  <rect x="102" y="293" width="832" height="67" fill="#f9fcf8"/>
+  <path d="M102 359H934" stroke="#dbe6dc"/>
+  <rect x="127" y="316" width="24" height="22" rx="6" fill="#129d63"/>
+  <rect x="163" y="322" width="82" height="9" rx="4.5" fill="#63816e"/>
+  <rect x="520" y="324" width="51" height="6" rx="3" fill="#a2b8a9"/>
+  <rect x="594" y="324" width="51" height="6" rx="3" fill="#a2b8a9"/>
+  <rect x="668" y="324" width="51" height="6" rx="3" fill="#a2b8a9"/>
+  <rect x="783" y="310" width="124" height="33" rx="9" fill="#19422d"/>
+  <rect x="807" y="324" width="76" height="6" rx="3" fill="#d7f4e2"/>
+ </g></g>
+</g>
+<g id="content-cards" transform="matrix(.94 .065 -.11 .96 85 0)">
+ <g class="float-a" clip-path="url(#mn-browser-content)">
+  <g id="website-hero-copy" class="arrive hero-copy">
+   <rect x="133" y="391" width="101" height="6" rx="3" fill="#91ab99"/>
+   <rect x="133" y="419" width="326" height="19" rx="7" fill="#1b402b"/>
+   <rect x="133" y="450" width="268" height="19" rx="7" fill="#1b402b"/>
+   <rect x="133" y="491" width="303" height="6" rx="3" fill="#c0d0c3"/>
+   <rect x="133" y="508" width="263" height="6" rx="3" fill="#d3dfd5"/>
+   <rect x="133" y="542" width="155" height="37" rx="10" fill="url(#mn-green)"/>
+   <rect x="155" y="557" width="86" height="6" rx="3" fill="#e6faee"/>
+   <path d="M259 555L264 560L259 565M251 560H264" stroke="#e6faee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="website-hero-image" class="arrive hero-image">
+   <rect x="537" y="384" width="367" height="201" rx="16" fill="#dcefe1"/>
+   <circle cx="811" cy="428" r="23" fill="#f3fbef"/>
+   <path d="M537 539L643 435L747 539L804 478L904 566V585H537Z" fill="#94caaa"/>
+   <path d="M537 562Q630 500 722 550T904 535V570Q904 585 889 585H553Q537 585 537 569Z" fill="#129d63"/>
+   <path d="M537 575Q648 547 736 575T904 560V570Q904 585 889 585H553Q537 585 537 569Z" fill="#087544"/>
+  </g>
+  <g id="website-content-sections" class="arrive site-sections">
+   <path d="M133 617H904" stroke="#d9e4db"/>
+   <rect x="133" y="642" width="139" height="77" rx="10" fill="#e2eee4"/>
+   <path d="M133 703L174 669L208 695L231 676L272 714V719H133Z" fill="#9fc5ad"/>
+   <rect x="133" y="734" width="116" height="7" rx="3.5" fill="#617e6a"/>
+   <rect x="133" y="750" width="139" height="5" rx="2.5" fill="#c4d3c8"/>
+   <rect x="306" y="642" width="139" height="77" rx="10" fill="#e9eee3"/>
+   <circle cx="402" cy="665" r="11" fill="#d2e3ce"/>
+   <path d="M306 709L349 667L384 699L405 681L445 719H306Z" fill="#a9c5a8"/>
+   <rect x="306" y="734" width="99" height="7" rx="3.5" fill="#617e6a"/>
+   <rect x="306" y="750" width="139" height="5" rx="2.5" fill="#c4d3c8"/>
+   <rect x="479" y="642" width="139" height="77" rx="10" fill="#deeee7"/>
+   <path d="M479 706Q513 661 547 693T618 680V719H479Z" fill="#90bfa6"/>
+   <rect x="479" y="734" width="119" height="7" rx="3.5" fill="#617e6a"/>
+   <rect x="479" y="750" width="139" height="5" rx="2.5" fill="#c4d3c8"/>
+   <rect x="662" y="647" width="172" height="10" rx="5" fill="#496e56"/>
+   <rect x="662" y="675" width="221" height="6" rx="3" fill="#c6d7ca"/>
+   <rect x="662" y="692" width="196" height="6" rx="3" fill="#d3e0d6"/>
+   <rect x="662" y="724" width="104" height="27" rx="8" fill="#deeee1"/>
+   <rect x="680" y="735" width="68" height="5" rx="2.5" fill="#779e83"/>
+  </g>
+ </g>
+</g>
+<g id="floating-panels" aria-label="Companion mobile application" transform="rotate(5 1003 589)">
+ <g class="float-b">
+  <g id="phone" class="arrive phone-frame">
+   <rect x="884" y="312" width="239" height="544" rx="41" fill="url(#mn-metal)" filter="url(#mn-panel-shadow)"/>
+   <rect x="885" y="313" width="237" height="542" rx="40" stroke="url(#mn-edge)" stroke-width="1.5"/>
+   <rect x="894" y="323" width="219" height="521" rx="33" fill="#11261b"/>
+   <rect x="901" y="333" width="205" height="500" rx="27" fill="#f7faf5"/>
+   <rect x="969" y="342" width="68" height="12" rx="6" fill="#152d20"/>
+   <path d="M880 420V458M1126 421V470" stroke="#466451" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="phone-content" class="arrive app-content" clip-path="url(#mn-phone-content)">
+   <path d="M922 380L917 385L922 390" stroke="#365a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <rect x="942" y="381" width="92" height="8" rx="4" fill="#537b60"/>
+   <circle cx="1082" cy="385" r="10" fill="#dcebe0"/>
+   <rect x="918" y="408" width="171" height="99" rx="13" fill="#daeee0"/>
+   <circle cx="1054" cy="433" r="12" fill="#f5fbf0"/>
+   <path d="M918 484L965 433L1016 483L1048 451L1089 490V507H918Z" fill="#8dbf9e"/>
+   <path d="M918 494Q959 472 1001 491T1089 478V494Q1089 507 1076 507H931Q918 507 918 494Z" fill="#129d63"/>
+   <rect x="918" y="524" width="105" height="8" rx="4" fill="#496e55"/>
+   <g id="app-list-row-one">
+    <rect x="918" y="548" width="48" height="44" rx="9" fill="#e1eee3"/>
+    <path d="M918 582L937 560L953 579L966 568V592H918Z" fill="#95bda0"/>
+    <rect x="979" y="555" width="88" height="7" rx="3.5" fill="#5c7e65"/>
+    <rect x="979" y="571" width="64" height="5" rx="2.5" fill="#b8cdbd"/>
+    <path d="M1083 566L1087 570L1083 574" stroke="#9eb6a6" stroke-width="1.5" stroke-linecap="round"/>
+   </g>
+   <g id="app-list-row-two">
+    <rect x="918" y="606" width="48" height="44" rx="9" fill="#e4eee1"/>
+    <circle cx="953" cy="617" r="5" fill="#c7dbc4"/>
+    <path d="M918 640L934 619L950 639L958 631L966 642V650H918Z" fill="#a9c4a4"/>
+    <rect x="979" y="613" width="75" height="7" rx="3.5" fill="#5c7e65"/>
+    <rect x="979" y="629" width="92" height="5" rx="2.5" fill="#b8cdbd"/>
+    <path d="M1083 624L1087 628L1083 632" stroke="#9eb6a6" stroke-width="1.5" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g id="phone-form" class="arrive app-form">
+   <rect x="918" y="670" width="171" height="28" rx="8" fill="#ffffff" stroke="#d9e4da"/>
+   <rect x="930" y="682" width="77" height="5" rx="2.5" fill="#c4d5c8"/>
+   <rect x="918" y="708" width="171" height="28" rx="8" fill="#ffffff" stroke="#d9e4da"/>
+   <rect x="930" y="720" width="103" height="5" rx="2.5" fill="#c4d5c8"/>
+   <rect x="918" y="746" width="171" height="32" rx="9" fill="url(#mn-green)"/>
+   <rect x="964" y="759" width="79" height="6" rx="3" fill="#e4f8ec"/>
+  </g>
+  <g id="phone-bottom-navigation" class="arrive app-navigation">
+   <path d="M912 791H1095" stroke="#dce7dd"/>
+   <path d="M938 808L945 802L952 808V818H938Z" fill="#129d63"/>
+   <circle cx="1003" cy="809" r="5" stroke="#95ae9c" stroke-width="1.7"/><path d="M1007 813L1011 817" stroke="#95ae9c" stroke-width="1.7" stroke-linecap="round"/>
+   <circle cx="1062" cy="806" r="3" stroke="#95ae9c" stroke-width="1.7"/><path d="M1056 817Q1056 811 1062 811Q1068 811 1068 817" stroke="#95ae9c" stroke-width="1.7" stroke-linecap="round"/>
+   <rect x="975" y="826" width="56" height="3" rx="1.5" fill="#a1b7a7"/>
+  </g>
+ </g>
+</g>
+<g id="accent" transform="matrix(.94 .065 -.11 .96 85 0)">
+ <g class="float-a"><g class="arrive accent-layer">
+  <path d="M80 439V368Q80 351 96 351" stroke="#b9f1d1" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>
+ </g></g>
+</g>
+</svg>

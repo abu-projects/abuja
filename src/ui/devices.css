@@ -1,0 +1,73 @@
+/* Real raster hardware frames. The screenshot stays on a separate editable layer. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.hero-grid { grid-template-columns: .93fr 1.07fr; gap: 3%; padding-block: 2.5rem 3rem; }
+.hero h1 { font-size: clamp(4.2rem, 6.2vw, 7rem); }
+.hero .lead { margin-block: 1.5rem; }
+.hero-art { min-width: 0; aspect-ratio: auto; align-self: center; }
+.device-slides { position: relative; aspect-ratio: 1.5; isolation: isolate; }
+.device-slide { position: absolute; inset: 0; display: flex; align-items: center; }
+.device-slide[hidden] { display: none !important; }
+.device-pair { position: relative; width: 100%; aspect-ratio: 1.5; perspective: 1200px; }
+.hardware { position: absolute; filter: drop-shadow(0 1.3rem 1.2rem #00000030); }
+.hardware-frame { position: relative; z-index: 2; width: 100%; height: auto; pointer-events: none; }
+.hardware-screen { position: absolute; z-index: 1; overflow: hidden; background: #fff; }
+.hardware-screen > img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center top; border-radius: 0; }
+.macbook { width: 96%; left: -2%; top: 2%; transform: rotateY(-7deg) rotateX(3deg) rotateZ(-2deg); }
+.macbook .hardware-screen { left: 9.3985%; top: 10.5857%; width: 81.203%; height: 78.8285%; border-radius: 1.4% 1.4% 0 0; }
+.iphone { width: 24%; right: 0; bottom: 2%; transform: rotateY(-8deg) rotateZ(4deg); }
+.iphone .hardware-screen { left: 7.1124%; top: 3.5436%; width: 85.7752%; height: 92.9128%; border-radius: 12% / 5.5%; padding-top: 9%; }
+.laptop-only .macbook { width: 100%; left: 0; top: 0; }
+.device-carousel-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--night-line); }
+.device-carousel-footer > div:first-child { min-width: 0; flex: 1; }
+.device-carousel-footer .carousel-controls { flex: 0 0 auto; }
+.showcase-label { display: block; color: #a7bdb0; font-size: .8rem; }
+.showcase-project { display: block; color: var(--light-ink); font: 700 1.6rem/1.2 Decalotype, sans-serif; margin-top: .35rem; }
+.carousel-controls { display: flex; gap: .5rem; align-items: center; }
+.carousel-controls button { min-height: 2.75rem; min-width: 2.75rem; border: 1px solid #b9f1d145; color: var(--light-ink); background: transparent; border-radius: .3rem; font-size: 1rem; padding: .5rem .7rem; }
+.carousel-controls button:hover, .carousel-controls button[aria-pressed=true] { background: var(--mint); border-color: var(--mint); color: var(--night); }
+.carousel-controls .carousel-page { min-width: 1.8rem; padding-inline: .4rem; border-color: transparent; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.carousel-controls .carousel-pause { font-size: .8rem; min-width: 3.5rem; }
+.device-slide.is-entering { animation: device-arrive .65s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes device-arrive { from { opacity: 0; transform: translate3d(2.2rem,0,0) rotateY(5deg); } to { opacity: 1; transform: translate3d(0,0,0) rotateY(0); } }
+.hero-art:focus-visible, .projects:focus-visible { outline: 2px solid var(--brand); outline-offset: 8px; }
+.service-space { display: flex; align-items: center; }
+.service-device-preview { width: 100%; }
+.service-device-preview .device-pair { width: 108%; margin-left: -4%; }
+.scene-caption { bottom: 0; }
+.project .mock { overflow: visible; aspect-ratio: 1.5; }
+.project .mock .hardware-screen > img { width: 100%; height: 100%; margin: 0; }
+.project .mock .hardware-frame { width: 100%; max-width: 100%; }
+.projects.carousel-ready .project { min-height: 39rem; border-top: 0; padding-block: 3rem 4rem; }
+.projects.carousel-ready .project.is-entering { animation: device-arrive .55s cubic-bezier(.2,.7,.2,1) both; }
+.project-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #bed0c3; padding-block: 1.25rem 2rem; }
+.project-carousel-controls > span { color: var(--body); font-size: .875rem; }
+.project-carousel-controls .carousel-controls button { color: var(--forest); border-color: #adc1b3; }
+.project-carousel-controls .carousel-controls button:hover, .project-carousel-controls .carousel-controls button[aria-pressed=true] { color: #fff; background: var(--forest); }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .hero h1 { font-size: clamp(4.2rem, 6.7vw, 5.7rem); }
+  .carousel-controls { gap: .25rem; }
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding-block: 3rem 0; }
+  .hero h1 { font-size: clamp(3.8rem, 12vw, 6.5rem); }
+  .hero-art { width: min(100%, 38rem); aspect-ratio: auto; margin-block: 1rem 2rem; }
+  .service-space { display: none; }
+  .project .mock { aspect-ratio: 1.5; }
+  .projects.carousel-ready .project { min-height: 0; padding-block: 2rem 3rem; }
+}
+@media (max-width: 560px) {
+  .hero-art { margin-top: 0; }
+  .hero h1 { font-size: clamp(3.3rem, 13vw, 4.4rem); }
+  .device-carousel-footer { flex-wrap: wrap; padding-top: .75rem; gap: .75rem; }
+  .device-carousel-footer > div:first-child { flex-basis: 100%; }
+  .device-carousel-footer .carousel-controls { width: 100%; justify-content: space-between; }
+  .showcase-project { font-size: 1.4rem; }
+  .carousel-controls { gap: .15rem; }
+  .carousel-controls button { padding: .4rem .6rem; }
+  .carousel-controls .carousel-page { min-width: 1.4rem; padding-inline: .25rem; }
+  .project-carousel-controls { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .device-slide.is-entering, .projects.carousel-ready .project.is-entering { animation: none; }
+  .hardware { transform: none; }
+}
