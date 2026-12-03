@@ -1,7 +1,7 @@
 # Marknate — local animated version
 
-Work is on feature branch `3d`, shared through GitHub for review. No manual deployment
-has been performed as part of this redesign.
+Work is on feature branch `3d`, shared through GitHub for review. GitHub Pages builds
+and deploys this branch through `.github/workflows/pages.yml`.
 
 ## Run locally
 
@@ -20,6 +20,17 @@ npm run preview -- --port 5178
 
 The build goes to **dist-local/**. Existing **dist/** and Cloudflare deployment
 configuration remain separate. No deployment commands are included in these scripts.
+
+## GitHub Pages
+
+Pages must use **GitHub Actions** as its build source. Publishing the repository root
+directly serves Vite source modules and skips the shared HTML renderers, breaking
+the new styles, device composition and section content.
+
+The Pages workflow runs `npm ci` and `npm run build:pages`, then publishes only
+`dist-local/`. The Pages build uses `/tanja/` as its base so styles, scripts, fonts,
+logos and screenshots resolve under the repository URL. Local `npm run build`
+retains its portable relative base. Future pushes to `3d` rebuild the Pages site.
 
 ## Current visual direction
 
