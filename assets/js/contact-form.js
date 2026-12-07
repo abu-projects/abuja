@@ -1,5 +1,7 @@
 import { trackContactResult } from "../../src/analytics/entry.js";
 
+const confirmationDuration = 5000;
+
 (async function initialiseContact() {
   const form = document.getElementById("contact-form");
   if (!form) return;
@@ -8,6 +10,10 @@ import { trackContactResult } from "../../src/analytics/entry.js";
   const button = form.querySelector('[type="submit"]');
   const note = document.getElementById("delivery-note");
   const status = document.getElementById("form-status");
+  const formFields = form.querySelector(".contact-form-fields");
+  const formHeading = document.getElementById("contact-form-heading");
+  const confirmation = form.querySelector(".contact-confirmation");
+  const confirmationMessage = document.getElementById("contact-confirmation-message");
   const messages = {
     name: copy("Wie heisst du?", "Please enter your name."),
     email: copy("Gib eine gültige E-Mail-Adresse ein.", "Enter a valid email address."),
@@ -93,6 +99,7 @@ import { trackContactResult } from "../../src/analytics/entry.js";
       return;
     }
     const data = new FormData(form);
+    const submissionDialog = form.closest("dialog");
     button.disabled = true;
     button.textContent = copy("Wird gesendet…", "Sending…");
     status.textContent = "";
@@ -122,14 +129,31 @@ import { trackContactResult } from "../../src/analytics/entry.js";
         signal: AbortSignal.timeout(20000),
       });
       if (!response.ok || (await response.json()).success !== true) throw new Error("Delivery failed");
-      status.textContent = copy(
-        "Danke, deine Anfrage ist bei uns eingegangen.",
-        "Thank you. We have received your enquiry.",
-      );
       if (!testMode && response.headers.get("X-Marknate-Test") === "no" && !data.get("website")) {
         trackContactResult("received");
       }
       form.reset();
+      for (const field of fields) field.removeAttribute("aria-invalid");
+      const activeElement = document.activeElement;
+      const shouldFocus = form.contains(activeElement) || (
+        activeElement === document.body && form.closest("dialog") === submissionDialog &&
+        (!submissionDialog || submissionDialog.open)
+      );
+      formFields.inert = true;
+      confirmation.hidden = false;
+      confirmationMessage.textContent = copy(
+        "Danke, deine Anfrage ist bei uns eingegangen.",
+        "Thank you. We have received your enquiry.",
+      );
+      if (shouldFocus) confirmation.focus();
+      window.setTimeout(() => {
+        const restoreFocus = document.activeElement === confirmation;
+        confirmation.hidden = true;
+        confirmationMessage.textContent = "";
+        formFields.inert = false;
+        button.disabled = false;
+        if (restoreFocus) formHeading.focus();
+      }, confirmationDuration);
     } catch {
       if (!testMode) trackContactResult("delivery");
       status.textContent = copy(
@@ -137,7 +161,7 @@ import { trackContactResult } from "../../src/analytics/entry.js";
         "We could not send your enquiry. Please try again later.",
       );
     } finally {
-      button.disabled = false;
+      button.disabled = !confirmation.hidden;
       button.textContent = sendLabel;
     }
   });

@@ -8,6 +8,7 @@ const copy = {
     message: "Deine Nachricht", placeholder: "Was möchtest du erreichen?",
     consent: "Ich akzeptiere die", privacy: "Datenschutzerklärung",
     delivery: "Deine Anfrage geht direkt an ABUJA.", send: "Anfrage senden",
+    successHeading: "Anfrage gesendet",
     fallback: "Schreib uns per E-Mail", close: "Schliessen",
   },
   en: {
@@ -17,6 +18,7 @@ const copy = {
     message: "Your message", placeholder: "What would you like to achieve?",
     consent: "I agree to the", privacy: "Privacy Policy",
     delivery: "Your enquiry goes directly to ABUJA.", send: "Send enquiry",
+    successHeading: "Enquiry sent",
     fallback: "Email the studio", close: "Close",
   },
 };
@@ -24,27 +26,34 @@ const copy = {
 export function renderContactForm(locale, base) {
   const t = copy[locale];
   return `<form id="contact-form" aria-labelledby="contact-form-heading" action="${escape(href("/php/contact.php", base))}" method="post">
-    <header class="contact-form-heading">
-      <span class="contact-icon-tile"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
-      <div><h3 id="contact-form-heading">${t.heading}</h3><p>${t.intro}</p></div>
-    </header>
-    <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
-    <div><label for="name">${t.name}</label><input required id="name" name="name" autocomplete="name" /></div>
-    <div><label for="email">${t.email}</label><input required type="email" id="email" name="email" autocomplete="email" /></div>
-    <div><label for="company">${t.company}</label><input id="company" name="company" autocomplete="organization" /></div>
-    <div>
-      <label for="interest">${t.interest}</label>
-      <select id="interest" name="interest"><option value="">${t.choose}</option>${t.topics.map((topic) => `<option>${escape(topic)}</option>`).join("")}</select>
+    <div class="contact-form-fields">
+      <header class="contact-form-heading">
+        <span class="contact-icon-tile"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+        <div><h3 id="contact-form-heading" tabindex="-1">${t.heading}</h3><p>${t.intro}</p></div>
+      </header>
+      <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+      <div><label for="name">${t.name}</label><input required id="name" name="name" autocomplete="name" /></div>
+      <div><label for="email">${t.email}</label><input required type="email" id="email" name="email" autocomplete="email" /></div>
+      <div><label for="company">${t.company}</label><input id="company" name="company" autocomplete="organization" /></div>
+      <div>
+        <label for="interest">${t.interest}</label>
+        <select id="interest" name="interest"><option value="">${t.choose}</option>${t.topics.map((topic) => `<option>${escape(topic)}</option>`).join("")}</select>
+      </div>
+      <div><label for="message">${t.message}</label><textarea required minlength="10" id="message" name="message" rows="4" placeholder="${t.placeholder}"></textarea></div>
+      <div class="consent">
+        <input required type="checkbox" id="privacy" name="privacy" value="yes" />
+        <label for="privacy">${t.consent} <a href="${escape(href(getPage("privacy")[locale].path, base))}">${t.privacy}</a>.</label>
+      </div>
+      <p id="delivery-note">${t.delivery}</p>
+      <button type="submit" class="pill" aria-describedby="delivery-note" disabled>${t.send}</button>
+      <noscript><a href="mailto:info@abuja.ch">${t.fallback}</a></noscript>
+      <p id="form-status" role="status" aria-live="polite"></p>
     </div>
-    <div><label for="message">${t.message}</label><textarea required minlength="10" id="message" name="message" rows="4" placeholder="${t.placeholder}"></textarea></div>
-    <div class="consent">
-      <input required type="checkbox" id="privacy" name="privacy" value="yes" />
-      <label for="privacy">${t.consent} <a href="${escape(href(getPage("privacy")[locale].path, base))}">${t.privacy}</a>.</label>
+    <div class="contact-confirmation" hidden tabindex="-1" role="group" aria-labelledby="contact-confirmation-heading" aria-describedby="contact-confirmation-message">
+      <span class="contact-confirmation-icon" aria-hidden="true"></span>
+      <h3 id="contact-confirmation-heading">${t.successHeading}</h3>
+      <p id="contact-confirmation-message" role="status"></p>
     </div>
-    <p id="delivery-note">${t.delivery}</p>
-    <button type="submit" class="pill" aria-describedby="delivery-note" disabled>${t.send}</button>
-    <noscript><a href="mailto:info@abuja.ch">${t.fallback}</a></noscript>
-    <p id="form-status" role="status" aria-live="polite"></p>
   </form>`;
 }
 

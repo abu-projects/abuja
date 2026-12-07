@@ -48,6 +48,38 @@
 .contact-redesign address a:not(.pill):hover { color: var(--green); }
 .contact-redesign address a:not(.pill) .contact-icon { color: var(--green); }
 .contact-redesign form { padding: clamp(1.25rem, 2.5vw, 2.5rem); gap: 1rem; align-content: start; }
+.contact-form-fields, .contact-confirmation { grid-area: 1 / 1; }
+.contact-form-fields { display: grid; gap: 1rem; min-width: 0; }
+.contact-form-fields[inert] { visibility: hidden; }
+.contact-confirmation:not([hidden]) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .85rem;
+  min-block-size: 15rem;
+  padding: 1rem;
+  text-align: center;
+}
+.contact-confirmation h3 { margin: 0; font-size: 1.8rem; }
+.contact-confirmation p { margin: 0; }
+.contact-confirmation-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mint) 60%, var(--pale));
+  color: var(--forest);
+}
+.contact-confirmation-icon::before {
+  content: '';
+  inline-size: .8rem;
+  block-size: 1.45rem;
+  border: solid currentColor;
+  border-width: 0 .18rem .18rem 0;
+  translate: 0 -.15rem;
+  rotate: 45deg;
+}
 .contact-form-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
 .contact-icon-tile { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; flex: 0 0 auto; background: color-mix(in srgb, var(--mint) 50%, var(--pale)); color: var(--forest); border-radius: .9rem; }
 .contact-icon-tile .contact-icon { width: 2rem; height: 2rem; }
@@ -207,6 +239,8 @@
   background: none;
   box-shadow: none;
 }
+
+.contact-dialog .contact-form-fields[inert] { display: none; }
 
 .contact-dialog .contact-form-heading {
   padding-inline-end: 2.8rem;
