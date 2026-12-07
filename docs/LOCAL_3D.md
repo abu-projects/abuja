@@ -28,7 +28,7 @@ directly serves Vite source modules and skips the shared HTML renderers, breakin
 the new styles, device composition and section content.
 
 The Pages workflow runs `npm ci` and `npm run build:pages`, then publishes only
-`dist-local/`. The Pages build uses `/tanja/` as its base so styles, scripts, fonts,
+`dist-local/`. The workflow uses the configured Pages URL path as the build base so styles, scripts, fonts,
 logos and screenshots resolve under the repository URL. Local `npm run build`
 retains its portable relative base. Future pushes to `3d` rebuild the Pages site.
 

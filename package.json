@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "build:pages": "vite build --base=/tanja/",
+    "build:pages": "vite build",
     "package:hosting": "node scripts/package-hosting.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
