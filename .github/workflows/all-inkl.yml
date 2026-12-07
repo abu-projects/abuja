@@ -1,0 +1,78 @@
+name: Deploy Marknate to ALL-INKL
+
+on:
+  push:
+    branches: ['3d']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: all-inkl-marknate
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build the hosting files
+        run: |
+          npm ci
+          npm run package:hosting -- --site-only
+          test -f dist-local/index.html
+          test -f dist-local/en.html
+          test -f dist-local/php/contact.php
+          test ! -e dist-local/php/config.php
+          php -l dist-local/php/contact.php
+      - name: Install the FTPS client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+      - name: Upload and verify the site over FTPS
+        env:
+          ALL_INKL_FTP_HOST: ${{ secrets.ALL_INKL_FTP_HOST }}
+          ALL_INKL_FTP_USER: ${{ secrets.ALL_INKL_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.ALL_INKL_FTP_PASSWORD }}
+        run: |
+          if [[ ! "$ALL_INKL_FTP_HOST" =~ ^[a-zA-Z0-9.-]+$ || ! "$ALL_INKL_FTP_USER" =~ ^[a-zA-Z0-9._-]+$ || -z "$LFTP_PASSWORD" ]]; then
+            echo "::error::Set ALL_INKL_FTP_HOST, ALL_INKL_FTP_USER and ALL_INKL_FTP_PASSWORD in repository Actions secrets. Use a hostname without a URL scheme or port."
+            exit 1
+          fi
+          if [[ "$(git ls-remote origin refs/heads/3d | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "::error::This revision is no longer the tip of 3d. Deploy its current revision instead."
+            exit 1
+          fi
+
+          lftp --norc <<LFTP
+          set cmd:fail-exit true
+          set net:max-retries 2
+          set net:timeout 20
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set xfer:use-temp-file true
+          open --env-password -u "$ALL_INKL_FTP_USER" "ftp://$ALL_INKL_FTP_HOST:21"
+          mirror --reverse --no-perms --upload-older --parallel=4 --exclude-glob index.html --exclude-glob en.html dist-local/ ./
+          put dist-local/en.html -o en.html
+          put dist-local/index.html -o index.html
+          get index.html -o "$RUNNER_TEMP/marknate-index.html"
+          get en.html -o "$RUNNER_TEMP/marknate-en.html"
+          get php/contact.php -o "$RUNNER_TEMP/marknate-contact.php"
+          bye
+          LFTP
+
+          cmp dist-local/index.html "$RUNNER_TEMP/marknate-index.html"
+          cmp dist-local/en.html "$RUNNER_TEMP/marknate-en.html"
+          cmp dist-local/php/contact.php "$RUNNER_TEMP/marknate-contact.php"

@@ -64,6 +64,81 @@
   font-size: .95rem;
 }
 .contact-redesign select { padding-right: 2.5rem; }
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .contact-redesign #interest,
+  .contact-redesign #interest::picker(select) {
+    appearance: base-select;
+  }
+
+  .contact-redesign #interest {
+    align-items: center;
+    gap: .75rem;
+    padding-inline-end: .85rem;
+    background-image: none;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .contact-redesign #interest::picker-icon {
+    color: var(--forest);
+  }
+
+  .contact-redesign #interest:open {
+    border-color: var(--green);
+  }
+
+  .contact-redesign #interest:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .contact-redesign #interest::picker(select) {
+    box-sizing: border-box;
+    inline-size: anchor-size(inline);
+    min-inline-size: 0;
+    max-inline-size: calc(100vw - 2rem);
+    margin-block: .35rem;
+    padding: .3rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--forest) 35%, transparent);
+  }
+
+  .contact-redesign #interest option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: .55rem 2.1rem .55rem .7rem;
+    border-radius: .45rem;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .contact-redesign #interest option:checked {
+    background: color-mix(in srgb, var(--mint) 55%, var(--paper));
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  .contact-redesign #interest option:is(:hover, :focus-visible) {
+    background: var(--pale);
+    outline: 1px solid var(--green);
+    outline-offset: -1px;
+  }
+
+  .contact-redesign #interest option::checkmark {
+    position: absolute;
+    inset-inline-end: .7rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    color: var(--forest);
+  }
+}
 .contact-redesign textarea { min-height: 7rem; }
 .contact-redesign .consent { align-items: flex-start; gap: .7rem; }
 .contact-redesign .consent input { margin: .15rem 0 0; flex: 0 0 auto; accent-color: var(--green); }

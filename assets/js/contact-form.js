@@ -34,21 +34,38 @@
   }
 
   let endpoint;
-  if (location.protocol !== "file:" && !location.hostname.endsWith(".github.io")) {
-    for (const path of ["/submit", "/api/contact"]) {
+  let testMode = false;
+  let captchaEnabled = false;
+  const staticPreview = location.protocol === "file:" || location.hostname.endsWith(".github.io");
+  const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  let allowDraft = staticPreview || localPreview;
+  const unavailableMessage = copy(
+    "Das Kontaktformular ist momentan nicht verfügbar. Bitte versuche es später erneut.",
+    "The contact form is temporarily unavailable. Please try again later.",
+  );
+  if (!staticPreview) {
+    // Resolve the portable PHP handler beside either language page, including subfolders.
+    for (const path of [new URL("php/contact.php", document.baseURI).href, "/submit", "/api/contact"]) {
       try {
         const check = await fetch(path, {
           method: "OPTIONS",
           cache: "no-store",
           signal: AbortSignal.timeout(2000),
         });
-        if (check.headers.get("X-Marknate-Delivery") === "draft") break;
-        if (check.ok && check.headers.get("X-Marknate-Delivery") === "server") {
+        const delivery = check.headers.get("X-Marknate-Delivery");
+        if (delivery === "draft") {
+          allowDraft = true;
+          break;
+        }
+        if (check.ok && delivery === "server") {
           endpoint = path;
+          testMode = check.headers.get("X-Marknate-Test") === "yes";
+          const captcha = check.headers.get("X-Marknate-Captcha");
+          captchaEnabled = captcha === null ? Boolean(form.dataset.recaptchaSiteKey) : captcha === "recaptcha";
           break;
         }
       } catch {
-        /* File servers and offline previews use the email draft. */
+        /* Try the next handler if the request fails. */
       }
     }
   }
@@ -57,8 +74,10 @@
   if (endpoint) {
     form.action = endpoint;
     button.textContent = sendLabel;
-    note.textContent = copy("Deine Anfrage geht direkt an Tanja.", "Your enquiry goes directly to Tanja.");
-    const key = form.dataset.recaptchaSiteKey;
+    note.textContent = testMode
+      ? copy("Testmodus: Deine Anfrage geht an das Test-Postfach.", "Test mode: your enquiry goes to the test mailbox.")
+      : copy("Deine Anfrage geht direkt an Tanja.", "Your enquiry goes directly to Tanja.");
+    const key = captchaEnabled && form.dataset.recaptchaSiteKey;
     if (key) {
       captchaReady = new Promise((resolve) => {
         const script = document.createElement("script");
@@ -69,11 +88,20 @@
       });
     }
   }
-  form.dataset.delivery = endpoint ? "server" : "draft";
-  button.disabled = false;
+  const unavailable = !endpoint && !allowDraft;
+  form.dataset.delivery = endpoint ? "server" : unavailable ? "unavailable" : "draft";
+  button.disabled = unavailable;
+  if (unavailable) {
+    button.textContent = copy("Momentan nicht verfügbar", "Temporarily unavailable");
+    note.textContent = unavailableMessage;
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (unavailable) {
+      status.textContent = unavailableMessage;
+      return;
+    }
     if (button.disabled) return;
     const firstError = fields.filter((field) => !validate(field))[0];
     if (firstError) {
@@ -106,6 +134,7 @@
     button.textContent = copy("Wird gesendet…", "Sending…");
     status.textContent = "";
     try {
+      if (captchaEnabled && !captchaReady) throw new Error("Captcha configuration missing");
       if (captchaReady) {
         const token = await Promise.race([
           captchaReady.then(
@@ -122,6 +151,7 @@
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
+        signal: AbortSignal.timeout(20000),
       });
       if (!response.ok || (await response.json()).success !== true) throw new Error("Delivery failed");
       status.textContent = copy(
@@ -131,8 +161,8 @@
       form.reset();
     } catch {
       status.textContent = copy(
-        "Der Versand hat nicht geklappt. Versuch es erneut oder schreib an tanja@marknate.ch.",
-        "We could not send your enquiry. Try again or email tanja@marknate.ch.",
+        "Der Versand hat nicht geklappt. Bitte versuche es später erneut.",
+        "We could not send your enquiry. Please try again later.",
       );
     } finally {
       button.disabled = false;
