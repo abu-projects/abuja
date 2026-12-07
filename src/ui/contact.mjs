@@ -50,9 +50,11 @@ export function renderContactForm(locale, base) {
       <p id="form-status" role="status" aria-live="polite"></p>
     </div>
     <div class="contact-confirmation" hidden tabindex="-1" role="group" aria-labelledby="contact-confirmation-heading" aria-describedby="contact-confirmation-message">
-      <span class="contact-confirmation-icon" aria-hidden="true"></span>
-      <h3 id="contact-confirmation-heading">${t.successHeading}</h3>
-      <p id="contact-confirmation-message" role="status"></p>
+      <div class="contact-confirmation-content">
+        <span class="contact-confirmation-icon" aria-hidden="true"></span>
+        <h3 id="contact-confirmation-heading">${t.successHeading}</h3>
+        <p id="contact-confirmation-message" role="status"></p>
+      </div>
     </div>
   </form>`;
 }

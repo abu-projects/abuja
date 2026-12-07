@@ -54,12 +54,11 @@
 .contact-confirmation:not([hidden]) {
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: .85rem;
   min-block-size: 15rem;
   padding: 1rem;
   text-align: center;
 }
+.contact-confirmation-content { display: grid; justify-items: center; gap: .85rem; }
 .contact-confirmation h3 { margin: 0; font-size: 1.8rem; }
 .contact-confirmation p { margin: 0; }
 .contact-confirmation-icon {

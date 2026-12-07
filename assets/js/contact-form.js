@@ -13,6 +13,7 @@ const confirmationDuration = 5000;
   const formFields = form.querySelector(".contact-form-fields");
   const formHeading = document.getElementById("contact-form-heading");
   const confirmation = form.querySelector(".contact-confirmation");
+  const confirmationContent = confirmation.querySelector(".contact-confirmation-content");
   const confirmationMessage = document.getElementById("contact-confirmation-message");
   const messages = {
     name: copy("Wie heisst du?", "Please enter your name."),
@@ -145,7 +146,10 @@ const confirmationDuration = 5000;
         "Danke, deine Anfrage ist bei uns eingegangen.",
         "Thank you. We have received your enquiry.",
       );
-      if (shouldFocus) confirmation.focus();
+      if (shouldFocus) {
+        confirmation.focus({ preventScroll: true });
+        confirmationContent.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
       window.setTimeout(() => {
         const restoreFocus = document.activeElement === confirmation;
         confirmation.hidden = true;
