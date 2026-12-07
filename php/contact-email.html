@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neue Projektanfrage</title>
+  <style>
+    @media only screen and (max-width: 480px) {
+      .email-edge { padding: 12px 8px !important; }
+      .email-section { padding-left: 16px !important; padding-right: 16px !important; }
+      .email-brand { width: 99px !important; }
+      .email-brand-label { font-size: 13px !important; }
+      .email-icon-cell, .email-icon { width: 40px !important; }
+      .email-icon { height: 40px !important; }
+      .email-heading { font-size: 23px !important; }
+    }
+  </style>
+</head>
+<body bgcolor="#e3f2e9" style="margin:0;padding:0;background-color:#e3f2e9;color:#121916;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#e3f2e9">
+    <tr>
+      <td class="email-edge" align="center" style="padding:24px 12px;">
+        <!--[if mso]><table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" align="center" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:640px;background-color:#ffffff;border:1px solid #d5e6dd;border-radius:24px;border-collapse:separate;box-shadow:0 12px 24px rgba(25,76,54,.12);">
+          <tr>
+            <td class="email-section" style="padding:20px 28px;border-bottom:1px solid #e7eeea;border-radius:23px 23px 0 0;background-color:#f8fcf9;background-image:radial-gradient(ellipse at 100% -55%,#cae6d2 0%,#dcefe1 46%,transparent 47%),radial-gradient(ellipse at 110% 180%,#d9eddf 0%,#edf7ef 59%,transparent 60%);">
+              <img class="email-brand" src="https://abuja.ch/assets/imgs/email/abuja-logo.png" width="110" height="49" alt="Abuja" style="width:110px;height:auto;border:0;color:#10241b;font:bold 28px Arial,sans-serif;vertical-align:middle;"><span class="email-brand-label" style="display:inline-block;margin-left:12px;padding-left:12px;border-left:1px solid #aab9b1;color:#49554f;font-size:15px;line-height:1.35;vertical-align:middle;">Digitalstudio</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="email-section" style="padding:32px 28px 0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td class="email-icon-cell" width="54" valign="middle">
+                    <img class="email-icon" src="https://abuja.ch/assets/imgs/email/envelope.png" width="54" height="54" alt="" style="display:block;width:54px;height:54px;border:0;">
+                  </td>
+                  <td valign="middle" style="padding-left:16px;">
+                    <h1 class="email-heading" style="margin:0;color:#101714;font-family:Arial,Helvetica,sans-serif;font-size:31px;line-height:1.15;">Neue Projektanfrage</h1>
+                    <p style="margin:7px 0 0;color:#49554f;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45;">Eine neue Anfrage ist über deine Website eingegangen.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="email-section" style="padding:30px 28px 0;">
+              <table width="100%" cellspacing="0" cellpadding="0" border="0" style="table-layout:fixed;border:1px solid #b0c5ba;border-radius:12px;border-collapse:separate;">
+                <tr>
+                  <th scope="row" width="25%" align="left" valign="top" style="padding:12px 0 12px 14px;border-bottom:1px solid #e1e9e5;color:#49554f;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:400;line-height:1.4;">Name</th>
+                  <td valign="top" style="padding:12px 14px;border-bottom:1px solid #e1e9e5;color:#121916;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;word-wrap:break-word;">{{name}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" align="left" valign="top" style="padding:12px 0 12px 14px;border-bottom:1px solid #e1e9e5;color:#49554f;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:400;line-height:1.4;">E-Mail</th>
+                  <td valign="top" style="padding:12px 14px;border-bottom:1px solid #e1e9e5;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;word-wrap:break-word;"><a href="mailto:{{reply_address}}" style="color:#0c5538;text-decoration:underline;">{{email}}</a></td>
+                </tr>
+                <tr>
+                  <th scope="row" align="left" valign="top" style="padding:12px 0 12px 14px;border-bottom:1px solid #e1e9e5;color:#49554f;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:400;line-height:1.4;">Firma</th>
+                  <td valign="top" style="padding:12px 14px;border-bottom:1px solid #e1e9e5;color:#121916;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;word-wrap:break-word;">{{company}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" align="left" valign="top" style="padding:12px 0 12px 14px;color:#49554f;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:400;line-height:1.4;">Interesse</th>
+                  <td valign="top" style="padding:12px 14px;color:#121916;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;word-wrap:break-word;">{{interest}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="email-section" style="padding:26px 28px 0;">
+              <h2 style="margin:0 0 12px;color:#101714;font-family:Arial,Helvetica,sans-serif;font-size:21px;line-height:1.25;">Nachricht</h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="table-layout:fixed;">
+                <tr>
+                  <td bgcolor="#eaf4ec" style="padding:16px;background-color:#eaf4ec;border-radius:13px;color:#121916;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;overflow-wrap:anywhere;word-wrap:break-word;">{{message}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="email-section" align="center" style="padding:30px 28px 22px;border-radius:0 0 23px 23px;background-image:radial-gradient(ellipse at 92% 158%,#cfe8d5 0%,#e1f0e5 49%,transparent 50%),radial-gradient(ellipse at 0% 174%,#d9eddf 0%,#eff7f1 60%,transparent 61%);">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" style="padding:16px 0 0;border-top:1px solid #d9e5dd;font-family:Arial,Helvetica,sans-serif;">
+                    <img src="https://abuja.ch/assets/imgs/email/abuja-logo.png" width="66" height="29" alt="Abuja" style="width:66px;height:auto;border:0;color:#10241b;font:bold 18px Arial,sans-serif;vertical-align:middle;">
+                    <span style="color:#49554f;font-size:13px;vertical-align:middle;">&nbsp; Digitalstudio · Schweiz</span>
+                    <p style="margin:8px 0 0;color:#49554f;font-size:11px;line-height:1.5;overflow-wrap:anywhere;word-wrap:break-word;">{{metadata}}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

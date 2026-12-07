@@ -1,3 +1,5 @@
+import contactEmailTemplate from '../../php/contact-email.html';
+
 /**
  * Marknate Contact Form Handler – Cloudflare Worker
  * Endpunkt: /submit & /api/contact (POST)
@@ -105,20 +107,18 @@ export async function onRequestPost(context) {
             `IP: ${ip}`,
         ].join('\n');
 
-        const htmlBody = `<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"></head>
-<body style="font-family: Arial, sans-serif; color: #111;">
-  <h2>Neue Kontaktanfrage</h2>
-  <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
-  <p><strong>E-Mail:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-  <p><strong>Firma:</strong> ${escapeHtml(company || '—')}</p>
-  <p><strong>Thema:</strong> ${escapeHtml(interest || '—')}</p>
-  <p><strong>Nachricht:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-  <hr>
-  <p><small>Gesendet am: ${escapeHtml(date)} | Datenschutz akzeptiert: Ja | IP: ${escapeHtml(ip)}</small></p>
-</body>
-</html>`;
+        const fields = {
+            name: escapeHtml(fullName),
+            email: escapeHtml(email),
+            reply_address: escapeHtml(encodeURIComponent(email).replace('%40', '@')),
+            company: escapeHtml(company || '—'),
+            interest: escapeHtml(interest || '—'),
+            message: escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>'),
+            metadata: escapeHtml(`Gesendet am: ${date} · Datenschutz akzeptiert: Ja · IP: ${ip}`),
+        };
+        const htmlBody = contactEmailTemplate.replace(/\{\{(\w+)\}\}/g, (token, field) =>
+            Object.hasOwn(fields, field) ? fields[field] : token
+        );
 
         // ── Send via Resend API ─────────────────────────────────────
         const resendResponse = await fetch('https://api.resend.com/emails', {

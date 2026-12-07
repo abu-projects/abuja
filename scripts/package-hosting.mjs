@@ -13,8 +13,12 @@ execFileSync('npm', ['run', 'build'], { cwd: root, stdio: 'inherit' });
 cpSync(join(root, 'hosting'), output, { recursive: true });
 mkdirSync(join(output, 'php'), { recursive: true });
 cpSync(join(root, 'php', 'contact.php'), join(output, 'php', 'contact.php'));
+cpSync(join(root, 'php', 'contact-email.html'), join(output, 'php', 'contact-email.html'));
 
 writeAgentContent(output);
+// Email clients request these images from their permanent URLs.
+const emailImages = 'assets/imgs/email';
+cpSync(join(root, emailImages), join(output, emailImages), { recursive: true });
 execFileSync(process.execPath, ["scripts/check-seo.mjs", output], { cwd: root, stdio: "inherit" });
 
 mkdirSync(dirname(archive), { recursive: true });

@@ -115,19 +115,44 @@ fflush($lock);
 flock($lock, LOCK_UN);
 fclose($lock);
 
-$body = implode("\n", [
+$date = gmdate('c');
+$textBody = implode("\n", [
     $testMode ? 'TEST — Abuja Kontaktformular' : 'Neue Kontaktanfrage über abuja.ch',
     '', 'Name: ' . $name, 'E-Mail: ' . $email, 'Firma: ' . ($company ?: '—'),
     'Thema: ' . ($interest ?: '—'), '', 'Nachricht:', $message, '',
-    'Gesendet am: ' . gmdate('c'), 'Datenschutz akzeptiert: Ja',
+    'Gesendet am: ' . $date, 'Datenschutz akzeptiert: Ja',
 ]);
+$template = @file_get_contents(__DIR__ . '/contact-email.html');
+if ($template === false) {
+    error_log('Abuja contact email template could not be read.');
+    respond(503, ['success' => false, 'message' => 'E-Mail-Versand ist momentan nicht verfügbar.']);
+}
+$escape = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$htmlBody = strtr($template, [
+    '{{name}}' => $escape($name),
+    '{{email}}' => $escape($email),
+    '{{reply_address}}' => str_replace('%40', '@', rawurlencode($email)),
+    '{{company}}' => $escape($company !== '' ? $company : '—'),
+    '{{interest}}' => $escape($interest !== '' ? $interest : '—'),
+    '{{message}}' => nl2br($escape($message), false),
+    '{{metadata}}' => $escape('Gesendet am: ' . $date . ' · Datenschutz akzeptiert: Ja'),
+]);
+
+$boundary = 'abuja-' . bin2hex(random_bytes(16));
+$body = '';
+foreach (['text/plain' => $textBody, 'text/html' => $htmlBody] as $type => $content) {
+    $body .= "--{$boundary}\r\nContent-Type: {$type}; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($content));
+}
+$body .= "--{$boundary}--\r\n";
+
 $subject = ($testMode ? '[Abuja TEST]' : '[Abuja Kontaktformular]') . ' Neue Anfrage';
 $headers = [
     'From' => 'Abuja Website <' . $sender . '>',
     'Reply-To' => $email,
     'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => '8bit',
+    'Content-Type' => 'multipart/alternative; boundary="' . $boundary . '"',
 ];
 $envelopeSender = '-f' . escapeshellarg($sender);
 if (!mail($recipient, $subject, $body, $headers, $envelopeSender)) {
