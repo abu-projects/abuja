@@ -1,0 +1,117 @@
+name: Deploy abuja.ch to ALL-INKL
+
+on:
+  push:
+    branches: ['master']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abuja-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: abuja-production
+      url: https://abuja.ch/
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Test and build the Abuja release
+        env:
+          VITE_ANALYTICS_ENABLED: 'true'
+          VITE_ANALYTICS_DEBUG_MODE: 'false'
+          VITE_GA4_MEASUREMENT_ID: ${{ vars.ABUJA_GA4_MEASUREMENT_ID }}
+          VITE_GTM_CONTAINER_ID: ''
+        run: |
+          if [[ ! "$VITE_GA4_MEASUREMENT_ID" =~ ^G-[A-Z0-9]+$ ]]; then
+            echo "::error::Set the existing production measurement ID in the ABUJA_GA4_MEASUREMENT_ID Actions variable."
+            exit 1
+          fi
+          npm ci
+          npm test
+          npm run package:hosting
+          test ! -e dist-local/php/config.php
+          php -l dist-local/php/contact.php
+      - name: Install the FTPS client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+      - name: Verify the target and publish over FTPS
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.ALL_INKL_FTP_HOST }}
+          DEPLOY_USER: ${{ secrets.ALL_INKL_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.ALL_INKL_FTP_PASSWORD }}
+        run: |
+          if [[ ! "$DEPLOY_HOST" =~ ^[a-zA-Z0-9.-]+$ || ! "$DEPLOY_USER" =~ ^[a-zA-Z0-9._-]+$ || -z "$LFTP_PASSWORD" ]]; then
+            echo "::error::Set ALL_INKL_FTP_HOST, ALL_INKL_FTP_USER and ALL_INKL_FTP_PASSWORD in GitHub Actions secrets for the dedicated Abuja account."
+            exit 1
+          fi
+          if [[ "$(git ls-remote origin refs/heads/master | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "::error::This revision is no longer the tip of master."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error --retry 2 --max-time 30 \
+            --header 'Accept: text/html' --header 'Cache-Control: no-cache' \
+            --output "$RUNNER_TEMP/abuja-public-before.html" "https://abuja.ch/?release=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+          ftps() {
+            {
+              cat <<LFTP
+          set cmd:fail-exit true
+          set net:max-retries 2
+          set net:timeout 20
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set xfer:use-temp-file true
+          open --env-password -u "$DEPLOY_USER" "ftp://$DEPLOY_HOST:21"
+          LFTP
+              cat
+            } | lftp --norc
+          }
+
+          ftps <<LFTP
+          get index.html -o "$RUNNER_TEMP/abuja-ftp-before.html"
+          bye
+          LFTP
+          if ! cmp -s "$RUNNER_TEMP/abuja-public-before.html" "$RUNNER_TEMP/abuja-ftp-before.html"; then
+            echo "::error::The FTP document root does not match the live abuja.ch homepage. No files were uploaded."
+            exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/abuja-pages"
+          mv dist-local/index.html dist-local/en.html "$RUNNER_TEMP/abuja-pages/"
+          ftps <<LFTP
+          mirror --reverse --no-perms --upload-older --parallel=4 dist-local/assets/ assets/
+          mirror --reverse --no-perms --upload-older --exclude '^assets/' dist-local/ ./
+          put "$RUNNER_TEMP/abuja-pages/en.html" -o en.html
+          put "$RUNNER_TEMP/abuja-pages/index.html" -o index.html
+          bye
+          LFTP
+
+          for page in index.html en.html; do
+            public_path="$page"
+            if [[ "$page" == index.html ]]; then public_path=''; fi
+            curl --fail --silent --show-error --retry 2 --max-time 30 \
+              --header 'Accept: text/html' --header 'Cache-Control: no-cache' \
+              --output "$RUNNER_TEMP/$page" "https://abuja.ch/$public_path?release=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            cmp "$RUNNER_TEMP/abuja-pages/$page" "$RUNNER_TEMP/$page"
+          done
+          curl --fail --silent --show-error --max-time 20 --request OPTIONS \
+            --dump-header "$RUNNER_TEMP/abuja-contact-headers.txt" --output /dev/null \
+            https://abuja.ch/php/contact.php
+          grep -qi '^X-Marknate-Delivery: server' "$RUNNER_TEMP/abuja-contact-headers.txt"
