@@ -58,6 +58,9 @@ const og = (key, value) => meta(`og:${key}`, value, "property");
 export function metadata(page, locale, staging = false) {
   const { path, title, description } = page[locale];
   const url = abs(path);
+  const cover = page.type === "article" ? page[locale] : {};
+  const preview = abs(cover.image ?? socialImage);
+  const previewAlt = cover.imageAlt ?? brand;
   const tags = [`<title>${escape(title)}</title>`, meta("description", description),
     meta("robots", !staging && indexable(page) ? "index,follow,max-image-preview:large" : "noindex,follow"),
     meta("theme-color", "#073f2e")];
@@ -71,10 +74,10 @@ export function metadata(page, locale, staging = false) {
   }
   tags.push(og("type", page.type === "article" ? "article" : "website"), og("site_name", brand), og("title", title),
     og("description", description), og("url", url), og("locale", locales[locale].og),
-    og("locale:alternate", locales[opposite(locale)].og), og("image", abs(socialImage)),
-    og("image:width", 1200), og("image:height", 630), og("image:alt", brand),
+    og("locale:alternate", locales[opposite(locale)].og), og("image", preview),
+    og("image:width", cover.imageWidth ?? 1200), og("image:height", cover.imageHeight ?? 630), og("image:alt", previewAlt),
     meta("twitter:card", "summary_large_image"), meta("twitter:title", title), meta("twitter:description", description),
-    meta("twitter:image", abs(socialImage)), meta("twitter:image:alt", brand));
+    meta("twitter:image", preview), meta("twitter:image:alt", previewAlt));
   if (indexable(page)) tags.push(`<script type="application/ld+json">${structuredData(page, locale)}</script>`);
   return tags.join("\n    ");
 }

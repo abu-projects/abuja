@@ -1,0 +1,56 @@
+import { escape, getPage, href } from "../seo/site.mjs";
+
+const copy = {
+  de: {
+    heading: "Projektanfrage", intro: "Erzähl uns kurz von deinem Vorhaben.", name: "Dein Name",
+    email: "E-Mail", company: "Firma (optional)", interest: "Worum geht es?",
+    choose: "Bitte auswählen (optional)", topics: ["Neue Website", "Onlineshop", "App", "Marketing & Branding", "Ich weiss es noch nicht"],
+    message: "Deine Nachricht", placeholder: "Was möchtest du erreichen?",
+    consent: "Ich akzeptiere die", privacy: "Datenschutzerklärung",
+    delivery: "Deine Anfrage geht direkt an ABUJA.", send: "Anfrage senden",
+    fallback: "Schreib uns per E-Mail", close: "Schliessen",
+  },
+  en: {
+    heading: "Project enquiry", intro: "Tell us a little about what you have in mind.", name: "Your name",
+    email: "Email", company: "Company (optional)", interest: "What do you have in mind?",
+    choose: "Choose an option (optional)", topics: ["New website", "Online shop", "App", "Marketing & branding", "I am not sure yet"],
+    message: "Your message", placeholder: "What would you like to achieve?",
+    consent: "I agree to the", privacy: "Privacy Policy",
+    delivery: "Your enquiry goes directly to ABUJA.", send: "Send enquiry",
+    fallback: "Email the studio", close: "Close",
+  },
+};
+
+export function renderContactForm(locale, base) {
+  const t = copy[locale];
+  return `<form id="contact-form" aria-labelledby="contact-form-heading" action="${escape(href("/php/contact.php", base))}" method="post">
+    <header class="contact-form-heading">
+      <span class="contact-icon-tile"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+      <div><h3 id="contact-form-heading">${t.heading}</h3><p>${t.intro}</p></div>
+    </header>
+    <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+    <div><label for="name">${t.name}</label><input required id="name" name="name" autocomplete="name" /></div>
+    <div><label for="email">${t.email}</label><input required type="email" id="email" name="email" autocomplete="email" /></div>
+    <div><label for="company">${t.company}</label><input id="company" name="company" autocomplete="organization" /></div>
+    <div>
+      <label for="interest">${t.interest}</label>
+      <select id="interest" name="interest"><option value="">${t.choose}</option>${t.topics.map((topic) => `<option>${escape(topic)}</option>`).join("")}</select>
+    </div>
+    <div><label for="message">${t.message}</label><textarea required minlength="10" id="message" name="message" rows="4" placeholder="${t.placeholder}"></textarea></div>
+    <div class="consent">
+      <input required type="checkbox" id="privacy" name="privacy" value="yes" />
+      <label for="privacy">${t.consent} <a href="${escape(href(getPage("privacy")[locale].path, base))}">${t.privacy}</a>.</label>
+    </div>
+    <p id="delivery-note">${t.delivery}</p>
+    <button type="submit" class="pill" aria-describedby="delivery-note" disabled>${t.send}</button>
+    <noscript><a href="mailto:info@abuja.ch">${t.fallback}</a></noscript>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>`;
+}
+
+export function renderContactDialog(locale, base, onHome = false) {
+  return `<dialog class="contact contact-redesign contact-dialog" id="contact-dialog" aria-labelledby="contact-form-heading">
+    <button type="button" class="contact-dialog-close" data-contact-close aria-label="${copy[locale].close}">×</button>
+    ${onHome ? "" : renderContactForm(locale, base)}
+  </dialog>`;
+}

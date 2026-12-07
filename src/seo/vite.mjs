@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { renderContactDialog, renderContactForm } from "../ui/contact.mjs";
 import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
 import { pages } from "./content.mjs";
@@ -53,7 +54,8 @@ export function seoSite() {
         return html.replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
           .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
-          .replace("%%ABUJA_CONTACT_FORM%%", () => href("/php/contact.php", config.base))
+          .replace("<!-- abuja:contact-form -->", () => renderContactForm(locale, config.base))
+          .replace("<!-- abuja:contact-dialog -->", () => renderContactDialog(locale, config.base, true))
           .replace("<!-- marknate:toolkit -->", () => renderToolkit(locale))
           .replace("<!-- marknate:process -->", () => renderProcess(locale))
           .replaceAll(/%%ABUJA_(PRIVACY|LEGAL|LANG)%%/g, (_tag, type) => href(

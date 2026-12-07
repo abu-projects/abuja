@@ -1,3 +1,4 @@
+import { renderContactDialog } from "../ui/contact.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
 import { ancestors, brand, catalog, escape, getPage, home, href, locales, logo, opposite, booking } from "./site.mjs";
@@ -5,7 +6,8 @@ import { ancestors, brand, catalog, escape, getPage, home, href, locales, logo, 
 const labels = {
   de: {
     home: "Startseite", services: "Leistungen", projects: "Projekte", about: "Über uns", contact: "Kontakt",
-    articles: "Wissen", allArticles: "Alle Artikel", articleContact: "Erzähl uns von deinem Projekt", legal: "Impressum", privacy: "Datenschutz", skip: "Zum Inhalt", nav: "Hauptnavigation",
+    articles: "Wissen", allArticles: "Alle Artikel ansehen", read: "Artikel lesen",
+    articlesIntro: "Praxisnahe Artikel rund um Websites, digitale Strategien und Online-Kommunikation für Schweizer KMU.", articleContact: "Erzähl uns von deinem Projekt", legal: "Impressum", privacy: "Datenschutz", skip: "Zum Inhalt", nav: "Hauptnavigation",
     breadcrumbs: "Brotkrümelnavigation", related: "Passende Leistungen und Projekte", questions: "Häufige Fragen",
     ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
     missing: "Seite nicht gefunden", missingCopy: "Diese Adresse führt zu keiner Seite. Unsere Leistungen und Projekte findest du über die Startseite.",
@@ -13,7 +15,8 @@ const labels = {
   },
   en: {
     home: "Home", services: "Services", projects: "Projects", about: "About", contact: "Contact",
-    articles: "Articles", allArticles: "All Articles", articleContact: "Tell us about your project", legal: "Legal notice", privacy: "Privacy", skip: "Skip to content", nav: "Main navigation",
+    articles: "Articles", allArticles: "View all articles", read: "Read article",
+    articlesIntro: "Practical articles on websites, digital strategy and online communication for Swiss SMEs.", articleContact: "Tell us about your project", legal: "Legal notice", privacy: "Privacy", skip: "Skip to content", nav: "Main navigation",
     breadcrumbs: "Breadcrumb", related: "Related services and projects", questions: "Frequently asked questions",
     ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
     missing: "Page not found", missingCopy: "This address does not lead to a page. You can find our services and projects from the homepage.",
@@ -21,7 +24,7 @@ const labels = {
   },
 };
 
-const navigation = { services: "#schwerpunkte", projects: "#projekte", about: "#team", contact: "#kontakt" };
+const navigation = { services: "#schwerpunkte", projects: "#projekte", about: "#team", articles: "#articles", contact: "#contact-form" };
 const escapeText = (value) => escape(value);
 const pageHeading = (entry, locale) => entry === home ? labels[locale].home : entry[locale].heading;
 const tracking = (entry) => entry.type === "service" ? ` data-service-click="${entry.id}"`
@@ -45,14 +48,39 @@ function cards(entries, locale, base) {
   }).join("")}</ul>`;
 }
 
+const arrow = '<span aria-hidden="true">↗</span>';
+
+function renderImage(local, base, className, loading) {
+  return `<img class="${className}" src="${escape(href("/" + local.image.replace(/^\//, ""), base))}" width="${local.imageWidth}" height="${local.imageHeight}" alt="${escape(local.imageAlt)}" ${loading} decoding="async" />`;
+}
+
+function articleCards(entries, locale, base, onHome = false) {
+  return `<ul class="article-cards">${entries.map((entry) => {
+    const local = entry[locale];
+    return `<li class="article-card">
+      ${renderImage(local, base, "article-card-image", onHome ? 'loading="lazy" vite-ignore' : 'loading="lazy"')}
+      <div class="article-card-body">
+        <p class="article-category">${escape(local.category)}</p>
+        <h3 id="title-${entry.id}">${escape(local.heading)}</h3>
+        <p class="article-summary">${escape(local.description)}</p>
+        <a class="article-read" href="${escape(href(local.path, base))}" aria-labelledby="read-${entry.id} title-${entry.id}">
+          <span id="read-${entry.id}">${labels[locale].read}</span> ${arrow}
+        </a>
+      </div>
+    </li>`;
+  }).join("")}</ul>`;
+}
+
 export function renderRecentArticles(locale, base) {
   const l = labels[locale];
   const recent = catalog.filter((entry) => entry.type === "article" && !entry.noindex).slice(0, 3);
-  return `<section class="section" id="articles" aria-labelledby="articles-heading">
+  return `<section class="section article-preview" id="articles" aria-labelledby="articles-heading">
     <div class="wrap">
-      <h2 class="editorial-heading" id="articles-heading">${l.articles}</h2>
-      ${cards(recent, locale, base)}
-      <div class="seo-actions seo-article-index">${link(getPage("articles")[locale].path, l.allArticles, base, ' class="pill"')}</div>
+      <div class="article-preview-heading">
+        <div><h2 id="articles-heading">${l.articles}</h2><p>${l.articlesIntro}</p></div>
+        <a class="pill article-index-link" href="${escape(href(getPage("articles")[locale].path, base))}">${l.allArticles} ${arrow}</a>
+      </div>
+      ${articleCards(recent, locale, base, true)}
     </div>
   </section>`;
 }
@@ -76,17 +104,17 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const faqs = local.faqs?.length ? `<section><h2>${l.questions}</h2>${local.faqs.map(({ question, answer }) =>
     `<details data-faq><summary>${escapeText(question)}</summary><p>${escapeText(answer)}</p></details>`,
   ).join("")}</section>` : "";
-  const image = local.image ? `<img class="seo-project-image" src="${href("/" + local.image.replace(/^\//, ""), base)}" width="${local.imageWidth}" height="${local.imageHeight}" alt="${escape(local.imageAlt)}" fetchpriority="high" decoding="async" />` : "";
-  const contact = locales[locale].home + "#kontakt";
-  const cta = missing ? link(locales[locale].home, l.home, base, " class=\"pill\"")
+  const image = local.image ? renderImage(local, base, page.type === "article" ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
+  const contact = locales[locale].home + "#contact-form";
+  const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
     : ["legal", "privacy", "articles"].includes(page.type) ? ""
-      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill"')}</div>`
-      : `<div class="seo-actions">${link(contact, l.ask, base, " class=\"pill\"")}${link(booking, l.book, base, " data-consultation")}</div>`;
+      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}</div>`
+      : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
   const switchTarget = missing ? locales[other].home : page[other].path;
   const content = `<a class="skip" href="#main">${l.skip}</a>
     <header class="site-head"><div class="wrap bar seo-bar">
       <a class="wordmark" href="${href(locales[locale].home, base)}"><img src="${href("/" + logo, base)}" alt="${brand}" width="88" height="39" /></a>
-      <nav aria-label="${l.nav}" class="seo-nav">${Object.entries(navigation).map(([id, anchor]) => link(locales[locale].home + anchor, l[id], base)).join(" ")}</nav>
+      <nav aria-label="${l.nav}" class="seo-nav">${Object.entries(navigation).map(([id, anchor]) => link(locales[locale].home + anchor, l[id], base, id === "contact" ? " data-contact" : "")).join(" ")}</nav>
       ${link(switchTarget, l.language, base, ` class="lang" lang="${locales[other].lang}" hreflang="${locales[other].lang}" data-language-switch="${locales[other].lang}"`)}
     </div></header>
     <main id="main" class="wrap seo-main">
@@ -99,11 +127,12 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       </div>
       ${page.type === "article" ? `<article class="seo-copy" aria-labelledby="article-title">${sections}${faqs}</article>` : `<div class="seo-copy">${sections}${faqs}</div>`}
       ${page.type === "privacy" ? '<div data-cookie-settings></div>' : ""}
-      ${children.length ? `<section aria-label="${l.allArticles}">${cards(children, locale, base)}</section>` : ""}
+      ${children.length ? `<section aria-label="${l.allArticles}">${page.type === "articles" ? articleCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}
       ${cta}
     </main>
-    ${renderFooter(locale, base)}`;
+    ${renderFooter(locale, base)}
+    ${renderContactDialog(locale, base)}`;
   const type = ({
     project: "case-study", "project-hub": "projects", "service-hub": "services",
     "insights-hub": "insights", article: "insights",

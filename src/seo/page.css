@@ -140,11 +140,133 @@
   text-wrap: pretty;
 }
 
-#articles .seo-cards a {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.article-preview {
+  background: #f7f5f1;
 }
 
-.seo-article-index {
+.article-preview > .wrap {
+  width: min(95%, 86rem);
+}
+
+.article-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-block-end: clamp(1.75rem, 5vw, 3.75rem);
+}
+
+.article-preview-heading h2 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  margin-block-end: .55rem;
+}
+
+.article-preview-heading p {
+  color: #494b46;
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+
+.article-preview .article-index-link {
+  margin: 0;
+  min-height: 3.35rem;
+  padding-inline: 1.5rem;
+  font-size: 1.05rem;
+  background: #203719;
+  color: #fff;
+}
+
+.article-preview .article-index-link:hover {
+  background: #2e4c24;
+}
+
+.article-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(1rem, 1.7vw, 1.4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dfdfd6;
+  border-radius: .9rem;
+  background: #fbfaf7;
+}
+
+.article-card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.article-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: clamp(1.1rem, 2.2vw, 1.75rem);
+}
+
+.article-category {
+  border-radius: 2rem;
+  padding: .22em .85em;
+  background: #dee2d0;
+  color: #203719;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.article-card h3 {
+  font-size: clamp(1.48rem, 2.3vw, 2rem);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.article-summary {
+  color: #494b46;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.article-card .article-read {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: auto;
+  padding-block-start: .65rem;
+  color: #203719;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.article-read::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.article-card:focus-within {
+  outline: 2px solid #203719;
+  outline-offset: 3px;
+}
+
+.article-card:hover .article-read span:first-child {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.seo-article-image {
+  width: 100%;
+  height: auto;
   margin-block-start: 1.5rem;
+  border-radius: .9rem;
 }

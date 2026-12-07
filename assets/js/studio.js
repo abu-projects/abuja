@@ -44,7 +44,7 @@ document.querySelectorAll(".dialog-close").forEach((button) => {
 
 function openLegalBookmark() {
   const dialog = document.getElementById(location.hash.slice(1));
-  if (dialog instanceof HTMLDialogElement) {
+  if (dialog instanceof HTMLDialogElement && dialog.classList.contains("legal-dialog")) {
     showLegal(dialog, document.querySelector('.site-footer a[href="#' + dialog.id + '"]'));
   }
 }

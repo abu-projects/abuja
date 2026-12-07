@@ -9,7 +9,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 $configPath = __DIR__ . '/config.php';
 $config = is_file($configPath) ? require $configPath : [];
-$recipient = getenv('CONTACT_EMAIL') ?: ($config['recipient'] ?? 'info@abuja.ch');
+$recipient = getenv('CONTACT_EMAIL') ?: ($config['recipient'] ?? 'tanja@abuja.ch');
 $sender = getenv('MAIL_FROM') ?: ($config['sender'] ?? 'info@abuja.ch');
 $captchaSecret = getenv('RECAPTCHA_SECRET_KEY') ?: '';
 $testSetting = getenv('CONTACT_TEST_MODE');

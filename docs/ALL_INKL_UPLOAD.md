@@ -4,7 +4,7 @@ Build the hosting ZIP with `npm ci` and `npm run package:hosting`. The archive i
 
 In WebFTP, open `/abuja.ch/`, upload the ZIP and select **Unpack archives after uploading**. Confirm that `index.html`, `en.html` and `assets/` appear directly in that folder. This directory is the web root for `abuja.ch`. Include the archive’s hidden `.htaccess` and `.well-known/` entries.
 
-The contact form submits to `php/contact.php`. The release ZIP includes the handler and excludes `php/config.php`. The default recipient and sender are both `info@abuja.ch`; hosting environment overrides are `CONTACT_EMAIL` and `MAIL_FROM`. Verify that no existing server-side test configuration overrides the production addresses. After deploying, send a labelled enquiry and verify it in the inbox.
+The contact form submits to `php/contact.php`. The release ZIP includes the handler and excludes `php/config.php`. The default recipient is `tanja@abuja.ch` and the default sender is `info@abuja.ch`. Hosting environment overrides are `CONTACT_EMAIL` and `MAIL_FROM`. Verify that no existing server-side configuration overrides the intended addresses. After deploying, send a labelled enquiry and verify it in Tanja’s inbox.
 
 Before overwriting public files, confirm HTTPS for abuja.ch and www.abuja.ch, back up the current document root and check the archive on a protected staging host. See the [release checklist](seo/15-owner-configuration-checklist.md). The packaged Apache rules enforce the HTTPS canonical URL for both hosts.
 

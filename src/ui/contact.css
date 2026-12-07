@@ -97,3 +97,63 @@
   .contact-redesign .contact-whatsapp { gap: .5rem; }
   .contact-redesign button[type='submit'] { width: 100%; font-size: .85rem; padding-inline: .75rem; }
 }
+
+#contact-form {
+  scroll-margin-top: 1rem;
+}
+
+.contact-dialog {
+  position: fixed;
+  isolation: auto;
+  inset: 0;
+  width: min(36rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.contact-dialog::before,
+.contact-dialog::after {
+  content: none;
+}
+
+.contact-dialog::backdrop {
+  background: rgb(20 36 28 / 62%);
+}
+
+.contact-dialog form {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.contact-dialog .contact-form-heading {
+  padding-inline-end: 2.8rem;
+}
+
+.contact-dialog-close {
+  position: absolute;
+  inset-block-start: .75rem;
+  inset-inline-end: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--forest);
+  font: 1.75rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.contact-dialog-close:hover {
+  background: var(--pale);
+}

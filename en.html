@@ -27,10 +27,10 @@
         /></a>
         <nav class="main-nav" aria-label="Main navigation">
           <a href="#projekte">Projects</a><a href="#schwerpunkte">Services</a><a href="#ablauf">Process</a
-          ><a href="#team">Team</a>
+          ><a href="#team">Team</a><a href="#articles">Articles</a>
         </nav>
         <div class="nav-end">
-          <a class="pill small" href="#kontakt">Start an enquiry</a>
+          <a class="pill small" href="#contact-form" data-contact>Start an enquiry</a>
           <a class="lang" lang="de" hreflang="de-CH" aria-label="Deutsch" href="%%ABUJA_LANG%%" data-language-switch="de-CH">DE</a>
           <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">
             Menu
@@ -39,7 +39,7 @@
       </div>
       <nav id="mobile-nav" class="wrap mobile-nav" aria-label="Mobile navigation">
         <a href="#projekte">Projects</a><a href="#schwerpunkte">Services</a><a href="#ablauf">Process</a
-        ><a href="#team">Team</a><a href="#kontakt">Start an enquiry</a>
+        ><a href="#team">Team</a><a href="#articles">Articles</a><a href="#contact-form" data-contact>Start an enquiry</a>
       </nav>
     </header>
     <main id="inhalt">
@@ -53,7 +53,7 @@
               need and build the website, shop or app that serves them.
             </p>
             <div class="actions">
-              <a class="pill" href="#kontakt">Start an enquiry</a
+              <a class="pill" href="#contact-form" data-contact>Start an enquiry</a
               ><a class="sub-link" href="#projekte">See our work</a>
             </div>
           </div>
@@ -351,47 +351,13 @@
               <a class="contact-booking" href="https://calendly.com/janstanja1/30min"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span>Book a call with Tanja</span></a>
             </address>
           </article>
-          <form
-            id="contact-form"
-            aria-labelledby="contact-form-heading"
-            action="%%ABUJA_CONTACT_FORM%%"
-            method="post"
-          >
-            <header class="contact-form-heading">
-              <span class="contact-icon-tile"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
-              <div><h3 id="contact-form-heading">Project enquiry</h3><p>Tell us a little about what you have in mind.</p></div>
-            </header>
-            <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
-            <div>
-              <label for="name">Your name</label><input required id="name" name="name" autocomplete="name" />
-            </div>
-            <div>
-              <label for="email">Email</label
-              ><input required type="email" id="email" name="email" autocomplete="email" />
-            </div><div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" /></div><div><label for="interest">What do you have in mind?</label><select id="interest" name="interest"><option value="">Choose an option (optional)</option><option>New website</option><option>Online shop</option><option>App</option><option>Marketing &amp; branding</option><option>I am not sure yet</option></select></div>
-            <div>
-              <label for="message">Your message</label
-              ><textarea required minlength="10" id="message" name="message" rows="4" placeholder="What would you like to achieve?"></textarea>
-            </div>
-            <div class="consent">
-              <input required type="checkbox" id="privacy" name="privacy" value="yes" /><label for="privacy"
-                >I agree to the <a href="%%ABUJA_PRIVACY%%">Privacy Policy</a>.</label
-              >
-            </div>
-            <p id="delivery-note">
-              Your enquiry goes directly to ABUJA.
-            </p>
-            <button type="submit" class="pill" aria-describedby="delivery-note" disabled>
-              Send enquiry
-            </button>
-            <noscript><a href="mailto:info@abuja.ch">Email the studio</a></noscript>
-            <p id="form-status" role="status" aria-live="polite"></p>
-          </form>
+          <!-- abuja:contact-form -->
         </div>
       </section>
 </div>
     </main>
     <!-- abuja:footer -->
+    <!-- abuja:contact-dialog -->
     <dialog class="legal-dialog" id="agb-modal" aria-labelledby="agb-modal-title">
       <header>
         <h2 id="agb-modal-title">Terms &amp; Conditions</h2>
