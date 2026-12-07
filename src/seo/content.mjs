@@ -1,0 +1,92 @@
+import { articles } from './articles.mjs';
+
+function section(heading, text, items) {
+  return { heading, text, items };
+}
+
+const privacy = {
+  id: 'privacy',
+  type: 'privacy',
+  noindex: true,
+  de: {
+    path: '/datenschutz/',
+    title: 'Datenschutzerklärung | ABUJA Digitalstudio',
+    description: 'Informationen zur Bearbeitung von Personendaten, zu Anfragen, externen Links und optionaler Webanalyse bei ABUJA.',
+    heading: 'Datenschutzerklärung',
+    intro: 'Hier erfährst du, wie ABUJA Digitalstudio Angaben aus deinem Besuch und deiner Kontaktaufnahme bearbeitet.',
+    sections: [
+      { ...section('Kontakt zum Datenschutz', 'Die Website wird von Tanja Jans GmbH in Steinhausen, Schweiz, betrieben. Mit Fragen zur Bearbeitung von Personendaten und zur Ausübung deiner Datenschutzrechte kannst du uns per E-Mail kontaktieren.'), links: [{ href: 'mailto:info@abuja.ch', label: 'info@abuja.ch' }] },
+      section('Bereitstellung der Website', 'Beim Abruf erhält die Hosting-Infrastruktur technische Verbindungsdaten, damit sie die Website ausliefern und Störungen bearbeiten kann.'),
+      section('E-Mail und Projektanfragen', 'Wir verwenden die Angaben, die du uns sendest, um deine Anfrage zu beantworten und Rückfragen zu klären. Das Formular verschickt deine Anfrage direkt über die Website. Bei aktiviertem Spamschutz kann Google reCAPTCHA beim Absenden geladen werden.'),
+      section('Optionale Webanalyse', 'Wenn die Webanalyse aktiviert ist und du einwilligst, setzt diese Website Google Analytics 4 ein. Die Messung umfasst Seitenaufrufe, ausgewählte Interaktionen und bestätigte Formularanfragen. Formularinhalte und Buchungsangaben werden dabei nicht an Analytics übermittelt. Werbezwecke sind deaktiviert. Du kannst deine Auswahl jederzeit über die Cookie-Einstellungen auf dieser Seite ändern. Deine Auswahl wird in deinem Browser gespeichert.'),
+      section('WhatsApp und Terminbuchung', 'Die Links zu WhatsApp und Calendly öffnen die Dienste der Anbieter. Wenn du diese Dienste nutzt, gelten auch deren Datenschutzhinweise.'),
+    ],
+  },
+  en: {
+    path: '/en/privacy/',
+    title: 'Privacy Policy | ABUJA Digitalstudio',
+    description: 'How ABUJA handles personal data, project enquiries, external links and optional website analytics.',
+    heading: 'Privacy policy',
+    intro: 'This page explains how ABUJA Digitalstudio processes information when you visit the site or contact us.',
+    sections: [
+      { ...section('Privacy contact', 'This website is operated by Tanja Jans GmbH in Steinhausen, Switzerland. Contact us by email if you have a question about the processing of personal data or want to exercise your privacy rights.'), links: [{ href: 'mailto:info@abuja.ch', label: 'info@abuja.ch' }] },
+      section('Delivering the website', 'The hosting infrastructure receives technical connection data when you open the site so it can deliver the website and handle faults.'),
+      section('Email and project enquiries', 'We use the information you send to respond to your enquiry and follow up where necessary. The form sends your enquiry directly through the website. If spam prevention is enabled, Google reCAPTCHA may load when you submit the form.'),
+      section('Optional website analytics', 'If analytics is enabled and you consent, this website uses Google Analytics 4 to measure page views, selected interactions and confirmed form enquiries. Analytics receives no form contents or booking details. Advertising uses are off. You can change your choice at any time using Cookie settings on this page. Your choice is stored in your browser.'),
+      section('WhatsApp and appointment booking', 'WhatsApp and Calendly links open the providers’ services. Their privacy notices also apply if you use those services.'),
+    ],
+  },
+};
+
+export const registeredStreet = ['Freudenberg 1', '6312 Steinhausen'];
+
+const legal = {
+  id: 'legal',
+  type: 'legal',
+  noindex: true,
+  de: {
+    path: '/impressum/',
+    title: 'Impressum | ABUJA Digitalstudio',
+    description: 'Betreiber und öffentlicher Kontakt für ABUJA Digitalstudio in Steinhausen, Schweiz.',
+    heading: 'Impressum',
+    intro: 'ABUJA Digitalstudio · Tanja Jans GmbH',
+    address: [...registeredStreet, 'Schweiz'],
+    sections: [
+      { ...section('Kontakt', 'Für Projektanfragen und Fragen zum Inhalt der Website erreichst du uns per E-Mail.'), links: [{ href: 'mailto:info@abuja.ch', label: 'info@abuja.ch' }] },
+    ],
+  },
+  en: {
+    path: '/en/legal/',
+    title: 'Legal Notice | ABUJA Digitalstudio',
+    description: 'Website operator and public contact details for ABUJA Digitalstudio in Steinhausen, Switzerland.',
+    heading: 'Legal notice',
+    intro: 'ABUJA Digitalstudio · Tanja Jans GmbH',
+    address: [...registeredStreet, 'Switzerland'],
+    sections: [
+      { ...section('Contact', 'Email us with project enquiries or questions about this website’s content.'), links: [{ href: 'mailto:info@abuja.ch', label: 'info@abuja.ch' }] },
+    ],
+  },
+};
+
+const articleHub = {
+  id: 'articles',
+  type: 'articles',
+  de: {
+    path: '/wissen/',
+    title: 'Wissen für Schweizer KMU | ABUJA Digitalstudio',
+    description: 'Praxisnahe Artikel zu Website-Kosten, Relaunch und mehrsprachigen Websites für Schweizer KMU.',
+    heading: 'Wissen',
+    intro: 'Praxisnahe Artikel für Schweizer KMU, die eine Website planen, überarbeiten oder mehrsprachig anbieten möchten.',
+    sections: [],
+  },
+  en: {
+    path: '/en/insights/',
+    title: 'Articles for Swiss SMEs | ABUJA Digitalstudio',
+    description: 'Practical articles for Swiss SMEs on website costs, relaunches and multilingual websites.',
+    heading: 'Articles',
+    intro: 'Practical articles for Swiss businesses planning, rebuilding or translating a website.',
+    sections: [],
+  },
+};
+
+export const pages = [privacy, legal, articleHub, ...articles];

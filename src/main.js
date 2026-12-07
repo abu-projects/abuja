@@ -1,3 +1,5 @@
+import './agents/webmcp.js';
+import './analytics/entry.js';
 import '../assets/js/studio.js';
 import '../assets/js/contact-form.js';
 import { mountShowcases } from './ui/showcase.js';

@@ -38,7 +38,7 @@ export function mountMotion() {
       onUpdate: () => { state.dirty = true; },
     });
     gsap.from('.audience-word', {
-      opacity: .25, stagger: .12, ease: 'none',
+      opacity: .55, stagger: .12, ease: 'none',
       scrollTrigger: { trigger: '.audience', start: 'top 80%', end: 'bottom 65%', scrub: true },
     });
     gsap.to('.steps', {

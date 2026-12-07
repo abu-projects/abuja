@@ -1,0 +1,86 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { renderToolkit } from "../ui/toolkit.js";
+import { renderProcess } from "../ui/process.js";
+import { pages } from "./content.mjs";
+import { renderFooter } from "./footer.mjs";
+import { metadata } from "./metadata.mjs";
+import { notFound, renderPage, renderRecentArticles } from "./render.mjs";
+import { getPage, home, href, locales, logo, sitemap, socialImage } from "./site.mjs";
+
+const keys = Object.keys(locales);
+const routes = pages.flatMap((page) => keys.map((locale) => [page[locale].path, { page, locale }]));
+const byPath = new Map(routes);
+const stableFiles = new Set([
+  "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
+  ...routes.flatMap(([, { page, locale }]) => page[locale].image ? [page[locale].image.replace(/^\//, "")] : []),
+]);
+const templateName = "seo-page.html";
+const robots = readFileSync(new URL("../../robots.txt", import.meta.url), "utf8");
+const fileNameFor = (path) => path.slice(1) + "index.html";
+
+export function seoSite() {
+  let config;
+  let staging;
+  return {
+    name: "abuja-static-seo",
+    configResolved(value) {
+      config = value;
+      staging = value.command !== "build" || value.mode === "staging" || value.base !== "/";
+    },
+    configureServer(server) {
+      server.middlewares.use(async (request, response, next) => {
+        const path = new URL(request.url, "http://localhost").pathname;
+        const route = byPath.get(path) ?? byPath.get(path + "/");
+        if (!route && path !== "/404.html") return next();
+        try {
+          const template = readFileSync(resolve(config.root, templateName), "utf8");
+          const { page, locale } = route ?? { page: notFound, locale: "de" };
+          const html = renderPage(template, page, locale, config.base, true);
+          response.statusCode = route ? 200 : 404;
+          response.setHeader("Content-Type", "text/html; charset=utf-8");
+          response.end(await server.transformIndexHtml(path, html));
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, context) {
+        if (!html.includes("<!-- abuja:homepage -->")) return html;
+        const locale = context.filename.endsWith("/en.html") ? "en" : "de";
+        return html.replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
+          .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
+          .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
+          .replace("%%ABUJA_CONTACT_FORM%%", () => href("/php/contact.php", config.base))
+          .replace("<!-- marknate:toolkit -->", () => renderToolkit(locale))
+          .replace("<!-- marknate:process -->", () => renderProcess(locale))
+          .replaceAll(/%%ABUJA_(PRIVACY|LEGAL|LANG)%%/g, (_tag, type) => href(
+            type === "LANG" ? locales[locale === "de" ? "en" : "de"].home : getPage(type.toLowerCase())[locale].path,
+            config.base,
+          ));
+      },
+    },
+    generateBundle: {
+      order: "post",
+      handler(_options, bundle) {
+        const template = bundle[templateName];
+        if (!template || typeof template.source !== "string") this.error("Missing SEO page template.");
+        delete bundle[templateName];
+        for (const [path, { page, locale }] of routes) {
+          this.emitFile({
+            type: "asset", fileName: fileNameFor(path), source: renderPage(template.source, page, locale, config.base, staging),
+          });
+        }
+        this.emitFile({ type: "asset", fileName: "404.html", source: renderPage(template.source, notFound, "de", config.base, staging) });
+        this.emitFile({ type: "asset", fileName: "robots.txt", source: staging ? robots.replace(/^Sitemap:.*\n?/m, "") : robots });
+        if (!staging) this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
+        for (const fileName of stableFiles) {
+          this.emitFile({ type: "asset", fileName, source: readFileSync(resolve(config.root, fileName)) });
+        }
+      },
+    },
+  };
+}
+

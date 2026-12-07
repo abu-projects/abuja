@@ -1,0 +1,29 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Abuja",
+    "identifier": "https://abuja.ch/"
+  },
+  "entries": [{
+    "identifier": "urn:air:abuja.ch:api:studio-overview",
+    "displayName": "Abuja public studio information",
+    "description": "Read Abuja’s services, portfolio and contact options in German and English.",
+    "type": "application/vnd.oai.openapi+json",
+    "url": "https://abuja.ch/.well-known/openapi.json",
+    "representativeQueries": [
+      "Who can build a WordPress site for a small business in Switzerland?",
+      "What projects has Abuja built?",
+      "Wie kontaktiere ich Abuja für eine Projektanfrage?"
+    ]
+  }, {
+    "identifier": "urn:air:abuja.ch:mcp:studio-overview",
+    "displayName": "Abuja Studio MCP server",
+    "description": "Retrieve Abuja’s public studio overview with an MCP client.",
+    "type": "application/mcp-server-card+json",
+    "url": "https://abuja.ch/.well-known/mcp/server-card.json",
+    "representativeQueries": [
+      "Read Abuja’s public studio information with MCP",
+      "Finde Leistungen und Referenzen von Abuja über MCP"
+    ]
+  }]
+}

@@ -1,0 +1,33 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Abuja public studio information",
+    "description": "Read Abuja’s public services, selected projects, FAQs and contact options.",
+    "version": "1.0.0"
+  },
+  "servers": [{ "url": "https://abuja.ch" }],
+  "paths": {
+    "/index.md": {
+      "get": {
+        "operationId": "getGermanStudioOverview",
+        "summary": "Read the German studio overview",
+        "responses": { "200": { "$ref": "#/components/responses/StudioOverview" } }
+      }
+    },
+    "/en.md": {
+      "get": {
+        "operationId": "getEnglishStudioOverview",
+        "summary": "Read the English studio overview",
+        "responses": { "200": { "$ref": "#/components/responses/StudioOverview" } }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "StudioOverview": {
+        "description": "Public Abuja studio information in Markdown",
+        "content": { "text/markdown": { "schema": { "type": "string" } } }
+      }
+    }
+  }
+}

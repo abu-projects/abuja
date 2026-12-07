@@ -31,6 +31,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Test analytics and production SEO
+        run: npm test && npm run check:seo
+      - name: Audit SEO and accessibility in Chromium
+        run: npx --yes @lhci/cli@0.15.1 autorun
       - name: Build for /tanja/
         run: npm run build:pages
       - name: Configure Pages

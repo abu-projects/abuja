@@ -1,0 +1,7 @@
+{
+  "serverInfo": { "name": "Abuja Digitalstudio", "version": "1.0.0" },
+  "description": "Read Abuja’s public services, selected work, FAQs and contact options by language.",
+  "url": "https://abuja.ch/mcp.php",
+  "transport": { "type": "streamable-http" },
+  "capabilities": { "tools": true }
+}

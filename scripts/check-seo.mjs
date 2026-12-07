@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { abs, catalog, indexable, locales, socialImage } from "../src/seo/site.mjs";
+
+const directory = resolve(process.argv[2] ?? "dist-local");
+const builds = catalog.flatMap((page) => Object.keys(locales).map((locale) => ({ page, locale })));
+const toFile = (path) => join(directory, path, path.endsWith("/") ? "index.html" : "");
+const contents = (path) => readFileSync(toFile(path), "utf8");
+const routes = new Map(builds.map(({ page, locale }) => [page[locale].path, contents(page[locale].path)]));
+const titles = new Set();
+const descriptions = new Set();
+const tags = (text, tag) => [...text.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "gi"))].map(([element]) =>
+  Object.fromEntries([...element.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)/g)].map(([, name, double, single]) =>
+    [name, (double ?? single).replaceAll("&amp;", "&")])),
+);
+const safe = /(?:streetAddress|latitude|longitude|www\.abuja\.ch|marknate\.ch|localhost|%%ABUJA_|<!-- abuja:)/i;
+
+for (const { page, locale } of builds) {
+  const { path } = page[locale];
+  const html = routes.get(path);
+  const link = tags(html, "link");
+  const meta = tags(html, "meta");
+  const [title] = [...html.matchAll(/<title>(.+?)<\/title>/gi)].map((match) => match[1]);
+  const description = meta.find(({ name }) => name === "description")?.content;
+  assert.ok(title && !titles.has(title), `Missing/duplicate title on ${path}`);
+  assert.ok(description && !descriptions.has(description), `Missing/duplicate description on ${path}`);
+  titles.add(title);
+  descriptions.add(description);
+  assert.equal(tags(html, "h1").length, 1, `H1 on ${path}`);
+  assert.equal(tags(html, "html")[0]?.lang, locales[locale].lang, `Locale on ${path}`);
+  assert.deepEqual(link.filter(({ rel }) => rel === "canonical").map(({ href }) => href), [abs(path)], `Canonical on ${path}`);
+  assert.ok(!safe.test(html), `Unexpected private data, domain or template token on ${path}`);
+  for (const property of ["og:title", "og:description", "og:image", "og:url", "og:locale"]) {
+    assert.ok(meta.some((tag) => tag.property === property && tag.content), `Missing ${property} on ${path}`);
+  }
+  const alternates = link.filter(({ hreflang }) => hreflang);
+  const directives = meta.filter(({ name }) => name === "robots").map(({ content }) => content);
+  if (indexable(page)) {
+    assert.deepEqual(directives, ["index,follow,max-image-preview:large"], `Robots on ${path}`);
+    assert.deepEqual(Object.fromEntries(alternates.map(({ hreflang, href }) => [hreflang, href])), {
+      "de-CH": abs(page.de.path), en: abs(page.en.path), "x-default": abs(page.de.path),
+    }, `Reciprocal hreflang on ${path}`);
+    const [json] = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+    const graph = json?.["@graph"];
+    assert.ok(graph?.some((entry) => entry["@id"] === abs("/#organization")), `Organization on ${path}`);
+    assert.ok(graph.some((entry) => entry.url === abs(path)), `Page schema on ${path}`);
+    if (page.type === "service") {
+      assert.ok(graph.some((entry) => entry["@type"] === "Service" && entry.provider?.["@id"] === abs("/#organization")), `Service schema on ${path}`);
+    }
+  } else {
+    assert.deepEqual(directives, ["noindex,follow"], `Robots on ${path}`);
+    assert.equal(alternates.length, 0, `Index exclusions on ${path}`);
+  }
+  for (const image of tags(html, "img")) {
+    assert.ok(Object.hasOwn(image, "alt"), `Missing alt on ${path}: ${image.src}`);
+  }
+  for (const item of [...tags(html, "a"), ...tags(html, "img"), ...tags(html, "script"), ...link]) {
+    const target = item.href || item.src;
+    if (!target || /^(?:data:|mailto:|tel:)/i.test(target)) continue;
+    const url = new URL(target, abs(path));
+    if (url.origin !== new URL(abs("/")).origin) continue;
+    assert.ok(existsSync(toFile(decodeURIComponent(url.pathname))) && statSync(toFile(decodeURIComponent(url.pathname))).isFile(),
+      `Broken internal URL from ${path}: ${target}`);
+    if (url.hash && routes.has(url.pathname)) {
+      const id = decodeURIComponent(url.hash.slice(1));
+      const targetHtml = routes.get(url.pathname);
+      assert.ok(targetHtml.includes(`id="${id}"`) || targetHtml.includes(`id=\x27${id}\x27`), `Broken fragment from ${path}: ${target}`);
+    }
+  }
+}
+
+const sitemap = contents("/sitemap.xml");
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]).sort(),
+  builds.filter(({ page }) => indexable(page)).map(({ page, locale }) => abs(page[locale].path)).sort());
+assert.match(contents("/robots.txt"), /^Sitemap: https:\/\/abuja\.ch\/sitemap\.xml$/m);
+assert.match(contents("/404.html"), /<meta name="robots" content="noindex,follow"/);
+assert.ok(!safe.test(contents("/llms.txt")));
+assert.ok(existsSync(toFile("/" + socialImage)));
+assert.ok(!existsSync(toFile("/seo-page.html")));
+console.log(`SEO release checked: ${routes.size} pages, ${titles.size} unique titles, ${builds.filter(({ page }) => indexable(page)).length} sitemap URLs, links, metadata and schema.`);

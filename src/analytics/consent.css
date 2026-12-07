@@ -1,0 +1,79 @@
+.cookie-banner,
+.cookie-dialog {
+  color: var(--ink, #14241c);
+  background: var(--paper, #fff);
+  border: 1px solid var(--line, #cedcd1);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  max-width: 34rem;
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 100;
+  inset: auto 1rem 1rem auto;
+  max-inline-size: min(34rem, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  box-shadow: 0 0.25rem 2rem #073f2e26;
+}
+
+.cookie-dialog {
+  width: min(34rem, calc(100% - 2rem));
+}
+
+.cookie-dialog::backdrop {
+  background: #14241c90;
+}
+
+.cookie-banner h2,
+.cookie-dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.cookie-banner p,
+.cookie-dialog p,
+.cookie-dialog dl {
+  margin: 0 0 0.75rem;
+}
+
+.cookie-dialog dt,
+.cookie-option {
+  font-weight: 600;
+}
+
+.cookie-dialog dd {
+  margin: 0;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cookie-actions button,
+.cookie-settings-trigger {
+  font: inherit;
+  cursor: pointer;
+}
+
+.cookie-actions button {
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  color: var(--forest, #073f2e);
+  background: var(--pale, #edf8ef);
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+}
+
+.cookie-settings-trigger {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

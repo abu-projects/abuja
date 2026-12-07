@@ -1,6 +1,6 @@
-# Marknate
+# Abuja
 
-Tanja Jans und Abu Designs arbeiten gemeinsam an Marketing, Websites und digitalen Produkten. Tanja betreut Strategie, Kommunikation und Projektanfragen. Abu Designs übernimmt UX/UI-Design und Entwicklung.
+> Tanja Jans und Abouelkhair Mohamed arbeiten gemeinsam an Marketing, Websites und digitalen Produkten. Tanja betreut Strategie, Kommunikation und Projektanfragen. Abouelkhair Mohamed übernimmt UX/UI-Design und Entwicklung.
 
 ## Leistungen
 
@@ -14,8 +14,13 @@ Marketing und Branding, Websites und WordPress, Onlineshops, UX/UI-Design, Web- 
 
 ## Kontakt
 
-Tanja Jans GmbH, Freudenberg 1, CH-6312 Steinhausen. Projektanfragen an Tanja Jans unter +41 78 812 95 00 oder tanja@marknate.ch.
+ABUJA Digitalstudio · Steinhausen, Zug, Schweiz. Projektanfragen an info@abuja.ch.
 
-- [Deutsch](https://marknate.ch/)
-- [English](https://marknate.ch/en.html)
+## Website
+
+- [Leistungen](https://abuja.ch/#schwerpunkte) · [Services](https://abuja.ch/en.html#schwerpunkte)
+- [Projekte](https://abuja.ch/#projekte) · [Projects](https://abuja.ch/en.html#projekte)
+
+- [Deutsch](https://abuja.ch/index.md) – Leistungen, Referenzen, Ablauf und Kontakt.
+- [English](https://abuja.ch/en.md) – services, selected work, process and contact.
 - [Abu Designs](https://abudesigns.com/)

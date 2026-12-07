@@ -1,7 +1,9 @@
+import { trackContactResult } from "../../src/analytics/entry.js";
+
 (async function initialiseContact() {
   const form = document.getElementById("contact-form");
   if (!form) return;
-  const english = document.documentElement.lang === "en";
+  const english = document.documentElement.lang.startsWith("en");
   const copy = (de, en) => (english ? en : de);
   const button = form.querySelector('[type="submit"]');
   const note = document.getElementById("delivery-note");
@@ -33,80 +35,72 @@
     });
   }
 
-  let endpoint;
-  if (location.protocol !== "file:" && !location.hostname.endsWith(".github.io")) {
-    for (const path of ["/submit", "/api/contact"]) {
-      try {
-        const check = await fetch(path, {
-          method: "OPTIONS",
-          cache: "no-store",
-          signal: AbortSignal.timeout(2000),
-        });
-        if (check.headers.get("X-Marknate-Delivery") === "draft") break;
-        if (check.ok && check.headers.get("X-Marknate-Delivery") === "server") {
-          endpoint = path;
-          break;
-        }
-      } catch {
-        /* File servers and offline previews use the email draft. */
-      }
-    }
-  }
+  const endpoint = form.action;
+  let testMode = false;
+  let captchaEnabled = false;
   const sendLabel = copy("Anfrage senden", "Send enquiry");
+  const unavailableMessage = copy(
+    "Das Kontaktformular ist momentan nicht verfügbar. Bitte schreib uns an info@abuja.ch.",
+    "The contact form is temporarily unavailable. Please email us at info@abuja.ch.",
+  );
   let captchaReady;
-  if (endpoint) {
-    form.action = endpoint;
-    button.textContent = sendLabel;
-    note.textContent = copy("Deine Anfrage geht direkt an Tanja.", "Your enquiry goes directly to Tanja.");
-    const key = form.dataset.recaptchaSiteKey;
-    if (key) {
-      captchaReady = new Promise((resolve) => {
-        const script = document.createElement("script");
-        script.src = "https://www.google.com/recaptcha/api.js?render=" + encodeURIComponent(key);
-        script.onload = () => window.grecaptcha?.ready(() => resolve(true));
-        script.onerror = () => resolve(false);
-        document.head.append(script);
-      });
-    }
+  let available = false;
+  try {
+    const check = await fetch(endpoint, {
+      method: "OPTIONS",
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    available = check.ok && check.headers.get("X-Marknate-Delivery") === "server";
+    testMode = check.headers.get("X-Marknate-Test") === "yes";
+    captchaEnabled = check.headers.get("X-Marknate-Captcha") === "recaptcha";
+  } catch {
+    // Leave the submit control disabled if the contact service is unreachable.
   }
-  form.dataset.delivery = endpoint ? "server" : "draft";
-  button.disabled = false;
+  form.dataset.delivery = available ? "server" : "unavailable";
+  button.disabled = !available;
+  if (!available) {
+    button.textContent = copy("Momentan nicht verfügbar", "Temporarily unavailable");
+    note.textContent = unavailableMessage;
+  } else if (testMode) {
+    note.textContent = copy("Testmodus: Deine Anfrage geht an das Test-Postfach.", "Test mode: your enquiry goes to the test mailbox.");
+  }
+
+  function loadCaptcha(key) {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://www.google.com/recaptcha/api.js?render=" + encodeURIComponent(key);
+      script.referrerPolicy = "origin";
+      script.onload = () => window.grecaptcha?.ready(() => resolve(true));
+      script.onerror = () => resolve(false);
+      document.head.append(script);
+    });
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!available) {
+      status.textContent = unavailableMessage;
+      trackContactResult("unavailable");
+      return;
+    }
     if (button.disabled) return;
     const firstError = fields.filter((field) => !validate(field))[0];
     if (firstError) {
       status.textContent = firstError.validationMessage;
       firstError.focus();
+      trackContactResult("validation");
       return;
     }
     const data = new FormData(form);
-    if (!endpoint) {
-      const body = [
-        data.get("message"), "", data.get("name"), data.get("email"),
-        data.get("company") ? copy("Firma: ", "Company: ") + data.get("company") : "",
-        data.get("interest") ? copy("Thema: ", "Service: ") + data.get("interest") : "",
-      ].filter((line) => line !== null).join("\n");
-      const subject = copy("Projektanfrage", "Project enquiry");
-      location.href =
-        "mailto:" +
-        form.dataset.recipient +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
-      status.textContent = copy(
-        "Sende den Entwurf in deinem E-Mail-Programm.",
-        "Send the draft from your email app.",
-      );
-      return;
-    }
     button.disabled = true;
     button.textContent = copy("Wird gesendet…", "Sending…");
     status.textContent = "";
     try {
-      if (captchaReady) {
+      if (captchaEnabled) {
+        const key = form.dataset.recaptchaSiteKey;
+        if (!key) throw new Error("Captcha configuration missing");
+        captchaReady ??= loadCaptcha(key);
         const token = await Promise.race([
           captchaReady.then(
             (ready) =>
@@ -115,24 +109,32 @@
           ),
           new Promise((resolve) => setTimeout(() => resolve(false), 10000)),
         ]);
-        if (!token) throw new Error("Captcha unavailable");
+        if (!token) {
+          captchaReady = undefined;
+          throw new Error("Captcha unavailable");
+        }
         data.set("recaptchaToken", token);
       }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
+        signal: AbortSignal.timeout(20000),
       });
       if (!response.ok || (await response.json()).success !== true) throw new Error("Delivery failed");
       status.textContent = copy(
         "Danke, deine Anfrage ist bei uns eingegangen.",
         "Thank you. We have received your enquiry.",
       );
+      if (!testMode && response.headers.get("X-Marknate-Test") === "no" && !data.get("website")) {
+        trackContactResult("received");
+      }
       form.reset();
     } catch {
+      if (!testMode) trackContactResult("delivery");
       status.textContent = copy(
-        "Der Versand hat nicht geklappt. Versuch es erneut oder schreib an tanja@marknate.ch.",
-        "We could not send your enquiry. Try again or email tanja@marknate.ch.",
+        "Der Versand hat nicht geklappt. Bitte versuche es später erneut.",
+        "We could not send your enquiry. Please try again later.",
       );
     } finally {
       button.disabled = false;

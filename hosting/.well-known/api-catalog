@@ -1,0 +1,13 @@
+{
+  "linkset": [{
+    "anchor": "https://abuja.ch/index.md",
+    "service-desc": [{
+      "href": "https://abuja.ch/.well-known/openapi.json",
+      "type": "application/json"
+    }],
+    "service-doc": [{
+      "href": "https://abuja.ch/llms.txt",
+      "type": "text/plain"
+    }]
+  }]
+}

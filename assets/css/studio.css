@@ -11,6 +11,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Varela Round";
+  src: url(../fonts/varela-round/VarelaRound-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: Decalotype;
   src: url(../fonts/Decalotype/WEB/Decalotype-Bold.woff2) format("woff2");
   font-weight: 700;
@@ -74,6 +80,11 @@ button,
 summary {
   cursor: pointer;
 }
+button,
+.pill,
+.person-link {
+  border-radius: 999px;
+}
 h1,
 h2,
 h3,
@@ -87,10 +98,18 @@ ul {
 h1,
 h2,
 h3,
+h4,
+.showcase-project,
+.feature-caption b {
+  font-family: "Varela Round", Inter, Arial, sans-serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0.014em currentColor;
+}
+h1,
+h2,
+h3,
 h4 {
-  font-family: Decalotype, Arial, sans-serif;
   line-height: 1.02;
-  font-weight: 700;
 }
 h1 {
   font-size: clamp(3.7rem, 6.5vw, 7.2rem);
@@ -139,7 +158,6 @@ p {
 .main-nav,
 .nav-end,
 .actions,
-.foot-row,
 .contact-links {
   display: flex;
   align-items: center;
@@ -176,7 +194,6 @@ p {
 }
 .pill {
   border: 0;
-  border-radius: 99rem;
   padding: 0.85rem 1.45rem;
   display: inline-flex;
   align-items: center;
@@ -279,7 +296,6 @@ p {
   background: linear-gradient(transparent, #08100be0);
 }
 .feature-caption b {
-  font-family: Decalotype, sans-serif;
   text-transform: none;
   letter-spacing: 0;
   font-size: 1.5rem;
@@ -669,26 +685,6 @@ details[open] > summary:after {
 [hidden] {
   display: none !important;
 }
-footer {
-  padding-block: 2rem;
-  background: #f7faf7;
-}
-.foot-row {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  color: var(--body);
-  font-size: 0.88rem;
-}
-.legal {
-  display: flex;
-  gap: 0.5rem 1.5rem;
-  flex-wrap: wrap;
-  margin-top: 1.2rem;
-}
-.legal a {
-  font-weight: 600;
-  padding: 0.4rem 0;
-}
 .modal-open {
   overflow: hidden;
 }
@@ -725,7 +721,6 @@ footer {
   color: white;
   border: 0;
   padding: 0.55rem 0.85rem;
-  border-radius: 2rem;
 }
 .legal-copy {
   overflow: auto;
@@ -753,7 +748,6 @@ footer {
     display: inline-block;
     border: 1px solid var(--line);
     background: white;
-    border-radius: 99rem;
     padding: 0.35rem 0.8rem;
     font-size: 0.9rem;
     color: var(--forest);
@@ -873,9 +867,6 @@ footer {
   }
   .steps li {
     padding-left: 2.5rem;
-  }
-  .foot-row {
-    align-items: flex-start;
   }
 }
 @media (prefers-reduced-motion: reduce) {

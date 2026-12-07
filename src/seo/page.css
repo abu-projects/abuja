@@ -1,0 +1,150 @@
+.seo-bar {
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.seo-nav,
+.seo-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.seo-nav a,
+.seo-home-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.seo-main {
+  padding-block: clamp(2rem, 6vw, 5.5rem);
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.seo-main h1 {
+  font-size: clamp(2.65rem, 7vw, 5.8rem);
+  max-width: 17ch;
+}
+
+.seo-main h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.seo-intro,
+.seo-copy {
+  max-width: 46rem;
+}
+
+.seo-copy {
+  display: grid;
+  gap: 2rem;
+}
+
+.seo-copy:empty {
+  display: none;
+}
+
+.seo-copy ul {
+  margin-block: 0.75rem;
+  padding-inline-start: 1.25rem;
+}
+
+.seo-copy details {
+  border-bottom: 1px solid currentColor;
+  padding-block: 0.75rem;
+}
+
+.seo-copy summary {
+  cursor: pointer;
+}
+
+.seo-copy details p {
+  margin-top: 0.65rem;
+}
+
+.seo-main a:not(.pill),
+.seo-home-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.seo-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0.35rem 0.75rem;
+  padding: 0;
+  margin: 0;
+}
+
+.seo-breadcrumbs li + li::before {
+  content: "/";
+  margin-inline-end: 0.75rem;
+}
+
+.seo-project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+.seo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.seo-cards li {
+  border-top: 1px solid currentColor;
+  padding: 1rem 0;
+}
+
+.seo-cards h3 {
+  margin-bottom: 0.45rem;
+}
+
+.seo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.25rem;
+}
+
+@media (max-width: 50rem) {
+  .seo-nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
+.service-copy .seo-home-links a {
+  color: var(--accent);
+}
+
+.seo-address {
+  font-style: normal;
+  margin-block-start: 1rem;
+}
+
+.seo-cards h3 {
+  text-wrap: balance;
+}
+
+.seo-cards p {
+  text-wrap: pretty;
+}
+
+#articles .seo-cards a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.seo-article-index {
+  margin-block-start: 1.5rem;
+}

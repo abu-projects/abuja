@@ -1,0 +1,83 @@
+AddType text/markdown .md
+AddCharset UTF-8 .md
+AddType application/json .json
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Consolidate formerly published marketing pages into the equivalent homepage sections.
+RewriteRule ^leistungen(?:/(?:webdesign|webentwicklung|onlineshop|app-entwicklung|ux-ui-design|marketing-branding|softwareentwicklung|automatisierung))?(?:/?|/index\.(?:html|md))$ https://abuja.ch/#schwerpunkte [R=301,END,NE]
+RewriteRule ^en/services(?:/(?:web-design|web-development|ecommerce|app-development|ux-ui-design|branding-marketing|software-development|automation))?(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#schwerpunkte [R=301,END,NE]
+RewriteRule ^projekte(?:/?|/index\.(?:html|md))$ https://abuja.ch/#projekte [R=301,END,NE]
+RewriteRule ^en/projects(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#projekte [R=301,END,NE]
+RewriteRule ^projekte/rail-cycles(?:/?|/index\.(?:html|md))$ https://abuja.ch/#rail [R=301,END,NE]
+RewriteRule ^en/projects/rail-cycles(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#rail [R=301,END,NE]
+RewriteRule ^projekte/transpara(?:/?|/index\.(?:html|md))$ https://abuja.ch/#shuttle [R=301,END,NE]
+RewriteRule ^en/projects/transpara(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#shuttle [R=301,END,NE]
+RewriteRule ^projekte/physio-beckenboden-yoga(?:/?|/index\.(?:html|md))$ https://abuja.ch/#physio [R=301,END,NE]
+RewriteRule ^en/projects/physio-beckenboden-yoga(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#physio [R=301,END,NE]
+RewriteRule ^ueber-uns(?:/?|/index\.(?:html|md))$ https://abuja.ch/#team [R=301,END,NE]
+RewriteRule ^en/about(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#team [R=301,END,NE]
+RewriteRule ^kontakt(?:/?|/index\.(?:html|md))$ https://abuja.ch/#kontakt [R=301,END,NE]
+RewriteRule ^en/contact(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#kontakt [R=301,END,NE]
+RewriteRule ^artikel(?:/?|/index\.(?:html|md))$ https://abuja.ch/wissen/ [R=301,END]
+RewriteRule ^en/articles(?:/?|/index\.(?:html|md))$ https://abuja.ch/en/insights/ [R=301,END]
+
+# Keep the existing English homepage canonical and combine host/scheme
+# normalization with known aliases. Match only browser requests for indexes.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?abuja\.ch$ [NC]
+RewriteRule ^(?:en/?|en/index\.html)$ https://abuja.ch/en.html [R=301,END,NC]
+
+RewriteCond %{THE_REQUEST} "\s/+[^?\s]*index\.html[?\s]"
+RewriteCond %{HTTP_HOST} ^(?:www\.)?abuja\.ch$ [NC]
+RewriteRule ^((?:[^/]+/)*)index\.html$ https://abuja.ch/$1 [R=301,END]
+
+RewriteCond %{HTTP_HOST} ^(?:www\.)?abuja\.ch$ [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://abuja.ch/$1/ [R=301,END]
+
+RewriteCond %{HTTP_HOST} ^www\.abuja\.ch$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^abuja\.ch$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.abuja\.ch$ [NC]
+RewriteRule ^ https://abuja.ch%{REQUEST_URI} [R=301,END,NE]
+
+Header always set X-Robots-Tag "noindex" "expr=%{HTTP_HOST} !~ m#^abuja\.ch$#i"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+<FilesMatch "[A-Za-z0-9_]+-[A-Za-z0-9_-]{8}\.(css|js|webp|png|woff2|svg|jpg)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+RewriteRule ^mcp$ mcp.php [END]
+RewriteRule ^\.well-known/ai-catalog\.json$ .well-known/ard.json [END]
+
+# Serve Markdown on explicit requests. Keep the normal browser document for
+# wildcards and for clients that mark text/markdown as unacceptable.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{HTTP_ACCEPT} "(^|,)\s*text/markdown\s*(;[^,]*)?(,|$)" [NC]
+RewriteCond %{HTTP_ACCEPT} "!(^|,)\s*text/markdown\s*(;\s*[^,;]+)*;\s*q\s*=\s*0(\.0{0,3})?\s*(;|,|$)" [NC]
+RewriteRule ^ - [E=ABUJA_MARKDOWN:1]
+RewriteCond %{ENV:ABUJA_MARKDOWN} =1
+RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+RewriteRule ^((?:[a-z0-9-]+/)*)(?:index\.html)?$ $1index.md [END]
+RewriteCond %{ENV:ABUJA_MARKDOWN} =1
+RewriteRule ^en\.html$ en.md [END]
+
+<FilesMatch "^(index|en)\.(html|md)$">
+  Header merge Vary Accept
+  Header add Link '</.well-known/api-catalog>; rel="api-catalog", </.well-known/ard.json>; rel="ard", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"'
+</FilesMatch>
+<FilesMatch "^(index|en)\.md$">
+  Header set X-Robots-Tag "noindex" "expr=%{THE_REQUEST} =~ m#\s/+(?:[a-z0-9-]+/)*(index|en)\.md[?\s]#"
+  Header set Access-Control-Allow-Origin "*"
+</FilesMatch>
+<Files "api-catalog.linkset">
+  ForceType application/linkset+json
+  Header set Access-Control-Allow-Origin "*"
+</Files>
+<FilesMatch "^(ard|openapi|index)\.json$">
+  Header set Access-Control-Allow-Origin "*"
+</FilesMatch>

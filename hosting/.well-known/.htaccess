@@ -1,0 +1,5 @@
+# Serve the RFC 9727 resource directly at its extensionless path.
+<Files "api-catalog">
+  ForceType application/linkset+json
+  Header set Access-Control-Allow-Origin "*"
+</Files>
