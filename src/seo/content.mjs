@@ -40,6 +40,11 @@ const privacy = {
 
 export const registeredStreet = ['Freudenberg 1', '6312 Steinhausen'];
 
+const solarCredits = [
+  { href: 'https://icon-sets.iconify.design/solar/', label: 'Solar Icons · 480 Design' },
+  { href: 'https://creativecommons.org/licenses/by/4.0/', label: 'CC BY 4.0' },
+];
+
 const legal = {
   id: 'legal',
   type: 'legal',
@@ -53,6 +58,7 @@ const legal = {
     address: [...registeredStreet, 'Schweiz'],
     sections: [
       { ...section('Kontakt', 'Für Projektanfragen und Fragen zum Inhalt der Website erreichst du uns per E-Mail.'), links: [{ href: 'mailto:info@abuja.ch', label: 'info@abuja.ch' }] },
+      { ...section('Icons', 'Wir verwenden Solar Linear Icons von 480 Design. Das E-Mail-Symbol wurde eingefärbt und als PNG exportiert.'), links: solarCredits },
     ],
   },
   en: {
@@ -64,6 +70,7 @@ const legal = {
     address: [...registeredStreet, 'Switzerland'],
     sections: [
       { ...section('Contact', 'Email us with project enquiries or questions about this website’s content.'), links: [{ href: 'mailto:info@abuja.ch', label: 'info@abuja.ch' }] },
+      { ...section('Icons', 'We use Solar Linear icons by 480 Design. The email icon was coloured and exported as a PNG.'), links: solarCredits },
     ],
   },
 };

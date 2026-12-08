@@ -1,5 +1,6 @@
 import { registeredStreet } from "./content.mjs";
 import { escape, getPage, href, locales, logo } from "./site.mjs";
+import { solarIcon } from "../ui/solar-icons.mjs";
 
 const copy = {
   de: {
@@ -38,16 +39,16 @@ export function renderFooter(locale, base, onHome = false) {
           <div class="footer-brand">
             <a href="${homeUrl}"><img src="${escape(logoUrl)}" alt="Abuja" width="160" height="71" /></a>
             <p>${text.tagline}</p>
-            <address class="footer-address"><span class="footer-icon footer-icon--pin" aria-hidden="true"></span><span>${address}</span></address>
+            <address class="footer-address">${solarIcon('map-point', 'footer-icon')}<span>${address}</span></address>
           </div>
           <nav class="footer-links" aria-label="${text.navigation}">
             <div class="footer-link-group">
-              <a href="${path("legal")}"><span class="footer-icon footer-icon--paper" aria-hidden="true"></span>${text.legal}</a>
-              <a href="${path("privacy")}" data-privacy-link><span class="footer-icon footer-icon--shield" aria-hidden="true"></span>${text.privacy}</a>
+              <a href="${path("legal")}">${solarIcon('document-text', 'footer-icon')}${text.legal}</a>
+              <a href="${path("privacy")}" data-privacy-link>${solarIcon('shield-check', 'footer-icon')}${text.privacy}</a>
             </div>
             <div class="footer-link-group">
-              <a href="${termsUrl}"${onHome ? " data-legal" : ""}><span class="footer-icon footer-icon--paper" aria-hidden="true"></span>${escape(text.terms)}</a>
-              <a href="${path("articles")}"><span class="footer-icon footer-icon--book" aria-hidden="true"></span>${text.articles}</a>
+              <a href="${termsUrl}"${onHome ? " data-legal" : ""}>${solarIcon('document-text', 'footer-icon')}${escape(text.terms)}</a>
+              <a href="${path("articles")}">${solarIcon('book-bookmark', 'footer-icon')}${text.articles}</a>
             </div>
           </nav>
         </div>
@@ -55,7 +56,7 @@ export function renderFooter(locale, base, onHome = false) {
       <div class="footer-base">
         <div class="wrap footer-base-row">
           <small>© 2026 ${text.copyright} · Steinhausen, CH</small>
-          <a href="#top" class="footer-top" aria-label="${text.top}"></a>
+          <a href="#top" class="footer-top" aria-label="${text.top}">${solarIcon('alt-arrow-up')}</a>
         </div>
       </div>
     </footer>`;

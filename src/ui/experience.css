@@ -29,8 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-art { position: relative; min-width: 0; aspect-ratio: 1.2; }
 .hero-foot { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; color: #9eb5a8; border-top: 1px solid var(--night-line); font-size: .875rem; }
 .hero-foot a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
-.scroll-mark { display: inline-block; width: .8rem; height: 1.3rem; border: 1px solid #9eb5a8; border-radius: .5rem; position: relative; }
-.scroll-mark::after { content: ''; position: absolute; width: 2px; height: 5px; background: var(--accent); left: calc(50% - 1px); top: 4px; }
+.scroll-mark { width: 1.25rem; height: 1.25rem; color: var(--accent); }
 .audience { position: relative; padding-block: 8rem 10rem; color: var(--light-ink); }
 .audience .kicker { color: var(--accent); }
 .audience h2 { max-width: 64rem; font-size: clamp(3rem, 6.5vw, 7rem); line-height: 1.07; }
@@ -84,7 +83,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .tech-section .tools { font-size: 1rem; color: var(--forest); line-height: 2.2; }
 .people article { padding: 2rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
 .contact { background: #e4f1e7; }
-select { appearance: none; font: inherit; color: var(--ink); border: 1px solid #adc7b5; border-radius: .35rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23073f2e' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1rem center; padding: .85rem 2.5rem .85rem .9rem; width: 100%; }
+select { appearance: none; font: inherit; color: var(--ink); border: 1px solid #adc7b5; border-radius: .35rem; background: #fff; padding: .85rem 2.5rem .85rem .9rem; width: 100%; }
 select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
 .contact textarea { resize: vertical; }
 .legal-dialog { z-index: 20; }

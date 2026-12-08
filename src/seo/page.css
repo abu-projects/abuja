@@ -101,9 +101,18 @@
   margin: 0;
 }
 
-.seo-breadcrumbs li + li::before {
-  content: "/";
-  margin-inline-end: 0.75rem;
+.seo-breadcrumbs li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.breadcrumb-icon {
+  width: .9rem;
+  height: .9rem;
+  align-self: center;
+  color: var(--body);
 }
 
 .seo-project-image {

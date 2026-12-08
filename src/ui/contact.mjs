@@ -1,4 +1,5 @@
 import { escape, getPage, href } from "../seo/site.mjs";
+import { solarIcon } from "./solar-icons.mjs";
 
 const copy = {
   de: {
@@ -28,7 +29,7 @@ export function renderContactForm(locale, base) {
   return `<form id="contact-form" aria-labelledby="contact-form-heading" action="${escape(href("/php/contact.php", base))}" method="post">
     <div class="contact-form-fields">
       <header class="contact-form-heading">
-        <span class="contact-icon-tile"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+        <span class="contact-icon-tile">${solarIcon('letter', 'contact-icon')}</span>
         <div><h3 id="contact-form-heading" tabindex="-1">${t.heading}</h3><p>${t.intro}</p></div>
       </header>
       <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
@@ -61,7 +62,7 @@ export function renderContactForm(locale, base) {
 
 export function renderContactDialog(locale, base, onHome = false) {
   return `<dialog class="contact contact-redesign contact-dialog" id="contact-dialog" aria-labelledby="contact-form-heading">
-    <button type="button" class="contact-dialog-close" data-contact-close aria-label="${copy[locale].close}">×</button>
+    <button type="button" class="contact-dialog-close" data-contact-close aria-label="${copy[locale].close}">${solarIcon('close', 'contact-icon')}</button>
     ${onHome ? "" : renderContactForm(locale, base)}
   </dialog>`;
 }

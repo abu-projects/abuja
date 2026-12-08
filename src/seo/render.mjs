@@ -1,5 +1,6 @@
 import { renderContactDialog } from "../ui/contact.mjs";
 import { renderSiteHeader } from "../ui/site-header.mjs";
+import { solarIcon } from "../ui/solar-icons.mjs";
 import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
@@ -49,7 +50,7 @@ function cards(entries, locale, base) {
   }).join("")}</ul>`;
 }
 
-const arrow = '<span aria-hidden="true">↗</span>';
+const articleArrow = solarIcon('round-arrow-right-up');
 const publishedArticles = catalog.filter((entry) => entry.type === "article" && !entry.noindex);
 
 function renderImage(local, base, className, loading) {
@@ -66,7 +67,7 @@ function articleCards(entries, locale, base, onHome = false) {
         <h3 id="title-${entry.id}">${escape(local.heading)}</h3>
         <p class="article-summary">${escape(local.description)}</p>
         <a class="article-read" href="${escape(href(local.path, base))}" aria-labelledby="read-${entry.id} title-${entry.id}">
-          <span id="read-${entry.id}">${labels[locale].read}</span> ${arrow}
+          <span id="read-${entry.id}">${labels[locale].read}</span> ${articleArrow}
         </a>
       </div>
     </li>`;
@@ -80,7 +81,7 @@ export function renderRecentArticles(locale, base) {
     <div class="wrap">
       <div class="article-preview-heading">
         <div><h2 id="articles-heading">${l.articles}</h2><p>${l.articlesIntro}</p></div>
-        <a class="pill article-index-link" href="${escape(href(getPage("articles")[locale].path, base))}">${l.allArticles} ${arrow}</a>
+        <a class="pill article-index-link" href="${escape(href(getPage("articles")[locale].path, base))}">${l.allArticles} ${articleArrow}</a>
       </div>
       ${articleCards(recent, locale, base, true)}
     </div>
@@ -116,9 +117,12 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const isArchive = page.type === "articles";
   const children = isArchive ? publishedArticles : catalog.filter((entry) => entry.parent === page.id);
   const related = (page.related ?? []).map(getPage);
-  const crumb = missing ? "" : `<nav class="seo-breadcrumbs" aria-label="${l.breadcrumbs}"><ol>${ancestors(page).map((entry) =>
-    entry === page ? `<li aria-current="page">${escapeText(local.heading)}</li>` : `<li>${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`,
-  ).join("")}</ol></nav>`;
+  const crumb = missing ? "" : `<nav class="seo-breadcrumbs" aria-label="${l.breadcrumbs}"><ol>${ancestors(page).map((entry, index) => {
+    const separator = index ? solarIcon('alt-arrow-right', 'breadcrumb-icon') : "";
+    return entry === page
+      ? `<li aria-current="page">${separator}<span>${escapeText(local.heading)}</span></li>`
+      : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
+  }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base, target === booking ? " data-consultation" : "");
   const sections = local.sections.map(({ heading, text, items, links }) => `<section>
     <h2>${escapeText(heading)}</h2><p>${escapeText(text)}</p>
@@ -133,7 +137,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections;
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
     : ["legal", "privacy", "articles"].includes(page.type) ? ""
-      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}${link(whatsapp, l.whatsapp, base, ' class="pill seo-whatsapp"')}</div>`
+      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}<a href="${whatsapp}" class="pill seo-whatsapp">${solarIcon('chat-round-call')}${l.whatsapp}</a></div>`
       : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
   const switchTarget = missing ? locales[other].home : page[other].path;
   const articleAside = isArticle ? relatedArticles(page, locale, base) : "";

@@ -4,6 +4,7 @@ import { renderContactDialog, renderContactForm } from "../ui/contact.mjs";
 import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
 import { renderSiteHeader } from "../ui/site-header.mjs";
+import { solarIcon } from "../ui/solar-icons.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
@@ -60,6 +61,7 @@ export function seoSite() {
           .replace("<!-- abuja:contact-dialog -->", () => renderContactDialog(locale, config.base, true))
           .replace("<!-- marknate:toolkit -->", () => renderToolkit(locale))
           .replace("<!-- marknate:process -->", () => renderProcess(locale))
+          .replaceAll(/<!-- solar:([a-z-]+)(?: ([a-z-]+))? -->/g, (_placeholder, name, className) => solarIcon(name, className))
           .replaceAll(/%%ABUJA_(PRIVACY|LEGAL)%%/g, (_tag, type) => href(getPage(type.toLowerCase())[locale].path, config.base));
       },
     },
