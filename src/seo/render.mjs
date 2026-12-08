@@ -1,7 +1,8 @@
 import { renderContactDialog } from "../ui/contact.mjs";
+import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
-import { ancestors, brand, catalog, escape, getPage, home, href, locales, logo, opposite, booking } from "./site.mjs";
+import { ancestors, brand, catalog, escape, getPage, home, href, locales, logo, opposite, booking, whatsapp } from "./site.mjs";
 
 const labels = {
   de: {
@@ -11,7 +12,7 @@ const labels = {
     breadcrumbs: "Brotkrümelnavigation", related: "Passende Leistungen und Projekte", questions: "Häufige Fragen",
     ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
     missing: "Seite nicht gefunden", missingCopy: "Diese Adresse führt zu keiner Seite. Unsere Leistungen und Projekte findest du über die Startseite.",
-    language: "English",
+    language: "English", whatsapp: "Tanja auf WhatsApp schreiben",
   },
   en: {
     home: "Home", services: "Services", projects: "Projects", about: "About", contact: "Contact",
@@ -20,7 +21,7 @@ const labels = {
     breadcrumbs: "Breadcrumb", related: "Related services and projects", questions: "Frequently asked questions",
     ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
     missing: "Page not found", missingCopy: "This address does not lead to a page. You can find our services and projects from the homepage.",
-    language: "Deutsch",
+    language: "Deutsch", whatsapp: "Message Tanja on WhatsApp",
   },
 };
 
@@ -106,9 +107,10 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   ).join("")}</section>` : "";
   const image = local.image ? renderImage(local, base, page.type === "article" ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const contact = locales[locale].home + "#contact-form";
+  const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections;
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
     : ["legal", "privacy", "articles"].includes(page.type) ? ""
-      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}</div>`
+      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}${link(whatsapp, l.whatsapp, base, ' class="pill seo-whatsapp"')}</div>`
       : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
   const switchTarget = missing ? locales[other].home : page[other].path;
   const content = `<a class="skip" href="#main">${l.skip}</a>
@@ -125,7 +127,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ${image}
       ${local.externalUrl ? `<p>${link(local.externalUrl, local.externalLabel, base, ` data-portfolio-click="${page.id}"`)}</p>` : ""}
       </div>
-      ${page.type === "article" ? `<article class="seo-copy" aria-labelledby="article-title">${sections}${faqs}</article>` : `<div class="seo-copy">${sections}${faqs}</div>`}
+      ${page.type === "article" ? `<article class="seo-copy${local.bodyMarkdown ? " seo-editorial" : ""}" aria-labelledby="article-title">${articleBody}${faqs}</article>` : `<div class="seo-copy">${sections}${faqs}</div>`}
       ${page.type === "privacy" ? '<div data-cookie-settings></div>' : ""}
       ${children.length ? `<section aria-label="${l.allArticles}">${page.type === "articles" ? articleCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}

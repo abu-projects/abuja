@@ -51,6 +51,11 @@
   padding-inline-start: 1.25rem;
 }
 
+.seo-editorial { gap: 1rem; }
+.seo-editorial :is(h2, h3) { margin: 1rem 0 0; }
+.seo-editorial :is(ul, ol) { margin: 0; padding-inline-start: 1.25rem; }
+.seo-editorial li + li { margin-block-start: .5rem; }
+
 .seo-copy details {
   border-bottom: 1px solid currentColor;
   padding-block: 0.75rem;
@@ -114,6 +119,16 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.8rem 1.25rem;
+}
+
+.seo-actions .seo-whatsapp {
+  background: transparent;
+  color: var(--forest);
+  border: 1px solid currentColor;
+}
+
+.seo-actions .seo-whatsapp:hover {
+  background: var(--pale);
 }
 
 @media (max-width: 50rem) {
