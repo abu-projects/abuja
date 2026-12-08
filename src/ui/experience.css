@@ -15,11 +15,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .pill, button, .inline-link { transition: background .2s, color .2s, transform .2s; }
 .pill:active, button:active { transform: translateY(1px); }
 .kicker, .meta { font-size: .875rem; letter-spacing: .08em; }
-.site-head { background: #f7faf7; border: 0; z-index: 10; }
-.bar { min-height: 5.25rem; }
-.wordmark { flex-shrink: 0; }
-.wordmark img { width: 10rem; }
-.main-nav a { font-weight: 400; }
 .hero { position: relative; color: var(--light-ink); background: transparent; border: 0; }
 .hero-grid { position: relative; min-height: min(47rem, calc(100svh - 5.25rem)); padding-block: 3.5rem 4rem; grid-template-columns: 1.02fr 1fr; gap: 3rem; }
 .hero-grid > :first-child { position: relative; z-index: 2; }
@@ -59,7 +54,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .work-section { position: relative; background: #eaf1eb; color: var(--ink); padding-bottom: 0; }
 .hero-grid > :first-child, .hero-foot, .audience, .service-copy, .project-copy, .work-section .section-heading { position: relative; z-index: 3; }
 .scene-caption { z-index: 3; }
-.site-head { z-index: 10; }
 .work-section > .wrap > .section-heading { padding-block: 2rem; margin-bottom: 0; }
 .projects { display: block; }
 .project { display: grid; grid-template-columns: .85fr 1.15fr; gap: 9%; align-items: center; min-height: 46rem; padding-block: 5rem; border-top: 1px solid #bed0c3; }
@@ -109,15 +103,10 @@ select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
 }
 @media (max-width: 1100px) and (min-width: 901px) {
   .hero h1 { font-size: 6rem; }
-  .bar { gap: 1rem; }
-  .bar .wordmark img { width: 9rem; }
-  .main-nav { gap: 1rem; }
   .service-layout { gap: 4%; }
 }
 @media (max-width: 900px) {
   :root { --page: 88%; }
-  .wordmark img { width: 9rem; }
-  .bar { min-height: 4.5rem; }
   .hero-grid { min-height: auto; grid-template-columns: minmax(0, 1fr); padding-block: 4rem 0; gap: 0; }
   .hero h1 { font-size: clamp(3.8rem, 12vw, 6.5rem); max-width: 40rem; }
   .hero .lead { max-width: 33rem; }
@@ -138,11 +127,6 @@ select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
   .tech-section { grid-template-columns: 1fr; gap: 1rem; }
 }
 @media (max-width: 560px) {
-  .bar { gap: .75rem; }
-  .bar .wordmark { flex: 0 0 auto; }
-  .bar .nav-end { flex: 0 0 auto; }
-  .wordmark img { width: clamp(7.5rem, 36vw, 9rem); }
-  .nav-end { gap: .8rem; }
   .hero-grid { padding-top: 3rem; }
   .hero h1 { font-size: clamp(3.3rem, 13vw, 4.4rem); }
   .hero .kicker { font-size: .75rem; margin-bottom: 1.5rem; }

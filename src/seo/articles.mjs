@@ -9,8 +9,8 @@ const cover = (slug, imageAlt) => ({
   imageAlt,
 });
 
-const editorial = (id, translations) => ({
-  id, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
+const editorial = (id, topics, translations) => ({
+  id, topics, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
   ...Object.fromEntries(Object.entries(translations).map(([locale, [slug, category, description, imageAlt]]) => {
     const file = new URL(`../../content/articles/${locale}/${id}.md`, import.meta.url);
     const [header, ...lines] = readFileSync(file, 'utf8').trim().split(/\r?\n/);
@@ -27,24 +27,25 @@ const editorial = (id, translations) => ({
 
 // Keep articles newest first for the homepage and the archive.
 export const articles = [
-  editorial('von-wix-zur-individuellen-website', {
+  editorial('von-wix-zur-individuellen-website', ['website-planning', 'relaunch', 'website-budget'], {
     de: ['von-wix-zur-individuellen-website', 'Website-Relaunch', 'Wann sich ein Wechsel lohnt, was du von deiner bestehenden Website behalten kannst und welche Kosten du vergleichen solltest.', 'Laptop und lose Entwürfe für ein Webseitenlayout am Fenster'],
     en: ['move-from-wix-to-a-custom-website', 'Website relaunch', 'When a move makes sense, what you can keep from your existing website, and which costs to compare.', 'Laptop and loose website layout drafts by a window'],
   }),
-  editorial('wix-oder-webagentur-schweiz', {
+  editorial('wix-oder-webagentur-schweiz', ['website-planning', 'website-budget'], {
     de: ['wix-oder-webagentur-schweiz', 'Website planen', 'Selbst bauen oder eine Agentur beauftragen? Vergleiche Aufwand, Funktionen und Kosten über zwei Jahre.', 'Besprechungstisch mit Laptop und Layoutentwürfen'],
     en: ['wix-or-web-agency-switzerland', 'Planning a website', 'Build it yourself or hire an agency? Compare the work, features and costs over two years.', 'Meeting table with a laptop and layout drafts'],
   }),
-  editorial('woocommerce-shopify-individueller-onlineshop', {
+  editorial('woocommerce-shopify-individueller-onlineshop', ['ecommerce', 'platform-choice'], {
     de: ['woocommerce-shopify-individueller-onlineshop', 'E-Commerce-Plattformen', 'WooCommerce, Shopify, individueller Onlineshop oder Shop mit App: Entscheide nach deinem Bestellablauf.', 'Packtisch für einen Onlineshop mit Laptop, Etikettendrucker und Kartons'],
     en: ['woocommerce-shopify-or-custom-store', 'E-commerce platforms', 'Compare WooCommerce, Shopify, a custom store and a store with an app based on how orders move through your business.', 'Online shop packing bench with a laptop, label printer and boxes'],
   }),
-  editorial('ladengeschaeft-online-verkaufen', {
+  editorial('ladengeschaeft-online-verkaufen', ['ecommerce', 'platform-choice'], {
     de: ['ladengeschaeft-online-verkaufen', 'Online verkaufen', 'Wie du mit wenigen Produkten online startest und Bestellungen mit deinem Ladenalltag verbindest.', 'Smartphone auf einem kleinen Stativ neben einer Keramiktasse auf einem Ladentresen'],
     en: ['take-your-retail-shop-online', 'Selling online', 'Start selling a few products online and fit online orders into the way your shop already works.', 'Phone on a tabletop tripod next to a ceramic cup on a shop counter'],
   }),
   {
     id: 'website-cost',
+    topics: ['website-budget', 'website-planning'],
     type: 'article',
     parent: 'articles',
     author: 'ABUJA Digitalstudio',
@@ -79,6 +80,7 @@ export const articles = [
   },
   {
     id: 'multilingual-website',
+    topics: ['website-planning', 'relaunch'],
     type: 'article',
     parent: 'articles',
     author: 'ABUJA Digitalstudio',
@@ -113,6 +115,7 @@ export const articles = [
   },
   {
     id: 'website-relaunch',
+    topics: ['relaunch', 'website-planning'],
     type: 'article',
     parent: 'articles',
     author: 'ABUJA Digitalstudio',

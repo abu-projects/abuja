@@ -1,19 +1,4 @@
-const menu = document.getElementById("mobile-nav");
-const toggle = document.querySelector(".menu-toggle");
-
-function setMenu(open) {
-  menu.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-}
-
-toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
-menu.addEventListener("click", () => setMenu(false));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-    setMenu(false);
-    toggle.focus();
-  }
-});
+import "../../src/ui/site-header.js";
 
 // Both the footer and the consent field open the same native dialog.
 function showLegal(dialog, trigger) {
