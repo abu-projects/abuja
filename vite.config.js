@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { renderToolkit } from './src/ui/toolkit.js';
 import { renderProcess } from './src/ui/process.js';
+import { editorialPlugin } from './src/editorial/articles.mjs';
 
 export default defineConfig({
   base: './',
@@ -15,7 +16,7 @@ export default defineConfig({
           .replace('<!-- marknate:process -->', renderProcess(locale));
       },
     },
-  }],
+  }, editorialPlugin()],
   build: {
     // Preserve the existing Cloudflare output while this version is local-only.
     outDir: 'dist-local',

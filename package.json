@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:pages": "vite build",
     "package:hosting": "node scripts/package-hosting.mjs",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "check:articles": "node scripts/check-editorial.mjs"
   },
   "dependencies": {
     "gsap": "^3.14.2"
