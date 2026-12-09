@@ -1,3 +1,4 @@
+import { searchDiscovery } from "../agents/search-discovery.mjs";
 import { abs, ancestors, brand, escape, indexable, locales, logo, opposite, publicEmail, socialImage } from "./site.mjs";
 
 const organizationId = abs("/#organization");
@@ -65,6 +66,7 @@ export function metadata(page, locale, staging = false) {
     meta("robots", !staging && indexable(page) ? "index,follow,max-image-preview:large" : "noindex,follow"),
     meta("theme-color", "#073f2e")];
   if (page.type === "error") return tags.join("\n    ");
+  if (!staging) tags.push(...Object.entries(searchDiscovery).map(([key, value]) => meta(`agent:${key}`, value)));
   tags.push(`<link rel="canonical" href="${escape(url)}" />`);
   if (indexable(page)) {
     for (const [key, value] of Object.entries(locales)) {

@@ -11,6 +11,7 @@ Before overwriting public files, confirm HTTPS for abuja.ch and www.abuja.ch, ba
 ## Agent discovery verification
 
 - Open the German and English pages as HTML. Request both again with `Accept: text/markdown` and check for `Content-Type: text/markdown`, `Vary: Accept` and the discovery `Link` header.
+- Send `GET /.well-known/search?q=WordPress` and check the Markdown content type and relevant excerpts. HTML pages advertise the endpoint in `agent:*` meta tags, and Markdown pages advertise it in front matter. The ZIP builds the search index from the public, indexable German and English pages.
 - Check `/robots.txt`, `/llms.txt`, `/index.md`, `/en.md`, `/.well-known/api-catalog`, `/.well-known/ard.json` and `/.well-known/agent-skills/index.json`.
 - Connect an MCP client to `https://abuja.ch/mcp.php` over Streamable HTTP and run `read_abuja_studio`. This public endpoint requires the site’s PHP handler and reads only the packaged German or English Markdown overview.
 - After deployment, scan `https://abuja.ch/` using the default checks at [Is Your Site Agent-Ready?](https://isitagentready.com/?url=abuja.ch). The ZIP supplies the website changes. DNS-AID is configured in the authoritative DNS zone.

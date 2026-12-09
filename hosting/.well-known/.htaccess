@@ -3,3 +3,10 @@
   ForceType application/linkset+json
   Header set Access-Control-Allow-Origin "*"
 </Files>
+
+RewriteEngine On
+RewriteRule ^search$ site-search.php [END]
+
+<Files "search-index.json">
+  Require all denied
+</Files>

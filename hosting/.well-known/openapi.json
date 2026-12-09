@@ -7,6 +7,24 @@
   },
   "servers": [{ "url": "https://abuja.ch" }],
   "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchPublicContent",
+        "summary": "Search public Abuja content in German and English",
+        "parameters": [{
+          "name": "q",
+          "in": "query",
+          "required": true,
+          "description": "A UTF-8 keyword or question of at most 400 bytes.",
+          "schema": { "type": "string", "minLength": 1, "maxLength": 400 }
+        }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/SearchMarkdown" },
+          "400": { "description": "Missing or invalid query" },
+          "503": { "description": "Search index unavailable" }
+        }
+      }
+    },
     "/index.md": {
       "get": {
         "operationId": "getGermanStudioOverview",
@@ -24,6 +42,10 @@
   },
   "components": {
     "responses": {
+      "SearchMarkdown": {
+        "description": "Ranked excerpts with links to the source pages, or a no-match result",
+        "content": { "text/markdown": { "schema": { "type": "string" } } }
+      },
       "StudioOverview": {
         "description": "Public Abuja studio information in Markdown",
         "content": { "text/markdown": { "schema": { "type": "string" } } }

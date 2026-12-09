@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { searchDiscovery } from '../src/agents/search-discovery.mjs';
 import { abs, catalog, getPage, home, indexable, locales, opposite } from '../src/seo/site.mjs';
 
 const labels = {
@@ -45,21 +46,52 @@ function renderPage(page, locale, pages) {
   return `${parts.filter(Boolean).join('\n\n')}\n`;
 }
 
+const searchFrontMatter = [
+  '---',
+  'agent:',
+  ...Object.entries(searchDiscovery).map(([key, value]) => `  ${key}: ${JSON.stringify(value)}`),
+  '---',
+  '',
+  '',
+].join('\n');
+
+function writeSearchablePage(output, page, locale, markdown, searchIndex) {
+  const { path, heading } = page[locale];
+  const destination = join(output, markdownPath(path));
+  mkdirSync(dirname(destination), { recursive: true });
+  writeFileSync(destination, searchFrontMatter + markdown);
+
+  const sections = markdown.trim().split(/\n(?=#{1,3} )/);
+  for (const section of sections) {
+    const separator = section.indexOf('\n');
+    if (separator === -1) continue;
+    const title = section.slice(0, separator).replace(/^#+ /, '');
+    if ([labels[locale].related, labels[locale].more].includes(title)) continue;
+    const text = section.slice(separator + 1)
+      .replace(/\[([^\]]+)\]\((?:<[^>]+>|[^)]+)\)/g, '$1')
+      .replace(/\*\*|^-\s+/gm, '')
+      .replace(/\s+/g, ' ').trim();
+    if (text) searchIndex.push({ url: abs(path), page: heading, title, text, locale });
+  }
+}
+
 export function writeAgentContent(output) {
   const pages = catalog.filter((page) => page !== home && indexable(page));
+  const searchIndex = [];
   for (const locale of Object.keys(locales)) {
     for (const page of pages) {
-      const destination = join(output, markdownPath(page[locale].path));
-      mkdirSync(dirname(destination), { recursive: true });
-      writeFileSync(destination, renderPage(page, locale, pages));
+      writeSearchablePage(output, page, locale, renderPage(page, locale, pages), searchIndex);
     }
     const topPages = pages.filter((page) => page.parent === 'home' || !page.parent);
+    const rootDocument = join(output, markdownPath(home[locale].path));
+    let markdown = readFileSync(rootDocument, 'utf8');
     if (topPages.length) {
       const links = topPages.map((page) => `- ${link(page[locale].heading, markdownPath(page[locale].path))}`);
-      const rootDocument = join(output, markdownPath(home[locale].path));
-      appendFileSync(rootDocument, `\n## ${labels[locale].more}\n\n${links.join('\n')}\n`);
+      markdown += `\n## ${labels[locale].more}\n\n${links.join('\n')}\n`;
     }
+    writeSearchablePage(output, home, locale, markdown, searchIndex);
   }
+  writeFileSync(join(output, '.well-known', 'search-index.json'), JSON.stringify(searchIndex));
 
   const skillsPath = join(output, '.well-known', 'agent-skills');
   const skillUrl = 'explore-abuja/SKILL.md';
