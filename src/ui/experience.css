@@ -46,6 +46,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .services h3 { font-size: clamp(1.8rem, 2.6vw, 2.8rem); margin-bottom: 1rem; overflow-wrap: normal; }
 .services p { color: #c0d0c6; max-width: 29rem; font-size: .95rem; }
 .services .examples { border: 0; margin-top: 1.5rem; padding: 0; color: #90af9e; font-size: .875rem; }
+.services .service-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  margin-top: .25rem;
+  color: var(--accent);
+}
+.service-details-link svg { width: 1em; height: 1em; }
 .service-label { display: none; }
 .service-space { align-self: stretch; position: relative; }
 .scene-caption { position: absolute; bottom: 0; right: 0; color: #90af9e; font-size: .875rem; }
@@ -88,9 +97,8 @@ select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
 .contact textarea { resize: vertical; }
 .legal-dialog { z-index: 20; }
 @media (min-width: 901px) {
-  .motion-enabled .services { position: relative; min-height: 14rem; }
-  .motion-enabled .services article { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
-  .motion-enabled .services article.is-active { opacity: 1; visibility: visible; }
+  .motion-enabled .services article { grid-area: 1 / 1; visibility: hidden; }
+  .motion-enabled .services article.is-active { visibility: visible; }
   .motion-enabled .service-controls { display: flex; align-items: center; gap: .4rem; margin-top: 1.75rem; }
   .service-controls button { border: 0; background: transparent; padding: .75rem .25rem; min-width: 2.75rem; min-height: 2.75rem; }
   .service-controls button span { display: block; height: 2px; width: 100%; background: #789082; }

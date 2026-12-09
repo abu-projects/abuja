@@ -5,10 +5,10 @@ Abuja brings strategy, design and development together for small businesses in S
 ## Services
 
 - [Marketing and branding](https://abuja.ch/en.html#service-brand). Audience research, positioning, brand messaging and visual identity.
-- [Websites and online shops](https://abuja.ch/en.html#service-web). Landing pages, business websites, WordPress and e-commerce.
-- [Apps and customer portals](https://abuja.ch/en.html#service-app). Booking systems, customer portals and apps for iOS and Android.
+- [Websites](https://abuja.ch/en/services/web-development/). Landing pages, business websites and WordPress.
+- [Online shops](https://abuja.ch/en/services/ecommerce/). Small stores, custom stores, or a web storefront and mobile app with shared data.
+- [Apps and customer portals](https://abuja.ch/en.html#service-app). Custom web apps, iOS and Android apps, and customer portals.
 - [Design and prototypes](https://abuja.ch/en.html#service-design). User journeys, interface design and clickable prototypes.
-- [Integrations and automation](https://abuja.ch/en.html#service-connect). Integrations and data flows for orders, appointments and other workflows.
 
 ## Selected work
 

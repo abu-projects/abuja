@@ -5,10 +5,10 @@ Abuja verbindet Strategie, Design und Entwicklung für KMU in der Schweiz. Das S
 ## Leistungen
 
 - [Marketing & Branding](https://abuja.ch/#service-brand). Zielgruppe, Positionierung, Markenbotschaft und visuelle Identität.
-- [Websites & Onlineshops](https://abuja.ch/#service-web). Landingpages, Unternehmenswebsites, WordPress und E-Commerce.
-- [Apps & Kundenportale](https://abuja.ch/#service-app). Buchungssysteme, Kundenportale und Apps für iOS und Android.
+- [Websites](https://abuja.ch/leistungen/webentwicklung/). Landingpages, Firmenwebsites und WordPress.
+- [Onlineshops](https://abuja.ch/leistungen/onlineshop/). Kleine Shops, individuelle Shops oder Webshops mit mobiler App und gemeinsamer Datenbasis.
+- [Apps & Kundenportale](https://abuja.ch/#service-app). Individuelle Web-Apps, mobile Apps für iOS und Android und Kundenportale.
 - [Design & Prototyp](https://abuja.ch/#service-design). Nutzerführung, Oberflächendesign und klickbare Prototypen.
-- [Schnittstellen & Automatisierung](https://abuja.ch/#service-connect). Integrationen und Datenflüsse für Bestellungen, Termine und andere Abläufe.
 
 ## Projekte
 

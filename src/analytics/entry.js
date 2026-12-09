@@ -3,7 +3,7 @@ import { mountConsent } from './consent.js';
 import { eventParameters, pageContext, resolveConfig } from './core.js';
 import { createTransport } from './transport.js';
 
-const serviceCards = ['branding-marketing', 'web-design', 'app-development', 'ux-ui-design', 'automation'];
+const serviceCards = ['branding-marketing', 'web-design', 'ecommerce', 'app-development', 'ux-ui-design'];
 const projectStories = { rail: 'rail-cycles', physio: 'physio-beckenboden-yoga', shuttle: 'transpara' };
 const visibilityThresholds = [25, 50, 75, 90];
 
