@@ -25,6 +25,9 @@ RewriteRule ^en/contact(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#kont
 RewriteRule ^artikel(?:/?|/index\.(?:html|md))$ https://abuja.ch/wissen/ [R=301,END]
 RewriteRule ^en/articles(?:/?|/index\.(?:html|md))$ https://abuja.ch/en/insights/ [R=301,END]
 
+# Route the retired Arabic article URL to the published English version.
+RewriteRule ^ar/insights/woocommerce-shopify-or-custom-store(?:/?|/index\.(?:html|md))$ https://abuja.ch/en/insights/woocommerce-shopify-or-custom-store/ [R=301,END]
+
 # Keep the existing English homepage canonical and combine host/scheme
 # normalization with known aliases. Match only browser requests for indexes.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?abuja\.ch$ [NC]
