@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 const section = (heading, text, links) => ({ heading, text, links });
 
 const cover = (slug, imageAlt) => ({
@@ -7,16 +9,49 @@ const cover = (slug, imageAlt) => ({
   imageAlt,
 });
 
+const editorial = (id, topics, translations) => ({
+  id, topics, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
+  ...Object.fromEntries(Object.entries(translations).map(([locale, [slug, category, description, imageAlt]]) => {
+    const file = new URL(`../../content/articles/${locale}/${id}.md`, import.meta.url);
+    const [header, ...lines] = readFileSync(file, 'utf8').trim().split(/\r?\n/);
+    const bodyMarkdown = lines.join('\n').trim();
+    if (!header.startsWith('# ') || !bodyMarkdown) throw new Error(`Missing title or body in ${file.pathname}`);
+    const heading = header.slice(2).trim();
+    const archive = locale === 'de' ? 'wissen' : 'en/insights';
+    return [locale, {
+      ...cover(id, imageAlt), category, heading, description, intro: description, sections: [], bodyMarkdown,
+      title: `${heading} | ABUJA`, path: `/${archive}/${slug}/`,
+    }];
+  })),
+});
+
 // Keep articles newest first for the homepage and the archive.
 export const articles = [
+  editorial('von-wix-zur-individuellen-website', ['website-planning', 'relaunch', 'website-budget'], {
+    de: ['von-wix-zur-individuellen-website', 'Website-Relaunch', 'Wann sich ein Wechsel lohnt, was du von deiner bestehenden Website behalten kannst und welche Kosten du vergleichen solltest.', 'Laptop und lose Entwürfe für ein Webseitenlayout am Fenster'],
+    en: ['move-from-wix-to-a-custom-website', 'Website relaunch', 'When a move makes sense, what you can keep from your existing website, and which costs to compare.', 'Laptop and loose website layout drafts by a window'],
+  }),
+  editorial('wix-oder-webagentur-schweiz', ['website-planning', 'website-budget'], {
+    de: ['wix-oder-webagentur-schweiz', 'Website planen', 'Selbst bauen oder eine Agentur beauftragen? Vergleiche Aufwand, Funktionen und Kosten über zwei Jahre.', 'Besprechungstisch mit Laptop und Layoutentwürfen'],
+    en: ['wix-or-web-agency-switzerland', 'Planning a website', 'Build it yourself or hire an agency? Compare the work, features and costs over two years.', 'Meeting table with a laptop and layout drafts'],
+  }),
+  editorial('woocommerce-shopify-individueller-onlineshop', ['ecommerce', 'platform-choice'], {
+    de: ['woocommerce-shopify-individueller-onlineshop', 'E-Commerce-Plattformen', 'WooCommerce, Shopify, individueller Onlineshop oder Shop mit App: Entscheide nach deinem Bestellablauf.', 'Packtisch für einen Onlineshop mit Laptop, Etikettendrucker und Kartons'],
+    en: ['woocommerce-shopify-or-custom-store', 'E-commerce platforms', 'Compare WooCommerce, Shopify, a custom store and a store with an app based on how orders move through your business.', 'Online shop packing bench with a laptop, label printer and boxes'],
+  }),
+  editorial('ladengeschaeft-online-verkaufen', ['ecommerce', 'platform-choice'], {
+    de: ['ladengeschaeft-online-verkaufen', 'Online verkaufen', 'Wie du mit wenigen Produkten online startest und Bestellungen mit deinem Ladenalltag verbindest.', 'Smartphone auf einem kleinen Stativ neben einer Keramiktasse auf einem Ladentresen'],
+    en: ['take-your-retail-shop-online', 'Selling online', 'Start selling a few products online and fit online orders into the way your shop already works.', 'Phone on a tabletop tripod next to a ceramic cup on a shop counter'],
+  }),
   {
     id: 'website-cost',
+    topics: ['website-budget', 'website-planning'],
     type: 'article',
     parent: 'articles',
     author: 'ABUJA Digitalstudio',
     de: {
       category: 'Kosten & Budget',
-      ...cover('website-cost', 'Laptop mit einer Budgetübersicht in CHF auf einem Schreibtisch'),
+      ...cover('website-cost', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'),
       path: '/wissen/website-kosten-kmu-schweiz/',
       title: 'Was kostet eine Website für ein KMU in der Schweiz? | ABUJA',
       heading: 'Was kostet eine Website für ein KMU in der Schweiz?',
@@ -30,7 +65,7 @@ export const articles = [
     },
     en: {
       category: 'Costs & Budget',
-      ...cover('website-cost', 'Laptop displaying a budget in CHF on a desk'),
+      ...cover('website-cost', 'Calculator, notebook and laptop on a desk'),
       path: '/en/insights/website-cost-swiss-sme/',
       title: 'How much does a website cost for a Swiss SME? | ABUJA',
       heading: 'How much does a website cost for a Swiss SME?',
@@ -45,12 +80,13 @@ export const articles = [
   },
   {
     id: 'multilingual-website',
+    topics: ['website-planning', 'relaunch'],
     type: 'article',
     parent: 'articles',
     author: 'ABUJA Digitalstudio',
     de: {
       category: 'Internationalisierung',
-      ...cover('multilingual-website', 'Sprachauswahl auf einem Laptop vor einem Schweizer Alpensee'),
+      ...cover('multilingual-website', 'Varianten eines Website-Layouts als Ausdrucke auf einem Tisch'),
       path: '/wissen/mehrsprachige-website-schweiz/',
       title: 'Mehrsprachige Website für Schweizer KMU planen | ABUJA',
       heading: 'Mehrsprachige Website für Schweizer KMU planen',
@@ -64,7 +100,7 @@ export const articles = [
     },
     en: {
       category: 'Internationalisation',
-      ...cover('multilingual-website', 'Language selector on a laptop overlooking a Swiss alpine lake'),
+      ...cover('multilingual-website', 'Printed variations of a website layout on a table'),
       path: '/en/insights/multilingual-website-switzerland/',
       title: 'Planning a multilingual website for a Swiss SME | ABUJA',
       heading: 'Planning a multilingual website for a Swiss SME',
@@ -79,12 +115,13 @@ export const articles = [
   },
   {
     id: 'website-relaunch',
+    topics: ['relaunch', 'website-planning'],
     type: 'article',
     parent: 'articles',
     author: 'ABUJA Digitalstudio',
     de: {
       category: 'Relaunch & Optimierung',
-      ...cover('website-relaunch', 'Notizbuch mit einer Checkliste für den Website-Relaunch'),
+      ...cover('website-relaunch', 'Pinnwand mit Entwürfen für einen Website-Relaunch'),
       path: '/wissen/website-relaunch-checkliste/',
       title: 'Website-Relaunch: Checkliste für Schweizer KMU | ABUJA',
       heading: 'Checkliste für den Website-Relaunch',
@@ -99,7 +136,7 @@ export const articles = [
     },
     en: {
       category: 'Relaunch & Optimisation',
-      ...cover('website-relaunch', 'Notebook with a website relaunch checklist'),
+      ...cover('website-relaunch', 'Pinboard with drafts for a website relaunch'),
       path: '/en/insights/website-relaunch-checklist/',
       title: 'Website relaunch checklist for Swiss SMEs | ABUJA',
       heading: 'Website relaunch checklist',

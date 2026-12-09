@@ -3,11 +3,13 @@ import { resolve } from "node:path";
 import { renderContactDialog, renderContactForm } from "../ui/contact.mjs";
 import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
+import { renderSiteHeader } from "../ui/site-header.mjs";
+import { solarIcon } from "../ui/solar-icons.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
 import { notFound, renderPage, renderRecentArticles } from "./render.mjs";
-import { getPage, home, href, locales, logo, sitemap, socialImage } from "./site.mjs";
+import { getPage, home, href, locales, logo, opposite, sitemap, socialImage } from "./site.mjs";
 
 const keys = Object.keys(locales);
 const routes = pages.flatMap((page) => keys.map((locale) => [page[locale].path, { page, locale }]));
@@ -52,16 +54,15 @@ export function seoSite() {
         if (!html.includes("<!-- abuja:homepage -->")) return html;
         const locale = context.filename.endsWith("/en.html") ? "en" : "de";
         return html.replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
+          .replace("<!-- abuja:header -->", () => renderSiteHeader(locale, config.base, locales[opposite(locale)].home, true))
           .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
           .replace("<!-- abuja:contact-form -->", () => renderContactForm(locale, config.base))
           .replace("<!-- abuja:contact-dialog -->", () => renderContactDialog(locale, config.base, true))
           .replace("<!-- marknate:toolkit -->", () => renderToolkit(locale))
           .replace("<!-- marknate:process -->", () => renderProcess(locale))
-          .replaceAll(/%%ABUJA_(PRIVACY|LEGAL|LANG)%%/g, (_tag, type) => href(
-            type === "LANG" ? locales[locale === "de" ? "en" : "de"].home : getPage(type.toLowerCase())[locale].path,
-            config.base,
-          ));
+          .replaceAll(/<!-- solar:([a-z-]+)(?: ([a-z-]+))? -->/g, (_placeholder, name, className) => solarIcon(name, className))
+          .replaceAll(/%%ABUJA_(PRIVACY|LEGAL)%%/g, (_tag, type) => href(getPage(type.toLowerCase())[locale].path, config.base));
       },
     },
     generateBundle: {

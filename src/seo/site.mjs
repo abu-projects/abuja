@@ -6,6 +6,7 @@ export const logo = "assets/imgs/abuja-logo.svg";
 export const socialImage = "assets/imgs/abuja-share.png";
 export const booking = "https://calendly.com/janstanja1/30min";
 export const publicEmail = "info@abuja.ch";
+export const whatsapp = "https://wa.me/41788129500";
 export const locales = {
   de: { lang: "de-CH", og: "de_CH", home: "/" },
   en: { lang: "en", og: "en_CH", home: "/en.html" },

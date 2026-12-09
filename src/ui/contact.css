@@ -72,12 +72,10 @@
 }
 .contact-confirmation-icon::before {
   content: '';
-  inline-size: .8rem;
-  block-size: 1.45rem;
-  border: solid currentColor;
-  border-width: 0 .18rem .18rem 0;
-  translate: 0 -.15rem;
-  rotate: 45deg;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  background: currentColor;
+  mask: url("../../assets/icons/solar/check.svg") center / contain no-repeat;
 }
 .contact-form-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
 .contact-icon-tile { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; flex: 0 0 auto; background: color-mix(in srgb, var(--mint) 50%, var(--pale)); color: var(--forest); border-radius: .9rem; }
@@ -94,7 +92,14 @@
   min-height: 2.75rem;
   font-size: .95rem;
 }
-.contact-redesign select { padding-right: 2.5rem; }
+.contact-redesign select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("../../assets/icons/solar/alt-arrow-down.svg");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
 @supports (appearance: base-select) and selector(::picker(select)) {
   .contact-redesign #interest,
   .contact-redesign #interest::picker(select) {
@@ -111,7 +116,12 @@
   }
 
   .contact-redesign #interest::picker-icon {
+    content: '';
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
     color: var(--forest);
+    background: currentColor;
+    mask: url("../../assets/icons/solar/alt-arrow-down.svg") center / contain no-repeat;
   }
 
   .contact-redesign #interest:open {
@@ -163,11 +173,16 @@
   }
 
   .contact-redesign #interest option::checkmark {
+    content: '';
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
     position: absolute;
     inset-inline-end: .7rem;
     inset-block-start: 50%;
     transform: translateY(-50%);
     color: var(--forest);
+    background: currentColor;
+    mask: url("../../assets/icons/solar/check.svg") center / contain no-repeat;
   }
 }
 .contact-redesign textarea { min-height: 7rem; }
@@ -176,7 +191,7 @@
 .contact-redesign .consent label { font-weight: 400; line-height: 1.6; }
 .contact-redesign #delivery-note, .contact-redesign #form-status { font-size: .85rem; line-height: 1.6; }
 .contact-redesign button[type='submit'] { min-height: 3.1rem; margin: .25rem 0 0; padding: .85rem 1.25rem; font-size: .95rem; }
-.contact-redesign button[type='submit']::before { content: ''; width: 1.4rem; height: 1.4rem; flex: 0 0 auto; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m22 2-7 20-4-9L2 9Zm0 0L11 13' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.contact-redesign button[type='submit']::before { content: ''; width: 1.4rem; height: 1.4rem; flex: 0 0 auto; background: currentColor; mask: url("../../assets/icons/solar/plain.svg") center / contain no-repeat; }
 @media (max-width: 1100px) and (min-width: 761px) {
   .contact-redesign .contact-layout { gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .contact-profile { flex-wrap: wrap; gap: 1rem; }
@@ -258,7 +273,6 @@
   border-radius: 50%;
   background: var(--paper);
   color: var(--forest);
-  font: 1.75rem/1 Arial, sans-serif;
   cursor: pointer;
 }
 

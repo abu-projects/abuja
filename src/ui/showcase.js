@@ -1,3 +1,5 @@
+import { solarIcon } from './solar-icons.mjs';
+
 const images = {
   rail: { name: 'RAIL Cycles', desktop: new URL('../../assets/imgs/work/rail-screen.webp', import.meta.url).href },
   physio: { name: 'Physio, Beckenboden & Yoga', desktop: new URL('../../assets/imgs/work/physio-screen.webp', import.meta.url).href, mobile: new URL('../../assets/imgs/work/physio-mobile.webp', import.meta.url).href },
@@ -37,9 +39,12 @@ export function mountShowcases() {
     let touchStart;
     const controls = document.createElement('div');
     controls.className = 'carousel-controls';
-    const makeButton = (text, label, handler, className = '') => {
+    const makeButton = (text, label, handler, className = '', iconName) => {
       const button = document.createElement('button');
-      button.type = 'button'; button.textContent = text; button.setAttribute('aria-label', label);
+      button.type = 'button';
+      if (iconName) button.innerHTML = solarIcon(iconName);
+      else button.textContent = text;
+      button.setAttribute('aria-label', label);
       if (className) button.className = className;
       button.addEventListener('click', handler, { signal });
       controls.append(button);
@@ -64,9 +69,9 @@ export function mountShowcases() {
       if (manual) status.textContent = copy('Projekt ', 'Project ') + `${index + 1} / ${slides.length}`;
       schedule();
     }
-    makeButton('‹', copy('Vorheriges Projekt', 'Previous project'), () => select(index - 1));
+    makeButton('', copy('Vorheriges Projekt', 'Previous project'), () => select(index - 1), 'carousel-arrow', 'alt-arrow-left');
     const pages = slides.map((slide, i) => makeButton(String(i + 1).padStart(2, '0'), copy('Projekt ', 'Project ') + (images[slide.dataset.project || slide.id]?.name || `${i + 1}`), () => select(i), 'carousel-page'));
-    makeButton('›', copy('Nächstes Projekt', 'Next project'), () => select(index + 1));
+    makeButton('', copy('Nächstes Projekt', 'Next project'), () => select(index + 1), 'carousel-arrow', 'alt-arrow-right');
     const pause = autoplay ? makeButton(copy('Pause', 'Pause'), copy('Automatischen Wechsel pausieren', 'Pause automatic slides'), () => {
       userPaused = !userPaused;
       pause.textContent = userPaused ? copy('Weiter', 'Play') : 'Pause';

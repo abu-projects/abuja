@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { searchDiscovery } from '../src/agents/search-discovery.mjs';
-import { abs, catalog, getPage, home, indexable, locales, opposite } from '../src/seo/site.mjs';
+import { abs, catalog, getPage, home, indexable, locales, opposite, whatsapp } from '../src/seo/site.mjs';
 
 const labels = {
   de: { html: 'Webseite', questions: 'Häufige Fragen', related: 'Passende Seiten', more: 'Weitere Seiten', language: 'English' },
@@ -29,6 +29,7 @@ function renderPage(page, locale, pages) {
   ];
 
   if (local.externalUrl) parts.push(link(local.externalLabel, local.externalUrl));
+  if (local.bodyMarkdown) parts.push(local.bodyMarkdown);
   for (const section of local.sections) {
     parts.push(`## ${section.heading}`, section.text);
     if (section.items?.length) parts.push(section.items.map((item) => `- ${item}`).join('\n'));
@@ -42,7 +43,10 @@ function renderPage(page, locale, pages) {
   if (related.length) {
     parts.push(`## ${text.related}`, related.map((entry) => `- ${link(entry[locale].heading, markdownPath(entry[locale].path))}`).join('\n'));
   }
-  if (page.type === "article") parts.push(link(locale === "de" ? "Erzähl uns von deinem Projekt" : "Tell us about your project", home[locale].path + "#kontakt"));
+  if (page.type === "article") parts.push(
+    link(locale === "de" ? "Erzähl uns von deinem Projekt" : "Tell us about your project", home[locale].path + "#kontakt"),
+    link(locale === "de" ? "Tanja auf WhatsApp schreiben" : "Message Tanja on WhatsApp", whatsapp),
+  );
   return `${parts.filter(Boolean).join('\n\n')}\n`;
 }
 
