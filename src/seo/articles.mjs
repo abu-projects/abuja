@@ -1,3 +1,4 @@
+import { webDevelopment } from './services.mjs';
 import { readFileSync } from 'node:fs';
 
 const section = (heading, text, links) => ({ heading, text, links });
@@ -60,7 +61,7 @@ export const articles = [
       sections: [
         section('Was gehört in die Offertanfrage?', 'Beschreibe deine Zielkundschaft, die wichtigsten Leistungen und den nächsten Schritt für Besucherinnen und Besucher. Liste die benötigten Seitentypen auf und halte fest, wer Texte, Fotos und Übersetzungen liefert. Gib an, welche Systeme bereits vorhanden sind, etwa ein Kalender oder ein Shop.'),
         section('Vergleiche einmalige und wiederkehrende Kosten', 'Bitte um eine Aufteilung in CHF. Einmalig fallen je nach Umfang Konzeption, Gestaltung, Entwicklung, Inhaltsübernahme und Tests an. Wiederkehrend können Hosting, Lizenzen und Wartung dazukommen. Kläre, ob die Beträge inklusive oder exklusive MWST angegeben sind und wie Zusatzaufwand abgerechnet wird.'),
-        section('Plane den ersten Launch', 'Wenn das Budget begrenzt ist, priorisiere die Seiten, über die Kundschaft deine Leistungen versteht und dich erreicht. Kläre vor der Zusage, wer nach dem Launch Inhalte bearbeiten kann und wer Zugang zu Domain und Hosting hat.', [{ href: '/#service-web', label: 'Websites und Onlineshops bei ABUJA' }]),
+        section('Plane den ersten Launch', 'Wenn das Budget begrenzt ist, priorisiere die Seiten, über die Kundschaft deine Leistungen versteht und dich erreicht. Kläre vor der Zusage, wer nach dem Launch Inhalte bearbeiten kann und wer Zugang zu Domain und Hosting hat.', [{ href: webDevelopment.de.path, label: 'So entwickelt ABUJA Websites und Onlineshops' }]),
       ],
     },
     en: {
@@ -74,7 +75,7 @@ export const articles = [
       sections: [
         section('What to include in your brief', 'Describe your customers, your main services and the action you want visitors to take. List the types of pages you need and who will provide copy, photos and translations. Flag any existing systems the website must use, such as a booking calendar or shop.'),
         section('Compare one-off and ongoing costs', 'Ask for an itemised quote in CHF. Planning, design, development, content migration and testing may be charged once. Hosting, licences and maintenance can recur. Check how VAT is shown, what is included and how additional work is billed.'),
-        section('Scope the first launch', 'If your budget is tight, prioritise the pages that explain your services and help customers reach you. Before approving a quote, agree who will edit content after launch and who will have access to your domain and hosting.', [{ href: '/en.html#service-web', label: 'Websites and online stores at ABUJA' }]),
+        section('Scope the first launch', 'If your budget is tight, prioritise the pages that explain your services and help customers reach you. Before approving a quote, agree who will edit content after launch and who will have access to your domain and hosting.', [{ href: webDevelopment.en.path, label: 'How ABUJA builds websites and online shops' }]),
       ],
     },
   },

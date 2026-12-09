@@ -5,15 +5,17 @@ import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { services } from "./services.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
 import { notFound, renderPage, renderRecentArticles } from "./render.mjs";
-import { getPage, home, href, locales, logo, opposite, sitemap, socialImage } from "./site.mjs";
+import { escape, getPage, home, href, locales, logo, opposite, sitemap, socialImage } from "./site.mjs";
 
 const keys = Object.keys(locales);
 const routes = pages.flatMap((page) => keys.map((locale) => [page[locale].path, { page, locale }]));
 const byPath = new Map(routes);
+const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
   "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
   ...routes.flatMap(([, { page, locale }]) => page[locale].image ? [page[locale].image.replace(/^\//, "")] : []),
@@ -56,6 +58,12 @@ export function seoSite() {
         return html.replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
           .replace("<!-- abuja:header -->", () => renderSiteHeader(locale, config.base, locales[opposite(locale)].home, true))
           .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
+          .replaceAll(/<!-- abuja:service-link ([a-z]+) -->/g, (_placeholder, card) => {
+            const service = byCard.get(card);
+            const { path, heading } = service[locale];
+            const label = locale === "de" ? "Mehr erfahren" : "Learn more";
+            return `<a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${label} · ${escape(heading)}" data-service-click="${service.id}">${label} ${solarIcon('alt-arrow-right')}</a>`;
+          })
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
           .replace("<!-- abuja:contact-form -->", () => renderContactForm(locale, config.base))
           .replace("<!-- abuja:contact-dialog -->", () => renderContactDialog(locale, config.base, true))

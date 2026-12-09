@@ -12,7 +12,7 @@ const labels = {
     articles: "Wissen", allArticles: "Alle Artikel ansehen", read: "Artikel lesen",
     articlesIntro: "Praxisnahe Artikel rund um Websites, digitale Strategien und Online-Kommunikation für Schweizer KMU.", articleContact: "Erzähl uns von deinem Projekt", legal: "Impressum", privacy: "Datenschutz", skip: "Zum Inhalt",
     breadcrumbs: "Brotkrümelnavigation", related: "Passende Leistungen und Projekte", questions: "Häufige Fragen",
-    ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
+    quote: "Offerte anfragen", ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
     missing: "Seite nicht gefunden", missingCopy: "Diese Adresse führt zu keiner Seite. Unsere Leistungen und Projekte findest du über die Startseite.",
     relatedArticles: "Das könnte dich auch interessieren", whatsapp: "Tanja auf WhatsApp schreiben",
   },
@@ -21,7 +21,7 @@ const labels = {
     articles: "Articles", allArticles: "View all articles", read: "Read article",
     articlesIntro: "Practical articles on websites, digital strategy and online communication for Swiss SMEs.", articleContact: "Tell us about your project", legal: "Legal notice", privacy: "Privacy", skip: "Skip to content",
     breadcrumbs: "Breadcrumb", related: "Related services and projects", questions: "Frequently asked questions",
-    ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
+    quote: "Request a quote", ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
     missing: "Page not found", missingCopy: "This address does not lead to a page. You can find our services and projects from the homepage.",
     relatedArticles: "You might also like", whatsapp: "Message Tanja on WhatsApp",
   },
@@ -113,6 +113,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const other = opposite(locale);
   const missing = page.type === "error";
   const local = missing ? { heading: l.missing, intro: l.missingCopy, sections: [], title: `${l.missing} | ABUJA`, description: l.missingCopy } : page[locale];
+  const isService = page.type === "service";
   const isArticle = page.type === "article";
   const isArchive = page.type === "articles";
   const children = isArchive ? publishedArticles : catalog.filter((entry) => entry.parent === page.id);
@@ -135,19 +136,22 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const image = local.image ? renderImage(local, base, page.type === "article" ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const contact = locales[locale].home + "#contact-form";
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections;
+  const quote = isService ? `<div class="seo-actions">${link(contact, l.quote, base, ' class="pill" data-contact')}</div>` : "";
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
-    : ["legal", "privacy", "articles"].includes(page.type) ? ""
+    : isService ? quote
+      : ["legal", "privacy", "articles"].includes(page.type) ? ""
       : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}<a href="${whatsapp}" class="pill seo-whatsapp">${solarIcon('chat-round-call')}${l.whatsapp}</a></div>`
       : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
   const switchTarget = missing ? locales[other].home : page[other].path;
   const articleAside = isArticle ? relatedArticles(page, locale, base) : "";
-  const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : "";
+  const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : isService ? " seo-main--service" : "";
   const articleClasses = local.bodyMarkdown ? "seo-copy seo-editorial" : "seo-copy";
   const content = `<a class="skip" href="#main">${l.skip}</a>
     ${renderSiteHeader(locale, base, switchTarget)}
     <main id="main" class="wrap seo-main${mainClass}">
       ${crumb}
       <div class="seo-intro"><h1 id="article-title">${escapeText(local.heading)}</h1><p class="lead">${escapeText(local.intro)}</p>
+      ${quote}
       ${local.address ? `<address class="seo-address">${local.address.map(escapeText).join("<br />")}</address>` : ""}
       ${page.author ? `<p>${l.by} ${escapeText(page.author)}</p>` : ""}
       ${isArticle ? "" : image}
@@ -167,7 +171,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ${isArticle ? "" : cta}
     </main>
     ${renderFooter(locale, base)}
-    ${renderContactDialog(locale, base)}`;
+    ${renderContactDialog(locale, base, false, isService ? local.heading : undefined)}`;
   const type = ({
     project: "case-study", "project-hub": "projects", "service-hub": "services",
     "insights-hub": "insights", article: "insights",

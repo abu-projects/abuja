@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { abs, catalog, indexable, locales, socialImage } from "../src/seo/site.mjs";
+import { abs, catalog, indexable, locales, opposite, socialImage } from "../src/seo/site.mjs";
 
 const directory = resolve(process.argv[2] ?? "dist-local");
 const builds = catalog.flatMap((page) => Object.keys(locales).map((locale) => ({ page, locale })));
@@ -67,6 +67,23 @@ for (const { page, locale } of builds) {
       const targetHtml = routes.get(url.pathname);
       assert.ok(targetHtml.includes(`id="${id}"`) || targetHtml.includes(`id=\x27${id}\x27`), `Broken fragment from ${path}: ${target}`);
     }
+  }
+}
+
+const services = catalog.filter(({ type }) => type === "service");
+for (const [locale, { home }] of Object.entries(locales)) {
+  const homepage = contents(home);
+  const cards = [...homepage.matchAll(/<article\b[^>]*data-service="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(cards.map(([, card]) => card).sort(), services.map(({ card }) => card).sort(),
+    `Homepage service cards on ${home}`);
+  for (const service of services) {
+    const { card, id } = service;
+    const { path } = service[locale];
+    const [, , markup] = cards.find(([, key]) => key === card);
+    assert.deepEqual(tags(markup, "a").filter((tag) => tag["data-service-click"] === id).map((tag) => tag.href),
+      [path], `Dedicated link on homepage card ${card} on ${home}`);
+    assert.deepEqual(tags(contents(path), "a").filter((tag) => tag["data-language-switch"]).map((tag) => tag.href),
+      [service[opposite(locale)].path], `Service language switch on ${path}`);
   }
 }
 

@@ -24,8 +24,9 @@ const copy = {
   },
 };
 
-export function renderContactForm(locale, base) {
+export function renderContactForm(locale, base, interest) {
   const t = copy[locale];
+  const topics = interest && !t.topics.includes(interest) ? [interest, ...t.topics] : t.topics;
   return `<form id="contact-form" aria-labelledby="contact-form-heading" action="${escape(href("/php/contact.php", base))}" method="post">
     <div class="contact-form-fields">
       <header class="contact-form-heading">
@@ -38,7 +39,7 @@ export function renderContactForm(locale, base) {
       <div><label for="company">${t.company}</label><input id="company" name="company" autocomplete="organization" /></div>
       <div>
         <label for="interest">${t.interest}</label>
-        <select id="interest" name="interest"><option value="">${t.choose}</option>${t.topics.map((topic) => `<option>${escape(topic)}</option>`).join("")}</select>
+        <select id="interest" name="interest"><option value="">${t.choose}</option>${topics.map((topic) => `<option${topic === interest ? " selected" : ""}>${escape(topic)}</option>`).join("")}</select>
       </div>
       <div><label for="message">${t.message}</label><textarea required minlength="10" id="message" name="message" rows="4" placeholder="${t.placeholder}"></textarea></div>
       <div class="consent">
@@ -60,9 +61,9 @@ export function renderContactForm(locale, base) {
   </form>`;
 }
 
-export function renderContactDialog(locale, base, onHome = false) {
+export function renderContactDialog(locale, base, onHome = false, interest) {
   return `<dialog class="contact contact-redesign contact-dialog" id="contact-dialog" aria-labelledby="contact-form-heading">
     <button type="button" class="contact-dialog-close" data-contact-close aria-label="${copy[locale].close}">${solarIcon('close', 'contact-icon')}</button>
-    ${onHome ? "" : renderContactForm(locale, base)}
+    ${onHome ? "" : renderContactForm(locale, base, interest)}
   </dialog>`;
 }

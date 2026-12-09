@@ -44,6 +44,17 @@
   margin-block: .65rem;
 }
 
+.seo-main--service h1 {
+  max-width: 20ch;
+  font-size: clamp(2.45rem, 6vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.seo-main--service :is(h1, h2) { text-wrap: balance; }
+.seo-main--service p { text-wrap: pretty; }
+.seo-main--service .seo-intro .seo-actions { margin-top: 1.5rem; }
+.seo-main--service .seo-copy li + li { margin-top: .5rem; }
+
 .seo-main h2 {
   margin-bottom: 0.75rem;
   font-size: clamp(1.6rem, 4vw, 2.6rem);

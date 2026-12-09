@@ -8,8 +8,8 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 
 # Consolidate formerly published marketing pages into the equivalent homepage sections.
-RewriteRule ^leistungen(?:/(?:webdesign|webentwicklung|onlineshop|app-entwicklung|ux-ui-design|marketing-branding|softwareentwicklung|automatisierung))?(?:/?|/index\.(?:html|md))$ https://abuja.ch/#schwerpunkte [R=301,END,NE]
-RewriteRule ^en/services(?:/(?:web-design|web-development|ecommerce|app-development|ux-ui-design|branding-marketing|software-development|automation))?(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#schwerpunkte [R=301,END,NE]
+RewriteRule ^leistungen(?:/(?:webdesign|onlineshop|softwareentwicklung))?(?:/?|/index\.(?:html|md))$ https://abuja.ch/#schwerpunkte [R=301,END,NE]
+RewriteRule ^en/services(?:/(?:web-design|ecommerce|software-development))?(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#schwerpunkte [R=301,END,NE]
 RewriteRule ^projekte(?:/?|/index\.(?:html|md))$ https://abuja.ch/#projekte [R=301,END,NE]
 RewriteRule ^en/projects(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#projekte [R=301,END,NE]
 RewriteRule ^projekte/rail-cycles(?:/?|/index\.(?:html|md))$ https://abuja.ch/#rail [R=301,END,NE]
