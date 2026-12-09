@@ -10,8 +10,6 @@ const cover = (slug, imageAlt) => ({
   imageAlt,
 });
 
-const archives = { de: 'wissen', en: 'en/insights', ar: 'ar/insights' };
-
 const editorial = (id, topics, translations) => ({
   id, topics, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
   ...Object.fromEntries(Object.entries(translations).map(([locale, [slug, category, description, imageAlt]]) => {
@@ -20,9 +18,10 @@ const editorial = (id, topics, translations) => ({
     const bodyMarkdown = lines.join('\n').trim();
     if (!header.startsWith('# ') || !bodyMarkdown) throw new Error(`Missing title or body in ${file.pathname}`);
     const heading = header.slice(2).trim();
+    const archive = locale === 'de' ? 'wissen' : 'en/insights';
     return [locale, {
       ...cover(id, imageAlt), category, heading, description, intro: description, sections: [], bodyMarkdown,
-      title: `${heading} | ABUJA`, path: `/${archives[locale]}/${slug}/`,
+      title: `${heading} | ABUJA`, path: `/${archive}/${slug}/`,
     }];
   })),
 });
@@ -40,7 +39,6 @@ export const articles = [
   editorial('woocommerce-shopify-individueller-onlineshop', ['ecommerce', 'platform-choice'], {
     de: ['woocommerce-shopify-individueller-onlineshop', 'E-Commerce-Plattformen', 'Vergleiche WooCommerce, Shopify, einen eigenen Onlineshop und einen Webshop mit App nach Kosten, Anpassbarkeit und Bestellablauf.', 'Packtisch für einen Onlineshop mit Laptop, Etikettendrucker und Kartons'],
     en: ['woocommerce-shopify-or-custom-store', 'E-commerce platforms', 'Compare WooCommerce, Shopify, your own online store and a web store with an app by cost, flexibility and order workflow.', 'Online shop packing bench with a laptop, label printer and boxes'],
-    ar: ['woocommerce-shopify-or-custom-store', 'منصات التجارة الإلكترونية', 'قارن بين WooCommerce وShopify ومتجر خاص وحل يجمع متجر الويب وتطبيق الموبايل حسب التكلفة ومرونة التعديل وطريقة تنفيذ الطلبات.', 'طاولة لتجهيز طلبات متجر إلكتروني عليها حاسوب محمول وطابعة ملصقات وصناديق'],
   }),
   editorial('ladengeschaeft-online-verkaufen', ['ecommerce', 'platform-choice'], {
     de: ['ladengeschaeft-online-verkaufen', 'Online verkaufen', 'Wie du mit wenigen Produkten online startest und Bestellungen mit deinem Ladenalltag verbindest.', 'Smartphone auf einem kleinen Stativ neben einer Keramiktasse auf einem Ladentresen'],

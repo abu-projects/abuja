@@ -1,5 +1,5 @@
 import { searchDiscovery } from "../agents/search-discovery.mjs";
-import { abs, ancestors, brand, escape, indexable, locales, logo, pageLocales, publicEmail, siteLocaleFor, socialImage } from "./site.mjs";
+import { abs, ancestors, brand, escape, indexable, locales, logo, opposite, publicEmail, socialImage } from "./site.mjs";
 
 const organizationId = abs("/#organization");
 const websiteId = abs("/#website");
@@ -7,7 +7,6 @@ const country = { "@type": "Country", name: "Switzerland", identifier: "CH" };
 
 function structuredData(page, locale) {
   const { lang } = locales[locale];
-  const siteLocale = siteLocaleFor(locale);
   const { path, heading, description } = page[locale];
   const url = abs(path);
   const itemId = `${url}#main`;
@@ -34,8 +33,8 @@ function structuredData(page, locale) {
       "@type": "BreadcrumbList", "@id": webPage.breadcrumb["@id"],
       itemListElement: ancestors(page).map((entry, index) => ({
         "@type": "ListItem", position: index + 1, name: index === 0
-          ? (siteLocale === "de" ? "Startseite" : "Home") : (entry[locale] ?? entry[siteLocale]).heading,
-        item: abs((entry[locale] ?? entry[siteLocale]).path),
+          ? (locale === "de" ? "Startseite" : "Home") : entry[locale].heading,
+        item: abs(entry[locale].path),
       })),
     });
   }
@@ -59,7 +58,6 @@ const og = (key, value) => meta(`og:${key}`, value, "property");
 
 export function metadata(page, locale, staging = false) {
   const { path, title, description } = page[locale];
-  const translations = pageLocales(page);
   const url = abs(path);
   const cover = page.type === "article" ? page[locale] : {};
   const preview = abs(cover.image ?? socialImage);
@@ -71,14 +69,14 @@ export function metadata(page, locale, staging = false) {
   if (!staging) tags.push(...Object.entries(searchDiscovery).map(([key, value]) => meta(`agent:${key}`, value)));
   tags.push(`<link rel="canonical" href="${escape(url)}" />`);
   if (indexable(page)) {
-    for (const key of translations) {
-      tags.push(`<link rel="alternate" hreflang="${locales[key].lang}" href="${escape(abs(page[key].path))}" />`);
+    for (const [key, value] of Object.entries(locales)) {
+      tags.push(`<link rel="alternate" hreflang="${value.lang}" href="${escape(abs(page[key].path))}" />`);
     }
     tags.push(`<link rel="alternate" hreflang="x-default" href="${escape(abs(page.de.path))}" />`);
   }
   tags.push(og("type", page.type === "article" ? "article" : "website"), og("site_name", brand), og("title", title),
     og("description", description), og("url", url), og("locale", locales[locale].og),
-    ...translations.filter((key) => key !== locale).map((key) => og("locale:alternate", locales[key].og)), og("image", preview),
+    og("locale:alternate", locales[opposite(locale)].og), og("image", preview),
     og("image:width", cover.imageWidth ?? 1200), og("image:height", cover.imageHeight ?? 630), og("image:alt", previewAlt),
     meta("twitter:card", "summary_large_image"), meta("twitter:title", title), meta("twitter:description", description),
     meta("twitter:image", preview), meta("twitter:image:alt", previewAlt));

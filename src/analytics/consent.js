@@ -36,7 +36,7 @@ const labels = {
 };
 
 export function mountConsent({ language, enabled, onChange, privacyHref }) {
-  const copy = language === 'de-CH' ? labels.de : labels.en;
+  const copy = language === 'en' ? labels.en : labels.de;
   let current = null;
 
   function read() {
