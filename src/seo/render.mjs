@@ -12,7 +12,8 @@ const labels = {
     articles: "Wissen", allArticles: "Alle Artikel ansehen", read: "Artikel lesen",
     articlesIntro: "Praxisnahe Artikel rund um Websites, digitale Strategien und Online-Kommunikation für Schweizer KMU.", articleContact: "Erzähl uns von deinem Projekt", legal: "Impressum", privacy: "Datenschutz", skip: "Zum Inhalt",
     breadcrumbs: "Brotkrümelnavigation", related: "Passende Leistungen und Projekte", questions: "Häufige Fragen",
-    quote: "Offerte anfragen", ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
+    quote: "Offerte anfragen", quoteHeading: "Was möchtest du umsetzen?",
+    quoteIntro: "Erzähl uns kurz, was du vorhast und wo du Unterstützung brauchst.", ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
     missing: "Seite nicht gefunden", missingCopy: "Diese Adresse führt zu keiner Seite. Unsere Leistungen und Projekte findest du über die Startseite.",
     relatedArticles: "Das könnte dich auch interessieren", whatsapp: "Tanja auf WhatsApp schreiben",
   },
@@ -21,7 +22,8 @@ const labels = {
     articles: "Articles", allArticles: "View all articles", read: "Read article",
     articlesIntro: "Practical articles on websites, digital strategy and online communication for Swiss SMEs.", articleContact: "Tell us about your project", legal: "Legal notice", privacy: "Privacy", skip: "Skip to content",
     breadcrumbs: "Breadcrumb", related: "Related services and projects", questions: "Frequently asked questions",
-    quote: "Request a quote", ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
+    quote: "Request a quote", quoteHeading: "What would you like to build?",
+    quoteIntro: "Tell us what you have in mind and where you need support.", ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
     missing: "Page not found", missingCopy: "This address does not lead to a page. You can find our services and projects from the homepage.",
     relatedArticles: "You might also like", whatsapp: "Message Tanja on WhatsApp",
   },
@@ -125,38 +127,46 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base, target === booking ? " data-consultation" : "");
-  const sections = local.sections.map(({ heading, text, items, links }) => `<section>
+  const renderSection = ({ heading, text, items, links }) => `<section>
     <h2>${escapeText(heading)}</h2><p>${escapeText(text)}</p>
     ${items?.length ? `<ul>${items.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>` : ""}
     ${links?.length ? `<ul class="seo-section-links">${links.map((item) => `<li>${sectionLink(item)}</li>`).join("")}</ul>` : ""}
-  </section>`).join("");
+  </section>`;
+  const sections = local.sections.map(renderSection);
   const faqs = local.faqs?.length ? `<section><h2>${l.questions}</h2>${local.faqs.map(({ question, answer }) =>
     `<details data-faq><summary>${escapeText(question)}</summary><p>${escapeText(answer)}</p></details>`,
   ).join("")}</section>` : "";
-  const image = local.image ? renderImage(local, base, page.type === "article" ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
+  const image = local.image ? renderImage(local, base, isArticle ? "seo-article-image" : isService ? "service-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const contact = locales[locale].home + "#contact-form";
-  const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections;
+  const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections.join("");
   const quote = isService ? `<div class="seo-actions">${link(contact, l.quote, base, ' class="pill" data-contact')}</div>` : "";
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
-    : isService ? quote
-      : ["legal", "privacy", "articles"].includes(page.type) ? ""
+    : ["legal", "privacy", "articles", "service"].includes(page.type) ? ""
       : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}<a href="${whatsapp}" class="pill seo-whatsapp">${solarIcon('chat-round-call')}${l.whatsapp}</a></div>`
       : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
   const switchTarget = missing ? locales[other].home : page[other].path;
   const articleAside = isArticle ? relatedArticles(page, locale, base) : "";
   const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : isService ? " seo-main--service" : "";
   const articleClasses = local.bodyMarkdown ? "seo-copy seo-editorial" : "seo-copy";
+  const intro = `<div class="seo-intro"><h1 id="article-title">${escapeText(local.heading)}</h1><p class="lead">${escapeText(local.intro)}</p>
+    ${quote}
+    ${local.address ? `<address class="seo-address">${local.address.map(escapeText).join("<br />")}</address>` : ""}
+    ${page.author ? `<p>${l.by} ${escapeText(page.author)}</p>` : ""}
+    ${isArticle || isService ? "" : image}
+    ${local.externalUrl ? `<p>${link(local.externalUrl, local.externalLabel, base, ` data-portfolio-click="${page.id}"`)}</p>` : ""}
+  </div>`;
+  const serviceHero = !isService ? "" : image
+    ? `<figure class="service-figure">${image}<figcaption>${escapeText(local.imageCaption)}</figcaption></figure>`
+    : `<div class="service-inclusions">${sections[0]}</div>`;
+  const serviceDetails = isService ? `<div class="seo-copy service-details">
+    ${(image ? sections : sections.slice(1)).join("")}${faqs}
+    <section class="service-enquiry"><h2>${l.quoteHeading}</h2><p>${l.quoteIntro}</p>${quote}</section>
+  </div>` : "";
   const content = `<a class="skip" href="#main">${l.skip}</a>
     ${renderSiteHeader(locale, base, switchTarget)}
     <main id="main" class="wrap seo-main${mainClass}">
       ${crumb}
-      <div class="seo-intro"><h1 id="article-title">${escapeText(local.heading)}</h1><p class="lead">${escapeText(local.intro)}</p>
-      ${quote}
-      ${local.address ? `<address class="seo-address">${local.address.map(escapeText).join("<br />")}</address>` : ""}
-      ${page.author ? `<p>${l.by} ${escapeText(page.author)}</p>` : ""}
-      ${isArticle ? "" : image}
-      ${local.externalUrl ? `<p>${link(local.externalUrl, local.externalLabel, base, ` data-portfolio-click="${page.id}"`)}</p>` : ""}
-      </div>
+      ${isService ? `<div class="service-hero">${intro}${serviceHero}</div>` : intro}
       ${isArticle ? `<div class="article-layout${articleAside ? " article-layout--related" : ""}">
         <div class="article-content">
           ${image}
@@ -164,7 +174,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
           ${cta}
         </div>
         ${articleAside}
-      </div>` : `<div class="seo-copy">${sections}${faqs}</div>`}
+      </div>` : isService ? serviceDetails : `<div class="seo-copy">${sections.join("")}${faqs}</div>`}
       ${page.type === "privacy" ? '<div data-cookie-settings></div>' : ""}
       ${children.length ? `<section aria-label="${l.allArticles}">${isArchive ? articleCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}
