@@ -74,13 +74,13 @@ export function pageContext(canonical, referrer, language, type) {
   return {
     page_location: canonical ? canonical.origin + canonical.pathname : '',
     page_referrer: safeReferrer(referrer),
-    page_language: language.startsWith('en') ? 'en' : 'de-CH',
+    page_language: language === 'ar' ? 'ar' : language.startsWith('en') ? 'en' : 'de-CH',
     page_type: pageTypes.has(type) ? type : 'home',
   };
 }
 
 function validField(key, value) {
-  if (key === 'target_language') return ['de-CH', 'en'].includes(value);
+  if (key === 'target_language') return ['de-CH', 'en', 'ar'].includes(value);
   if (key === 'error_type') return errorTypes.has(value);
   if (key === 'contact_method') return contactMethods.has(value);
   if (key === 'form_id') return value === 'project-enquiry';

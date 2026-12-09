@@ -16,21 +16,19 @@ Shopify ist eine gute Option, wenn dein Team rasch starten möchte und mit übli
 
 Schau vor dem Start trotzdem auf die nächsten 24 Monate. Welche Apps brauchst du, was kosten sie, und kann dein Team damit den ganzen Auftrag bearbeiten? Bestimmte Anpassungen per App auf den Informations-, Versand- und Zahlungsseiten setzen Shopify Plus voraus. Je nach Tarif und Zahlungsanbieter können zusätzliche Transaktionsgebühren dazukommen. Wenn der Standard aber zu deinem Geschäft passt, ist Wachstum allein kein Grund zu wechseln. [Shopify: Schweizer Preise und Gebühren](<https://www.shopify.com/ch/preise>) · [Shopify: Checkout-Anpassungen](<https://help.shopify.com/en/manual/checkout-settings/checkout-customization>)
 
-## 3. Individueller E-Commerce: Wenn deine Bestellungen nicht nach Standard laufen
+## 3. Eigener Onlineshop: Wenn du Kosten und Funktionen selbst steuern willst
 
-Die Frage ist nicht, wie viele Produkte du hast. **Die Frage ist, an welcher Stelle eine echte Bestellung das System verlassen muss, damit dein Team sie abschliessen kann.**
+Bei vielen Bestellungen lohnt es sich, die tatsächlichen Shopify-Kosten nachzurechnen. Zum Abo kommen je nach Setup kostenpflichtige Apps, Zahlungsgebühren und bei bestimmten externen Zahlungsanbietern zusätzliche Shopify-Transaktionsgebühren. Rechne mit deinem Bestellvolumen und Umsatz über 24 Monate. Vergleiche die Summe mit Entwicklung, Hosting, Wartung und Zahlungsabwicklung eines eigenen Shops. Auch dort fallen Zahlungsgebühren an. Ob sich der Wechsel rechnet, hängt von deinem Geschäft ab.
 
-- Ein Firmenkunde braucht zuerst eine Offerte, dann eine Freigabe und am Ende eine Rechnung. Dein Shop kennt aber nur «in den Warenkorb» und «jetzt bezahlen».
-- Manche Produkte werden erst nach der Bestellung gefertigt. Andere kommen sofort aus dem Lager. Dein Team muss die Bestellung von Hand aufteilen und zwei Termine abstimmen.
-- Bei Abholung muss die richtige Filiale den Bestand reservieren. Wenn der Shop das nicht abbildet, kann der Kunde etwas bestellen, das dort gar nicht verfügbar ist.
+**Mit einem eigenen Onlineshop entscheidest du, was sich ändern lässt.** Dein Entwicklungsteam kann sowohl die Oberfläche als auch den Code hinter dem Shop weiterentwickeln, vom Produktkatalog und Warenkorb bis zu Preisregeln, Bestelllogik und Anbindungen. Bei Shopify hängen Änderungen an zentralen Abläufen von den Möglichkeiten der Plattform, den Schnittstellen und dem gewählten Tarif ab. [Shopify: Checkout-Anpassungen](https://help.shopify.com/en/manual/checkout-settings/checkout-customization)
 
-Eine einzelne fehlende Funktion lässt sich manchmal mit einer Erweiterung oder einer Anbindung lösen. Wenn sich aber mehrere Schritte regelmässig nur ausserhalb des Shops erledigen lassen, ist ein individuell entwickeltes System oft die bessere Lösung. Bei ABUJA gehen wir zuerst eine echte Bestellung mit deinem Team durch: von der Auswahl über Zahlung und Lager bis zu Lieferung und Rückgabe. **Dann bauen wir den Shop um euren Ablauf herum, statt euren Betrieb an den Shop anzupassen.**
+Das lohnt sich zum Beispiel, wenn Firmenkunden vor dem Kauf eine Offerte freigeben müssen, Bestellungen auf mehrere Lager verteilt werden oder bei Abholung die richtige Filiale den Bestand reservieren muss. Bei ABUJA gehen wir einen echten Auftrag mit deinem Team durch und entwickeln den Shop passend zu eurem Ablauf.
 
-## 4. Webshop und App: Wenn deine Kundschaft zwischen beiden wechselt
+## 4. Eigene E-Commerce-Lösung: Webshop und mobile App mit gemeinsamer Datenbank
 
-Ein Kunde bestellt am Laptop und öffnet später die App. Dort soll er dieselbe Bestellung mit demselben Status sehen. Bestellt er beim nächsten Mal in der App, soll die Bestellung auch im Webkonto auftauchen. Dafür braucht es nicht zwei Shops, sondern **ein gemeinsames System für Kundenkonten, Produkte, Bestände und Bestellungen**. Dein Team bearbeitet den Auftrag einmal, egal wo er aufgegeben wurde.
+Wenn du dieselbe Freiheit auch in einer eigenen mobilen App willst, entwickeln wir den Webshop und die App als zusammenhängende Lösung. Beide greifen über ein gemeinsames Backend auf dieselbe Datenbank für Kundenkonten, Produkte, Bestände und Bestellungen zu. Deine Kundschaft sieht im Web und in der App dieselben Daten, und dein Team pflegt sie zentral.
 
-Eine App lohnt sich besonders, wenn sie etwas Wiederkehrendes vereinfacht: nachbestellen, die Lieferung verfolgen oder Treuepunkte nutzen. Wenn Kundinnen und Kunden selten bestellen, ist eine gute mobile Website meist der sinnvollere erste Schritt.
+So kann jemand im Web bestellen und die Lieferung später in der App verfolgen. Bestellt die Person in der App erneut, erscheint der Auftrag auch im Webkonto. Eine App lohnt sich besonders für regelmässige Bestellungen, Lieferverfolgung oder Treuepunkte. Bei seltenen Einkäufen ist eine gute mobile Website oft der sinnvollere erste Schritt.
 
 ## Beispiele aus unserer Arbeit
 
@@ -38,6 +36,6 @@ Eine App lohnt sich besonders, wenn sie etwas Wiederkehrendes vereinfacht: nachb
 
 ## Was passt zu deiner nächsten Phase?
 
-**Kleines Sortiment und WordPress steht schon?** Prüfe WooCommerce. **Schnell starten mit einem üblichen Verkaufsablauf?** Prüfe Shopify. **Dein Team muss Bestellungen regelmässig ausserhalb des Shops zu Ende bringen?** Schau dir eine individuelle Lösung an. **Deine Kundschaft wechselt zwischen Web und App und bestellt regelmässig?** Plane beide Oberflächen mit einem gemeinsamen System.
+**Kleines Sortiment und WordPress steht schon?** Prüfe WooCommerce. **Schnell starten mit einem üblichen Verkaufsablauf?** Prüfe Shopify. **Deine Kosten steigen oder du möchtest zentrale Shop-Funktionen frei ändern?** Vergleiche die Kosten und Möglichkeiten eines eigenen Onlineshops. **Deine Kundschaft wechselt regelmässig zwischen Web und App?** Plane beide mit einer gemeinsamen Datenbank.
 
 Vergleiche die Kosten für 24 Monate in CHF: Einrichtung, Abo oder Hosting, Apps, Zahlungsgebühren, Wartung und Arbeitszeit. **Und bevor du dich entscheidest: Geh eine echte Bestellung vom ersten Klick bis zur Auslieferung durch.** Der Schritt, an dem sie hängen bleibt, sagt dir mehr als jede Preistabelle.

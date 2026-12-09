@@ -1,8 +1,8 @@
-# WooCommerce, Shopify or a bespoke online shop? Which system suits your business?
+# WooCommerce, Shopify or your own online store? Which system suits your business?
 
 A customer places an order. Your shop takes the payment. Then the real work begins for your team: checking which warehouse can fulfil it, entering the order in Excel and confirming delivery over WhatsApp. **The shop made the sale, but it didn't help your team fulfil the order.**
 
-If you're just starting to sell online, you don't need a bespoke system for this yet. But if working around your shop has become routine, it's worth taking a closer look.
+If you're just starting to sell online, you don't need your own custom system for this yet. But if working around your shop has become routine, it's worth taking a closer look.
 
 ## 1. WooCommerce: When you're starting with a small range
 
@@ -16,28 +16,26 @@ Shopify is a good option if your team wants to launch quickly and standard produ
 
 Still, look ahead 24 months before you start. Which apps will you need, what will they cost and can your team handle an order from start to finish with them? Certain app-based changes to the information, shipping and payment pages require Shopify Plus. Depending on your plan and payment provider, extra transaction fees may also apply. If the standard setup works for your business, growth alone isn't a reason to switch. [Shopify: Swiss prices and fees](https://www.shopify.com/ch/preise) · [Shopify: Checkout customisation](https://help.shopify.com/en/manual/checkout-settings/checkout-customization)
 
-## 3. Bespoke e-commerce: When orders don't follow a standard process
+## 3. Your own online store: When you want control over costs and features
 
-The question isn't how many products you have. **It's where a real order has to leave the system for your team to complete it.**
+If you handle a high volume of orders, work out what Shopify actually costs your business. Depending on your setup, the subscription can be accompanied by paid apps, payment processing fees and additional Shopify transaction fees for certain third-party payment providers. Use your order volume and sales over 24 months, then compare the total with the cost of building, hosting, maintaining and processing payments for your own store. Payment processing still costs money on a custom store. Whether switching saves money depends on your business.
 
-- A business customer needs a quote, then approval and finally an invoice. Your shop only handles ‘add to basket’ and ‘pay now’.
-- Some items are made to order. Others are ready to ship. Your team has to split the order manually and arrange two delivery dates.
-- For collection, the right branch needs to reserve the stock. If the shop can't handle that, a customer could order something that isn't available there.
+**With your own online store, you decide what can change.** Your development team can modify the storefront and the underlying code, from the catalogue and cart to pricing rules, order logic and integrations. In Shopify, changes to core workflows depend on what the platform, its APIs and your plan support. [Shopify: Checkout customisation](https://help.shopify.com/en/manual/checkout-settings/checkout-customization)
 
-An extension or integration can sometimes fill a single gap. But if several parts of every order are handled outside the shop, a bespoke system is often the better option. At ABUJA, we start by following a real order with your team, from choosing a product through payment and stock to delivery and returns. **Then we build the shop around the way you work, rather than asking you to change the way you work to fit the shop.**
+This can make sense if business customers need to approve a quote before buying, orders need to be split across warehouses, or the right branch has to reserve stock for collection. At ABUJA, we follow a real order with your team and build the store around the way you work.
 
-## 4. Web shop and app: When customers switch between the two
+## 4. Your own e-commerce solution: Web store and mobile app with one database
 
-A customer orders on a laptop and later opens your app. They should see the same order and the same status. If they order in the app next time, that order should show up in their account on the website too. So you need **one system for accounts, products, stock and orders**. Your team handles each order once, wherever it was placed.
+If you want that same freedom in a mobile app, we build the web store and app as one solution. A shared backend connects both to the same database for customer accounts, products, stock and orders. Customers see the same data on the web and in the app, and your team manages it in one place.
 
-An app is especially useful when it makes a recurring task easier: reordering, tracking a delivery or redeeming loyalty points. If customers rarely buy from you, a good mobile website is usually the better first step.
+Someone can order on the website and track the delivery in the app. If they reorder in the app, the order also appears in their web account. An app is most useful for frequent orders, delivery tracking or loyalty points. If customers buy infrequently, a good mobile website is often the better first step.
 
 ## Examples from our work
 
-**House of R-Martin** shows what a bespoke fashion shop can look like. **Ageba Press** is an example of an Arabic-language shop where the order journey also needs to suit the people using it. Both are in the [Abu Designs portfolio](https://abudesigns.com/#portfolio). They solve different problems, which is why the same technology isn't right for every shop.
+**House of R-Martin** shows what a custom fashion store can look like. **Ageba Press** is an example of an Arabic-language shop where the order journey also needs to suit the people using it. Both are in the [Abu Designs portfolio](https://abudesigns.com/#portfolio). They solve different problems, which is why the same technology isn't right for every shop.
 
 ## What fits your next stage?
 
-**Small range and a WordPress site already in place?** Consider WooCommerce. **Want to launch quickly with a standard sales process?** Consider Shopify. **Does your team regularly finish orders outside the shop?** Look at a bespoke solution. **Do regular customers switch between web and app?** Plan both around one shared system.
+**Small range and a WordPress site already in place?** Consider WooCommerce. **Want to launch quickly with a standard sales process?** Consider Shopify. **Are your costs rising or do you need control over core shop features?** Compare the costs and capabilities of your own online store. **Do regular customers switch between web and app?** Plan both around one database.
 
 Compare the cost over 24 months in CHF: setup, subscription or hosting, apps, payment fees, maintenance and staff time. **Before you decide, follow one real order from the first click to delivery.** Where it gets stuck will tell you more than any price table.

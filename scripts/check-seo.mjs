@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { abs, catalog, indexable, locales, opposite, socialImage } from "../src/seo/site.mjs";
+import { abs, catalog, home as homepageRecord, indexable, locales, opposite, pageLocales, socialImage } from "../src/seo/site.mjs";
 
 const directory = resolve(process.argv[2] ?? "dist-local");
-const builds = catalog.flatMap((page) => Object.keys(locales).map((locale) => ({ page, locale })));
+const builds = catalog.flatMap((page) => pageLocales(page).map((locale) => ({ page, locale })));
 const toFile = (path) => join(directory, path, path.endsWith("/") ? "index.html" : "");
 const contents = (path) => readFileSync(toFile(path), "utf8");
 const routes = new Map(builds.map(({ page, locale }) => [page[locale].path, contents(page[locale].path)]));
@@ -29,6 +29,7 @@ for (const { page, locale } of builds) {
   descriptions.add(description);
   assert.equal(tags(html, "h1").length, 1, `H1 on ${path}`);
   assert.equal(tags(html, "html")[0]?.lang, locales[locale].lang, `Locale on ${path}`);
+  assert.equal(tags(html, "html")[0]?.dir, locales[locale].dir, `Direction on ${path}`);
   assert.deepEqual(link.filter(({ rel }) => rel === "canonical").map(({ href }) => href), [abs(path)], `Canonical on ${path}`);
   assert.ok(!safe.test(html), `Unexpected private data, domain or template token on ${path}`);
   for (const property of ["og:title", "og:description", "og:image", "og:url", "og:locale"]) {
@@ -38,9 +39,18 @@ for (const { page, locale } of builds) {
   const directives = meta.filter(({ name }) => name === "robots").map(({ content }) => content);
   if (indexable(page)) {
     assert.deepEqual(directives, ["index,follow,max-image-preview:large"], `Robots on ${path}`);
+    const translations = pageLocales(page);
     assert.deepEqual(Object.fromEntries(alternates.map(({ hreflang, href }) => [hreflang, href])), {
-      "de-CH": abs(page.de.path), en: abs(page.en.path), "x-default": abs(page.de.path),
+      ...Object.fromEntries(translations.map((key) => [locales[key].lang, abs(page[key].path)])),
+      "x-default": abs(page.de.path),
     }, `Reciprocal hreflang on ${path}`);
+    if (translations.length > 2) {
+      const languageLinks = tags(html, "a").filter((tag) => tag["data-language-switch"]);
+      for (const key of translations.filter((key) => key !== locale)) {
+        assert.ok(languageLinks.some((tag) => tag.hreflang === locales[key].lang && tag.href === page[key].path),
+          `Missing article translation ${key} on ${path}`);
+      }
+    }
     const [json] = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
     const graph = json?.["@graph"];
     assert.ok(graph?.some((entry) => entry["@id"] === abs("/#organization")), `Organization on ${path}`);
@@ -71,7 +81,8 @@ for (const { page, locale } of builds) {
 }
 
 const services = catalog.filter(({ type }) => type === "service");
-for (const [locale, { home }] of Object.entries(locales)) {
+for (const locale of pageLocales(homepageRecord)) {
+  const { home } = locales[locale];
   const homepage = contents(home);
   const cards = [...homepage.matchAll(/<article\b[^>]*data-service="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.deepEqual(cards.map(([, card]) => card).sort(), services.map(({ card }) => card).sort(),

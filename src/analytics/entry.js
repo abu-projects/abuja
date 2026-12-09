@@ -18,8 +18,8 @@ function identifyClick(target, send) {
   if (projectName) send('portfolio_click', { project_name: projectName });
 
   const language = languageSwitch ?? item.getAttribute('hreflang');
-  if (language === 'de' || language === 'de-CH' || language === 'en') {
-    send('language_switch', { target_language: language === 'en' ? 'en' : 'de-CH' });
+  if (['de', 'de-CH', 'en', 'ar'].includes(language)) {
+    send('language_switch', { target_language: language === 'de' ? 'de-CH' : language });
   }
 
   const location = item.closest('footer') ? 'footer' : item.closest('header') ? 'header' : 'content';

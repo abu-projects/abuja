@@ -4,7 +4,7 @@ import { solarIcon } from "../ui/solar-icons.mjs";
 import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
-import { ancestors, catalog, escape, getPage, home, href, locales, opposite, booking, whatsapp } from "./site.mjs";
+import { ancestors, catalog, escape, getPage, home, href, locales, opposite, pageLocales, siteLocaleFor, booking, whatsapp } from "./site.mjs";
 
 const labels = {
   de: {
@@ -15,7 +15,7 @@ const labels = {
     quote: "Offerte anfragen", quoteHeading: "Was möchtest du umsetzen?",
     quoteIntro: "Erzähl uns kurz, was du vorhast und wo du Unterstützung brauchst.", ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
     missing: "Seite nicht gefunden", missingCopy: "Diese Adresse führt zu keiner Seite. Unsere Leistungen und Projekte findest du über die Startseite.",
-    relatedArticles: "Das könnte dich auch interessieren", whatsapp: "Tanja auf WhatsApp schreiben",
+    languages: "Artikel in anderen Sprachen", relatedArticles: "Das könnte dich auch interessieren", whatsapp: "Tanja auf WhatsApp schreiben",
   },
   en: {
     home: "Home", services: "Services", projects: "Projects", about: "About", contact: "Contact",
@@ -25,10 +25,15 @@ const labels = {
     quote: "Request a quote", quoteHeading: "What would you like to build?",
     quoteIntro: "Tell us what you have in mind and where you need support.", ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
     missing: "Page not found", missingCopy: "This address does not lead to a page. You can find our services and projects from the homepage.",
-    relatedArticles: "You might also like", whatsapp: "Message Tanja on WhatsApp",
+    languages: "Article in other languages", relatedArticles: "You might also like", whatsapp: "Message Tanja on WhatsApp",
+  },
+  ar: {
+    articleContact: "حدّثنا عن مشروعك", skip: "انتقل إلى المحتوى", breadcrumbs: "مسار التنقل", by: "بقلم",
+    languages: "المقال بلغات أخرى", whatsapp: "راسل تانيا عبر واتساب",
   },
 };
 
+const languageNames = { de: "Deutsch", en: "English", ar: "العربية" };
 const escapeText = (value) => escape(value);
 const pageHeading = (entry, locale) => entry === home ? labels[locale].home : entry[locale].heading;
 const tracking = (entry) => entry.type === "service" ? ` data-service-click="${entry.id}"`
@@ -92,7 +97,7 @@ export function renderRecentArticles(locale, base) {
 
 function relatedArticles(page, locale, base) {
   const related = publishedArticles
-    .filter((entry) => entry !== page)
+    .filter((entry) => entry !== page && entry[locale])
     .map((entry) => ({ entry, score: entry.topics?.filter((topic) => page.topics?.includes(topic)).length ?? 0 }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
@@ -112,7 +117,10 @@ function relatedArticles(page, locale, base) {
 
 export function renderPage(template, page, locale, base = "/", staging = false) {
   const l = labels[locale];
-  const other = opposite(locale);
+  const siteLocale = siteLocaleFor(locale);
+  const other = opposite(siteLocale);
+  const rtl = locales[locale].dir === "rtl";
+  const translations = pageLocales(page);
   const missing = page.type === "error";
   const local = missing ? { heading: l.missing, intro: l.missingCopy, sections: [], title: `${l.missing} | ABUJA`, description: l.missingCopy } : page[locale];
   const isService = page.type === "service";
@@ -120,11 +128,16 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const isArchive = page.type === "articles";
   const children = isArchive ? publishedArticles : catalog.filter((entry) => entry.parent === page.id);
   const related = (page.related ?? []).map(getPage);
+  const languageLinks = translations.length > 2 ? `<nav class="article-languages" aria-label="${l.languages}">${translations
+    .filter((key) => key !== locale)
+    .map((key) => link(page[key].path, languageNames[key], base, ` lang="${key}" hreflang="${locales[key].lang}" data-language-switch="${locales[key].lang}"`))
+    .join("")}</nav>` : "";
   const crumb = missing ? "" : `<nav class="seo-breadcrumbs" aria-label="${l.breadcrumbs}"><ol>${ancestors(page).map((entry, index) => {
     const separator = index ? solarIcon('alt-arrow-right', 'breadcrumb-icon') : "";
+    const crumbLocale = entry[locale] ? locale : siteLocale;
     return entry === page
       ? `<li aria-current="page">${separator}<span>${escapeText(local.heading)}</span></li>`
-      : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
+      : `<li>${separator}${link(entry[crumbLocale].path, pageHeading(entry, crumbLocale), base, crumbLocale === locale ? "" : ` lang="${crumbLocale}" dir="ltr"`)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base, target === booking ? " data-consultation" : "");
   const renderSection = ({ heading, text, items, links }) => `<section>
@@ -137,7 +150,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     `<details data-faq><summary>${escapeText(question)}</summary><p>${escapeText(answer)}</p></details>`,
   ).join("")}</section>` : "";
   const image = local.image ? renderImage(local, base, isArticle ? "seo-article-image" : isService ? "service-image" : "seo-project-image", 'fetchpriority="high"') : "";
-  const contact = locales[locale].home + "#contact-form";
+  const contact = locales[siteLocale].home + "#contact-form";
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections.join("");
   const quote = isService ? `<div class="seo-actions">${link(contact, l.quote, base, ' class="pill" data-contact')}</div>` : "";
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
@@ -152,6 +165,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     ${quote}
     ${local.address ? `<address class="seo-address">${local.address.map(escapeText).join("<br />")}</address>` : ""}
     ${page.author ? `<p>${l.by} ${escapeText(page.author)}</p>` : ""}
+    ${languageLinks}
     ${isArticle || isService ? "" : image}
     ${local.externalUrl ? `<p>${link(local.externalUrl, local.externalLabel, base, ` data-portfolio-click="${page.id}"`)}</p>` : ""}
   </div>`;
@@ -162,9 +176,9 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     ${(image ? sections : sections.slice(1)).join("")}${faqs}
     <section class="service-enquiry"><h2>${l.quoteHeading}</h2><p>${l.quoteIntro}</p>${quote}</section>
   </div>` : "";
-  const content = `<a class="skip" href="#main">${l.skip}</a>
-    ${renderSiteHeader(locale, base, switchTarget)}
-    <main id="main" class="wrap seo-main${mainClass}">
+  const content = `<a class="skip" href="#main"${rtl ? ' lang="ar" dir="rtl"' : ""}>${l.skip}</a>
+    ${renderSiteHeader(siteLocale, base, switchTarget)}
+    <main id="main" class="wrap seo-main${mainClass}"${rtl ? ' lang="ar" dir="rtl"' : ""}>
       ${crumb}
       ${isService ? `<div class="service-hero">${intro}${serviceHero}</div>` : intro}
       ${isArticle ? `<div class="article-layout${articleAside ? " article-layout--related" : ""}">
@@ -180,14 +194,14 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}
       ${isArticle ? "" : cta}
     </main>
-    ${renderFooter(locale, base)}
-    ${renderContactDialog(locale, base, false, isService ? local.heading : undefined)}`;
+    ${renderFooter(siteLocale, base)}
+    ${renderContactDialog(siteLocale, base, false, isService ? local.heading : undefined)}`;
   const type = ({
     project: "case-study", "project-hub": "projects", "service-hub": "services",
     "insights-hub": "insights", article: "insights",
   })[page.type] ?? page.type;
-  return template.replace(/<html lang="[^"]+">/, `<html lang="${locales[locale].lang}">`)
-    .replace("<body class=\"seo-page\">", `<body id="top" class="seo-page" data-page-type="${type}" data-page-topic="${page.id}">`)
+  return template.replace(/<html lang="[^"]+">/, `<html lang="${locales[locale].lang}"${rtl ? ' dir="rtl"' : ""}>`)
+    .replace("<body class=\"seo-page\">", `<body id="top" class="seo-page" data-page-type="${type}" data-page-topic="${page.id}"${rtl ? ' lang="en" dir="ltr"' : ""}>`)
     .replace("<!-- abuja:seo -->", () => metadata(missing ? { ...page, [locale]: local } : page, locale, staging))
     .replace("<!-- abuja:page -->", () => content);
 }
