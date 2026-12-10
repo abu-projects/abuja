@@ -1,5 +1,5 @@
 import { searchDiscovery } from "../agents/search-discovery.mjs";
-import { abs, ancestors, brand, escape, indexable, locales, logo, opposite, publicEmail, socialImage } from "./site.mjs";
+import { abs, ancestors, brand, escape, indexable, locales, logo, pageLocales, publicEmail, socialImage } from "./site.mjs";
 
 const organizationId = abs("/#organization");
 const websiteId = abs("/#website");
@@ -60,7 +60,8 @@ export function metadata(page, locale, staging = false) {
   const { path, title, description } = page[locale];
   const url = abs(path);
   const cover = page.type === "article" ? page[locale] : {};
-  const preview = abs(cover.image ?? socialImage);
+  const preview = abs(cover.shareImage?.path ?? cover.image ?? socialImage);
+  const translations = pageLocales(page);
   const previewAlt = cover.imageAlt ?? brand;
   const tags = [`<title>${escape(title)}</title>`, meta("description", description),
     meta("robots", !staging && indexable(page) ? "index,follow,max-image-preview:large" : "noindex,follow"),
@@ -68,16 +69,17 @@ export function metadata(page, locale, staging = false) {
   if (page.type === "error") return tags.join("\n    ");
   if (!staging) tags.push(...Object.entries(searchDiscovery).map(([key, value]) => meta(`agent:${key}`, value)));
   tags.push(`<link rel="canonical" href="${escape(url)}" />`);
-  if (indexable(page)) {
-    for (const [key, value] of Object.entries(locales)) {
-      tags.push(`<link rel="alternate" hreflang="${value.lang}" href="${escape(abs(page[key].path))}" />`);
+  if (indexable(page) && translations.length > 1) {
+    for (const key of translations) {
+      tags.push(`<link rel="alternate" hreflang="${locales[key].lang}" href="${escape(abs(page[key].path))}" />`);
     }
-    tags.push(`<link rel="alternate" hreflang="x-default" href="${escape(abs(page.de.path))}" />`);
+    if (page.de) tags.push(`<link rel="alternate" hreflang="x-default" href="${escape(abs(page.de.path))}" />`);
   }
   tags.push(og("type", page.type === "article" ? "article" : "website"), og("site_name", brand), og("title", title),
     og("description", description), og("url", url), og("locale", locales[locale].og),
-    og("locale:alternate", locales[opposite(locale)].og), og("image", preview),
-    og("image:width", cover.imageWidth ?? 1200), og("image:height", cover.imageHeight ?? 630), og("image:alt", previewAlt),
+    ...translations.filter((key) => key !== locale).map((key) => og("locale:alternate", locales[key].og)), og("image", preview),
+    og("image:width", cover.shareImage?.width ?? cover.imageWidth ?? 1200),
+    og("image:height", cover.shareImage?.height ?? cover.imageHeight ?? 630), og("image:alt", previewAlt),
     meta("twitter:card", "summary_large_image"), meta("twitter:title", title), meta("twitter:description", description),
     meta("twitter:image", preview), meta("twitter:image:alt", previewAlt));
   if (indexable(page)) tags.push(`<script type="application/ld+json">${structuredData(page, locale)}</script>`);

@@ -25,7 +25,8 @@ function renderPage(page, locale, pages) {
   const parts = [
     `# ${local.heading}`,
     local.intro,
-    [link(text.html, local.path), link(text.language, markdownPath(page[other].path))].join(' · '),
+    page[other] ? [link(text.html, local.path), link(text.language, markdownPath(page[other].path))].join(' · ')
+      : link(text.html, local.path),
   ];
 
   if (local.externalUrl) parts.push(link(local.externalLabel, local.externalUrl));
@@ -84,10 +85,11 @@ export function writeAgentContent(output) {
   const pages = catalog.filter((page) => page !== home && indexable(page));
   const searchIndex = [];
   for (const locale of Object.keys(locales)) {
-    for (const page of pages) {
-      writeSearchablePage(output, page, locale, renderPage(page, locale, pages), searchIndex);
+    const localizedPages = pages.filter((page) => page[locale]);
+    for (const page of localizedPages) {
+      writeSearchablePage(output, page, locale, renderPage(page, locale, localizedPages), searchIndex);
     }
-    const topPages = pages.filter((page) => page.parent === 'home' || !page.parent);
+    const topPages = localizedPages.filter((page) => page.parent === 'home' || !page.parent);
     const rootDocument = join(output, markdownPath(home[locale].path));
     let markdown = readFileSync(rootDocument, 'utf8');
     if (topPages.length) {

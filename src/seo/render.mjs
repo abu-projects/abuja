@@ -78,7 +78,7 @@ function articleCards(entries, locale, base, onHome = false) {
 
 export function renderRecentArticles(locale, base) {
   const l = labels[locale];
-  const recent = publishedArticles.slice(0, 3);
+  const recent = publishedArticles.filter((entry) => entry[locale]).slice(0, 3);
   return `<section class="section article-preview" id="articles" aria-labelledby="articles-heading">
     <div class="wrap">
       <div class="article-preview-heading">
@@ -92,7 +92,8 @@ export function renderRecentArticles(locale, base) {
 
 function relatedArticles(page, locale, base) {
   const related = publishedArticles
-    .filter((entry) => entry !== page)
+    .filter((entry) => entry[locale] && entry !== page
+      && !page.excludeRelated?.includes(entry.id) && !entry.excludeRelated?.includes(page.id))
     .map((entry) => ({ entry, score: entry.topics?.filter((topic) => page.topics?.includes(topic)).length ?? 0 }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
@@ -118,8 +119,9 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const isService = page.type === "service";
   const isArticle = page.type === "article";
   const isArchive = page.type === "articles";
-  const children = isArchive ? publishedArticles : catalog.filter((entry) => entry.parent === page.id);
-  const related = (page.related ?? []).map(getPage);
+  const children = (isArchive ? publishedArticles : catalog.filter((entry) => entry.parent === page.id))
+    .filter((entry) => entry[locale]);
+  const related = (page.related ?? []).map(getPage).filter((entry) => entry?.[locale]);
   const crumb = missing ? "" : `<nav class="seo-breadcrumbs" aria-label="${l.breadcrumbs}"><ol>${ancestors(page).map((entry, index) => {
     const separator = index ? solarIcon('alt-arrow-right', 'breadcrumb-icon') : "";
     return entry === page
@@ -145,7 +147,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     : ["legal", "privacy", "articles", "service"].includes(page.type) ? ""
       : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}<a href="${whatsapp}" class="pill seo-whatsapp">${solarIcon('chat-round-call')}${l.whatsapp}</a></div>`
       : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
-  const switchTarget = missing ? locales[other].home : page[other].path;
+  const switchTarget = missing ? locales[other].home : page[other]?.path;
   const articleAside = isArticle ? relatedArticles(page, locale, base) : "";
   const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : isService ? " seo-main--service" : "";
   const articleClasses = local.bodyMarkdown ? "seo-copy seo-editorial" : "seo-copy";

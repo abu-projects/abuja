@@ -31,7 +31,7 @@ export function renderSiteHeader(locale, base, languagePath, onHome = false) {
         <nav class="main-nav" aria-label="${text.navigation}">${navigation}</nav>
         <div class="nav-end">
           <a class="pill small" ${contact}>${text.contact}</a>
-          <a class="lang" lang="${other}" hreflang="${locales[other].lang}" aria-label="${text.language}" href="${escape(href(languagePath, base))}" data-language-switch="${locales[other].lang}">${text.languageCode}</a>
+          ${languagePath ? `<a class="lang" lang="${other}" hreflang="${locales[other].lang}" aria-label="${text.language}" href="${escape(href(languagePath, base))}" data-language-switch="${locales[other].lang}">${text.languageCode}</a>` : ""}
           <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">${text.menu}</button>
         </div>
       </div>

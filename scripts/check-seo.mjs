@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { abs, catalog, indexable, locales, opposite, socialImage } from "../src/seo/site.mjs";
+import { abs, catalog, indexable, locales, opposite, pageLocales, socialImage } from "../src/seo/site.mjs";
 
 const directory = resolve(process.argv[2] ?? "dist-local");
-const builds = catalog.flatMap((page) => Object.keys(locales).map((locale) => ({ page, locale })));
+const builds = catalog.flatMap((page) => pageLocales(page).map((locale) => ({ page, locale })));
 const toFile = (path) => join(directory, path, path.endsWith("/") ? "index.html" : "");
 const contents = (path) => readFileSync(toFile(path), "utf8");
 const routes = new Map(builds.map(({ page, locale }) => [page[locale].path, contents(page[locale].path)]));
@@ -38,9 +38,14 @@ for (const { page, locale } of builds) {
   const directives = meta.filter(({ name }) => name === "robots").map(({ content }) => content);
   if (indexable(page)) {
     assert.deepEqual(directives, ["index,follow,max-image-preview:large"], `Robots on ${path}`);
-    assert.deepEqual(Object.fromEntries(alternates.map(({ hreflang, href }) => [hreflang, href])), {
-      "de-CH": abs(page.de.path), en: abs(page.en.path), "x-default": abs(page.de.path),
-    }, `Reciprocal hreflang on ${path}`);
+    const other = opposite(locale);
+    assert.deepEqual(alternates.map(({ hreflang, href }) => [hreflang, href]), page[other] ? [
+      ["de-CH", abs(page.de.path)], ["en", abs(page.en.path)], ["x-default", abs(page.de.path)],
+    ] : [], `Reciprocal hreflang on ${path}`);
+    assert.deepEqual(meta.filter(({ property }) => property === "og:locale:alternate").map(({ content }) => content),
+      page[other] ? [locales[other].og] : [], `Open Graph translation on ${path}`);
+    assert.deepEqual(tags(html, "a").filter((tag) => tag["data-language-switch"]).map(({ href }) => href),
+      page[other] ? [page[other].path] : [], `Language switch on ${path}`);
     const [json] = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
     const graph = json?.["@graph"];
     assert.ok(graph?.some((entry) => entry["@id"] === abs("/#organization")), `Organization on ${path}`);
@@ -82,8 +87,6 @@ for (const [locale, { home }] of Object.entries(locales)) {
     const [, , markup] = cards.find(([, key]) => key === card);
     assert.deepEqual(tags(markup, "a").filter((tag) => tag["data-service-click"] === id).map((tag) => tag.href),
       [path], `Dedicated link on homepage card ${card} on ${home}`);
-    assert.deepEqual(tags(contents(path), "a").filter((tag) => tag["data-language-switch"]).map((tag) => tag.href),
-      [service[opposite(locale)].path], `Service language switch on ${path}`);
   }
 }
 
@@ -109,6 +112,22 @@ for (const locale of Object.keys(locales)) {
       assert.ok(serviceLinks.some((tag) => tag.href === path), `Missing guide ${path} on ${service.path}`);
     }
   }
+}
+
+const quoteGuide = catalog.find(({ id }) => id === "webdesign-offerten-vergleichen");
+assert.deepEqual(pageLocales(quoteGuide), ["de"], "Swiss German only for the offerten guide");
+const quotePath = quoteGuide.de.path;
+const quoteHtml = contents(quotePath);
+const quoteLinks = tags(quoteHtml, "a");
+assert.equal(tags(quoteHtml, "table").length, 1);
+assert.equal(tags(quoteHtml, "th").filter(({ scope }) => scope === "row").length, 8);
+assert.equal(tags(quoteHtml, "blockquote").length, 1);
+assert.equal(quoteLinks.filter(({ href }) => href === webDesign.de.path).length, 1);
+assert.ok(!quoteLinks.some(({ href }) => href === catalog.find(({ id }) => id === "website-cost").de.path));
+assert.ok(existsSync(toFile(quoteGuide.de.shareImage.path)));
+for (const locale of Object.keys(locales)) {
+  const archivePath = catalog.find(({ id }) => id === "articles")[locale].path;
+  assert.equal(tags(contents(archivePath), "a").filter(({ href }) => href === quotePath).length, locale === "de" ? 1 : 0);
 }
 
 const sitemap = contents("/sitemap.xml");
