@@ -14,15 +14,23 @@ If your website explains what you offer, works well on mobile and makes it easy 
 
 **You want a clearer view of running costs.** Wix includes hosting. Business mailboxes aren't included with Wix Premium or Studio. Depending on what you need, you might also pay for domain renewal, extra features or a different plan. Compare the same services over two years: setup, hosting, domain, mailboxes, licences and support. [Wix: Business email](https://support.wix.com/en/article/receiving-an-email-address-with-the-purchase-of-a-wix-premium-plan) · [Wix: Renewals](https://support.wix.com/en/article/renewing-your-yearly-premium-plan)
 
-## What you can keep when you switch
+## How to plan a move from Wix
 
-You can't simply move a finished Wix site to another hosting provider. That doesn't mean you have to give up your domain. You can reuse your copy, photos and brand assets if you have the rights to do so. Before moving, we'll work out which pages and links to keep, where important old addresses should redirect and what happens to your existing email. Keep the current site up until the new one and its contact options have been tested. [Wix: Hosting a website outside Wix](https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere)
+A finished Wix site cannot simply be transferred to another host. Moving means rebuilding it. You can keep your domain and reuse text, images and brand assets where you have the rights. [Wix: Hosting a website outside Wix](https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere)
+
+1. List your current pages and content. Match each important old URL to a relevant new page and plan permanent 301 redirects for URLs that will change.
+2. Confirm access to your domain and DNS settings. If you are keeping your business email provider, record the mail records and keep them in place when switching. If you are moving providers, plan how to move existing messages too.
+3. Use a protected staging site to test before switching. Check navigation, forms and bookings with test data on a phone. During the switch, check redirects and verify that you can send and receive email. Keep the existing site available until the changeover.
+
+Compare one-off redesign and migration costs with recurring costs for hosting, domain renewal, mailboxes, licences and support over 24 months. Ask about renewal prices and the cost of later changes.
+
+If you would like help rebuilding the site and planning the switch, see [ABUJA’s website redesign and migration service](/en/services/web-development/).
 
 ## What ABUJA takes care of
 
 We design the website around your brand and build the features your business needs. If you want to update text, images or listings yourself, we'll give you a simple way to do it without touching the design or code. We look after the design, development and any technical support we agree with you.
 
-**With ABUJA hosting, we can set up business mailboxes on your domain without a separate email charge.** Hosting itself is paid. Our quote shows one-off and recurring costs separately.
+**With eligible ABUJA hosting, we can set up business mailboxes on your domain without a separate email charge.** Hosting itself is paid. Our quote shows one-off and recurring costs separately.
 
 ## Three examples of our work
 

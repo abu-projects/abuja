@@ -59,9 +59,14 @@ export const articles = [
       description: 'Welche Leistungen bestimmen den Preis einer KMU-Website? So vergleichst du Schweizer Webdesign-Offerten und planst laufende Kosten in CHF.',
       intro: 'Die Kosten einer KMU-Website in der Schweiz hängen davon ab, welche Seiten und Funktionen du brauchst. Eine Website mit wenigen Leistungsseiten und einem Kontaktformular ist ein anderes Projekt als ein mehrsprachiger Auftritt mit Buchungssystem oder Onlineshop.',
       sections: [
+        {
+          heading: 'Landingpage oder mehrsprachige Website?',
+          text: 'Bei einer Landingpage konzentriert sich der Aufwand auf eine Seite und einen Kontaktweg. Bei einer mehrsprachigen Firmenwebsite kommen Seitentypen, Übersetzungen und Tests in jeder Sprache dazu.',
+          followUp: `Wenn du den Umfang kennst, kannst du für dein [Website-Projekt eine Offerte anfragen](${webDevelopment.de.path}).`,
+        },
         section('Was gehört in die Offertanfrage?', 'Beschreibe deine Zielkundschaft, die wichtigsten Leistungen und den nächsten Schritt für Besucherinnen und Besucher. Liste die benötigten Seitentypen auf und halte fest, wer Texte, Fotos und Übersetzungen liefert. Gib an, welche Systeme bereits vorhanden sind, etwa ein Kalender oder ein Shop.'),
         section('Vergleiche einmalige und wiederkehrende Kosten', 'Bitte um eine Aufteilung in CHF. Einmalig fallen je nach Umfang Konzeption, Gestaltung, Entwicklung, Inhaltsübernahme und Tests an. Wiederkehrend können Hosting, Lizenzen und Wartung dazukommen. Kläre, ob die Beträge inklusive oder exklusive MWST angegeben sind und wie Zusatzaufwand abgerechnet wird.'),
-        section('Plane den ersten Launch', 'Wenn das Budget begrenzt ist, priorisiere die Seiten, über die Kundschaft deine Leistungen versteht und dich erreicht. Kläre vor der Zusage, wer nach dem Launch Inhalte bearbeiten kann und wer Zugang zu Domain und Hosting hat.', [{ href: webDevelopment.de.path, label: 'So entwickelt ABUJA Websites für KMU' }]),
+        section('Plane den ersten Launch', 'Wenn das Budget begrenzt ist, priorisiere die Seiten, über die Kundschaft deine Leistungen versteht und dich erreicht. Kläre vor der Zusage, wer nach dem Launch Inhalte bearbeiten kann und wer Zugang zu Domain und Hosting hat.'),
       ],
     },
     en: {
@@ -73,9 +78,14 @@ export const articles = [
       description: 'What drives the price of a Swiss small-business website? Compare design quotes and budget for one-off and ongoing costs in CHF.',
       intro: 'The cost of a website for a Swiss SME depends on the pages and features you need. A few service pages and a contact form take different work from a multilingual website with appointments or an online store.',
       sections: [
+        {
+          heading: 'Landing page or multilingual website?',
+          text: 'A landing page focuses the work on one page and one contact route. A multilingual company website adds page types, translation and testing in each language.',
+          followUp: `Once you know the scope, [request an estimate for your website](${webDevelopment.en.path}).`,
+        },
         section('What to include in your brief', 'Describe your customers, your main services and the action you want visitors to take. List the types of pages you need and who will provide copy, photos and translations. Flag any existing systems the website must use, such as a booking calendar or shop.'),
         section('Compare one-off and ongoing costs', 'Ask for an itemised quote in CHF. Planning, design, development, content migration and testing may be charged once. Hosting, licences and maintenance can recur. Check how VAT is shown, what is included and how additional work is billed.'),
-        section('Scope the first launch', 'If your budget is tight, prioritise the pages that explain your services and help customers reach you. Before approving a quote, agree who will edit content after launch and who will have access to your domain and hosting.', [{ href: webDevelopment.en.path, label: 'How ABUJA builds small-business websites' }]),
+        section('Scope the first launch', 'If your budget is tight, prioritise the pages that explain your services and help customers reach you. Before approving a quote, agree who will edit content after launch and who will have access to your domain and hosting.'),
       ],
     },
   },
@@ -131,8 +141,12 @@ export const articles = [
       sections: [
         section('Inhalte, URLs und Zuständigkeiten erfassen', 'Erstelle eine Tabelle mit aktueller Adresse, Thema, Zielgruppe und verantwortlicher Person. Nimm auch verlinkte PDFs, Projektseiten und Sprachvarianten auf. Entscheide pro Eintrag, ob du ihn behältst, überarbeitest, zusammenführst oder entfernst.'),
         section('301-Weiterleitungen vor dem Launch planen', 'Ordne jede dauerhaft geänderte Adresse per 301-Weiterleitung der inhaltlich passenden neuen Seite zu. Prüfe, ob interne Links direkt zum neuen Ziel führen und die Sitemap nur die verbindlichen Adressen enthält.'),
-        section('Die wichtigsten Aufgaben testen', 'Teste auf einem Handy und einem grösseren Bildschirm, wie man eine Leistung findet, die Sprache wechselt und Kontakt aufnimmt. Sende eine gekennzeichnete Testanfrage und prüfe, ob sie ankommt.'),
-        section('Nach dem Wechsel kontrollieren', 'Rufe eine Auswahl alter und neuer Adressen auf. Entferne vorübergehende Test- oder Wartungseinstellungen und prüfe wichtige URLs in der Search Console.', [{ href: webDevelopment.de.path, label: 'Webdesign und Entwicklung bei ABUJA' }]),
+        {
+          heading: 'Domain, E-Mail und Anfragen vor dem Wechsel testen',
+          text: 'Kläre, wer Domain und DNS verwaltet. Wenn du den Hoster wechselst, dokumentiere die bestehenden Mail-Einträge und prüfe den Empfang und Versand. Teste Navigation, Weiterleitungen und Formulare auf einem Handy und einem grösseren Bildschirm. Nutze für Formularprüfungen eine Testumgebung.',
+          followUp: `Für Unterstützung bei der Umsetzung kannst du deinen [Website-Relaunch mit ABUJA planen](${webDevelopment.de.path}).`,
+        },
+        section('Nach dem Wechsel kontrollieren', 'Rufe eine Auswahl alter und neuer Adressen auf. Entferne vorübergehende Test- oder Wartungseinstellungen und prüfe wichtige URLs in der Search Console.'),
       ],
     },
     en: {
@@ -146,8 +160,12 @@ export const articles = [
       sections: [
         section('Inventory content, URLs and owners', 'Make a sheet with the current URL, topic, audience and person responsible. Include linked PDFs, project pages and language versions. Mark each entry for retention, revision, consolidation or removal.'),
         section('Map 301 redirects before launch', 'Use a 301 redirect for each permanently changed URL with a relevant replacement page. Check that internal links go directly to their new destinations and the sitemap contains canonical URLs.'),
-        section('Walk through the main tasks', 'On a phone and a larger screen, find a service, switch language and make contact. Send a clearly labelled test enquiry and confirm that it arrived.'),
-        section('Check the website after switching', 'Open a selection of old and new addresses. Remove temporary testing or maintenance settings and inspect priority URLs in Search Console.', [{ href: webDevelopment.en.path, label: 'Web design and development at ABUJA' }]),
+        {
+          heading: 'Test the domain, email and enquiries before switching',
+          text: 'Confirm who manages the domain and DNS. If you are changing hosts, record the current mail records and check incoming and outgoing email. Test navigation, redirects and forms on a phone and a larger screen. Use a test environment for form submissions.',
+          followUp: `If you need implementation support, [plan your website relaunch with ABUJA](${webDevelopment.en.path}).`,
+        },
+        section('Check the website after switching', 'Open a selection of old and new addresses. Remove temporary testing or maintenance settings and inspect priority URLs in Search Console.'),
       ],
     },
   },
