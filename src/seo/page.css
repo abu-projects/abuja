@@ -109,7 +109,52 @@
 .service-inclusions li + li,
 .service-details li + li { margin-top: .5rem; }
 
+.service-references,
+.service-references + .service-enquiry {
+  grid-column: 1 / -1;
+}
+
+.seo-copy .service-reference-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  list-style: none;
+  margin-block: 1rem 0;
+  padding: 0;
+}
+
+.service-reference-list li + li { margin: 0; }
+
+.seo-main .service-reference-list .service-reference-card {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  height: 100%;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.service-reference-card p { color: var(--body); }
+
+.service-reference-card span {
+  margin-top: auto;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.service-reference-card:is(:hover, :focus-visible) { border-color: var(--forest); }
+
+.service-reference-card:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
 @media (max-width: 760px) {
+  .seo-copy .service-reference-list { grid-template-columns: minmax(0, 1fr); }
   .service-hero,
   .seo-copy.service-details { grid-template-columns: minmax(0, 1fr); }
 }

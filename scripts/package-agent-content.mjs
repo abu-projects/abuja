@@ -32,6 +32,9 @@ function renderPage(page, locale, pages) {
   if (local.bodyMarkdown) parts.push(local.bodyMarkdown);
   for (const section of local.sections) {
     parts.push(`## ${section.heading}`, section.text);
+    for (const { name, url, text: summary } of section.references ?? []) {
+      parts.push(`### ${name}`, summary, link(name, url));
+    }
     if (section.followUp) parts.push(section.followUp);
     if (section.items?.length) parts.push(section.items.map((item) => `- ${item}`).join('\n'));
     if (section.links?.length) parts.push(section.links.map(({ label, href }) => `- ${link(label, href)}`).join('\n'));

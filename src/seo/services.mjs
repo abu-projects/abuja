@@ -56,8 +56,6 @@ export const services = [
     title: 'Webdesign für KMU in der Schweiz | ABUJA',
     homepageLink: 'Webdesign für KMU ansehen',
     enquiryTopic: 'Neue Website',
-    imageAlt: 'Startseite von RAIL Cycles mit einem handgefertigten Stahlvelo',
-    imageCaption: 'RAIL Cycles · Zweisprachige Website',
     description: 'Lass deine KMU-Website von ABUJA gestalten oder erneuern. Von der mobilen Landingpage bis zum mehrsprachigen Firmenauftritt mit CMS oder Buchung.',
     intro: 'Du möchtest eine Website erstellen lassen, die dein Angebot verständlich macht und Anfragen oder Buchungen erleichtert? Wir entwickeln und erneuern Websites für KMU in der ganzen Schweiz. Unser Standort ist Steinhausen bei Zug.',
     sections: [
@@ -75,9 +73,6 @@ export const services = [
           'Übergeben. Mit einem vereinbarten CMS wie WordPress kann dein Team Texte, Bilder und Seiten selbst bearbeiten. Wir zeigen euch die Pflege und klären, wer Hosting und technische Updates betreut.',
         ],
       },
-      project('RAIL Cycles · Velomodelle und Werkstatt', 'Der Rahmenbauer wollte seine handgefertigten Velos und seine Werkstatt zeigen. Auf der zweisprachigen Website haben alle vier Modelle eine Detailseite, von der aus Interessierte direkt bei der Werkstatt anfragen können.', '/#rail', 'RAIL Cycles im Portfolio ansehen'),
-      project('TransPARA · Shuttle-Buchungsdemo', 'Für einen Shuttle auf Teneriffa haben wir den Weg von der Website zur Buchung als Demo umgesetzt. Reisende können ein Datum auswählen und zwischen einzelnen Plätzen und dem ganzen Fahrzeug wählen.', '/#shuttle', 'TransPARA im Portfolio ansehen'),
-      project('Evi Winkler · Praxis für Physio, Beckenboden und Yoga', 'Neue Patientinnen und Patienten sollten das passende Angebot schnell finden. Wir haben die drei Praxisbereiche klar gegliedert und die Kontaktdaten auf dem Handy leicht erreichbar gemacht.', '/#physio', 'Die Praxiswebsite im Portfolio ansehen'),
       {
         heading: 'Was kostet eine Website?',
         text: 'Für eine Offerte in CHF zählen Umfang und Seitenzahl, Sprachen, Texte und Bilder, das CMS, Buchung oder andere Anbindungen und die Übernahme bestehender Inhalte. Konzeption, Gestaltung, Entwicklung und Migration sind einmalige Arbeiten. Hosting, Lizenzen und vereinbarte Wartung sind laufende Kosten. Gib uns für eine Offerte dein Ziel, die gewünschten Seiten, Sprachen und Funktionen sowie den Link zur bestehenden Website, falls du eine hast.',
@@ -86,14 +81,29 @@ export const services = [
           { href: '/wissen/von-wix-zur-individuellen-website/', label: 'Den Wechsel von Wix vorbereiten' },
         ],
       },
+      {
+        heading: 'Referenzen',
+        references: [
+          {
+            id: 'rail-cycles', name: 'RAIL Cycles', url: 'https://railcycles.ch/', action: 'Website ansehen',
+            text: 'Zweisprachige Website für eine Velowerkstatt. Vier Modelle haben eigene Detailseiten mit direkter Anfrage beim Rahmenbauer.',
+          },
+          {
+            id: 'transpara', name: 'TransPARA', url: 'https://marknate-ch.github.io/transpara/v3/', action: 'Demo ansehen',
+            text: 'Buchungsdemo für einen Shuttle auf Teneriffa. Reisende wählen ein Datum sowie einzelne Plätze oder das ganze Fahrzeug.',
+          },
+          {
+            id: 'physio-beckenboden-yoga', name: 'Evi Winkler', url: 'https://physio-beckenboden-yoga.de/', action: 'Website ansehen',
+            text: 'Praxiswebsite mit klaren Einstiegen für Physiotherapie, Beckenboden und Yoga. Die Kontaktdaten sind am Handy schnell erreichbar.',
+          },
+        ],
+      },
     ],
   }, {
     heading: 'Web Design for Small Businesses in Switzerland',
     title: 'Web Design for Small Businesses in Switzerland | ABUJA',
     homepageLink: 'Explore small-business web design',
     enquiryTopic: 'New website',
-    imageAlt: 'RAIL Cycles homepage featuring a handmade steel bicycle',
-    imageCaption: 'RAIL Cycles · Bilingual website',
     description: 'ABUJA designs and rebuilds mobile-friendly websites for Swiss small businesses, from landing pages to multilingual sites with editing or booking features.',
     intro: 'Need a website that explains what you offer and makes it easy to enquire or book? We build and rebuild websites for small businesses. Based in Steinhausen near Zug, we work with small businesses across Switzerland.',
     sections: [
@@ -111,9 +121,6 @@ export const services = [
           'Handover. With an agreed CMS such as WordPress, your team can edit text, images and pages. We show you how and agree who looks after hosting and technical updates.',
         ],
       },
-      project('RAIL Cycles · Bicycle models and workshop', 'The framebuilder wanted to show his handmade bicycles and workshop. On the bilingual site, each of the four models has a detail page where interested riders can contact the workshop directly.', '/en.html#rail', 'See RAIL Cycles in our portfolio'),
-      project('TransPARA · Shuttle booking demo', 'For a shuttle in Tenerife, we built a demo of the journey from the website to booking. Travellers can choose a date and select individual seats or the whole vehicle.', '/en.html#shuttle', 'See TransPARA in our portfolio'),
-      project('Evi Winkler · Physiotherapy, pelvic health and yoga practice', 'New patients needed to find the right service quickly. We organised the three areas of the practice and made contact details easy to find on a phone.', '/en.html#physio', 'See the practice website in our portfolio'),
       {
         heading: 'How much does a website cost?',
         text: 'A quote in CHF depends on scope and page count, languages, copy and images, the CMS, booking or other integrations, and content migration. Planning, design, development and migration are one-off work. Hosting, licences and agreed maintenance are recurring costs. For a quote, send us your goal, the pages, languages and features you need, and a link to your current website if you have one.',
@@ -122,8 +129,25 @@ export const services = [
           { href: '/en/insights/move-from-wix-to-a-custom-website/', label: 'Plan a move from Wix' },
         ],
       },
+      {
+        heading: 'Project references',
+        references: [
+          {
+            id: 'rail-cycles', name: 'RAIL Cycles', url: 'https://railcycles.ch/', action: 'Visit website',
+            text: 'A bilingual website for a bicycle workshop. Each of the four model pages offers a direct way to contact the framebuilder.',
+          },
+          {
+            id: 'transpara', name: 'TransPARA', url: 'https://marknate-ch.github.io/transpara/v3/', action: 'View demo',
+            text: 'A booking demo for a shuttle in Tenerife. Travellers can choose a date and select individual seats or the whole vehicle.',
+          },
+          {
+            id: 'physio-beckenboden-yoga', name: 'Evi Winkler', url: 'https://physio-beckenboden-yoga.de/', action: 'Visit website',
+            text: 'A clinic website with clear paths to physiotherapy, pelvic health and yoga. Contact details are easy to find on a phone.',
+          },
+        ],
+      },
     ],
-  }, { file: 'rail-screen.webp', width: 1300, height: 573 }),
+  }),
   service('ecommerce', 'shop', 'onlineshop', 'ecommerce', {
     heading: 'Onlineshops',
     title: 'Onlineshop erstellen lassen | ABUJA',

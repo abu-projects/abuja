@@ -96,9 +96,15 @@ for (const locale of Object.keys(locales)) {
   const serviceLinks = tags(serviceHtml, "a");
   assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 2);
   assert.ok(serviceHtml.includes(`<option selected>${service.enquiryTopic}</option>`));
-  for (const fragment of ["rail", "shuttle", "physio"]) {
-    assert.ok(serviceLinks.some((tag) => tag.href === `${locales[locale].home}#${fragment}`), `Portfolio reference ${fragment} on ${service.path}`);
-  }
+  const [, references] = serviceHtml.match(/<section class="service-references">([\s\S]*?)<\/section>/);
+  assert.deepEqual(tags(references, "a").map((tag) => tag.href), [
+    "https://railcycles.ch/",
+    "https://marknate-ch.github.io/transpara/v3/",
+    "https://physio-beckenboden-yoga.de/",
+  ], `Direct reference links on ${service.path}`);
+  assert.equal(tags(references, "h3").length, 3);
+  assert.doesNotMatch(serviceHtml, /class="service-image"|rail-screen\.webp/);
+  assert.equal(tags(references, "img").length, 0);
   for (const [index, id] of purchaseGuides.entries()) {
     const { path } = catalog.find((page) => page.id === id)[locale];
     const [, body] = contents(path).match(/<article\b[^>]*>([\s\S]*?)<\/article>/);

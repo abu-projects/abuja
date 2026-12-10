@@ -127,8 +127,15 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base, target === booking ? " data-consultation" : "");
-  const renderSection = ({ heading, text, items, links, followUp }) => `<section>
-    <h2>${escapeText(heading)}</h2><p>${escapeText(text)}</p>
+  const renderSection = ({ heading, text, items, links, followUp, references }) => `<section${references ? ' class="service-references"' : ""}>
+    <h2>${escapeText(heading)}</h2>
+    ${text ? `<p>${escapeText(text)}</p>` : ""}
+    ${references ? `<ul class="service-reference-list" role="list">${references.map(({ id, name, url, action, text: summary }) =>
+      `<li><a class="service-reference-card" href="${escape(url)}" data-portfolio-click="${escape(id)}" aria-labelledby="reference-${escape(id)}">
+        <h3 id="reference-${escape(id)}">${escapeText(name)}</h3>
+        <p>${escapeText(summary)}</p>
+        <span>${escapeText(action)}</span>
+      </a></li>`).join("")}</ul>` : ""}
     ${items?.length ? `<ul>${items.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>` : ""}
     ${followUp ? renderArticleMarkdown(followUp, base) : ""}
     ${links?.length ? `<ul class="seo-section-links">${links.map((item) => `<li>${sectionLink(item)}</li>`).join("")}</ul>` : ""}
