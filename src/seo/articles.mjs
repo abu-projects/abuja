@@ -12,7 +12,7 @@ const cover = (slug, imageAlt) => ({
 
 const editorial = (id, topics, translations) => ({
   id, topics, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
-  ...Object.fromEntries(Object.entries(translations).map(([locale, [slug, category, description, imageAlt]]) => {
+  ...Object.fromEntries(Object.entries(translations).map(([locale, [slug, category, description, imageAlt, { title = null, shareImage } = {}]]) => {
     const file = new URL(`../../content/articles/${locale}/${id}.md`, import.meta.url);
     const [header, ...lines] = readFileSync(file, 'utf8').trim().split(/\r?\n/);
     const bodyMarkdown = lines.join('\n').trim();
@@ -21,13 +21,30 @@ const editorial = (id, topics, translations) => ({
     const archive = locale === 'de' ? 'wissen' : 'en/insights';
     return [locale, {
       ...cover(id, imageAlt), category, heading, description, intro: description, sections: [], bodyMarkdown,
-      title: `${heading} | ABUJA`, path: `/${archive}/${slug}/`,
+      title: title ?? `${heading} | ABUJA`, shareImage, path: `/${archive}/${slug}/`,
     }];
   })),
 });
 
 // Keep articles newest first for the homepage and the archive.
+const quoteComparison = 'webdesign-offerten-vergleichen';
+
 export const articles = [
+  {
+    ...editorial(quoteComparison, ['website-planning', 'website-budget'], {
+      de: [
+        quoteComparison,
+        'Kosten & Budget',
+        'Zwei Offerten für deine Website, zwei Preise? Vergleiche Leistungen, Folgekosten, Vertragslaufzeit und Support mit einer Checkliste für Schweizer KMU.',
+        'Zwei ausgedruckte Website-Entwürfe nebeneinander auf einem Holztisch',
+        {
+          title: 'Webdesign-Offerten vergleichen: 500 oder über 4’000 Franken?',
+          shareImage: { path: `/assets/imgs/articles/${quoteComparison}-social.jpg`, width: 1200, height: 630 },
+        },
+      ],
+    }),
+    excludeRelated: ['website-cost'],
+  },
   editorial('von-wix-zur-individuellen-website', ['website-planning', 'relaunch', 'website-budget'], {
     de: ['von-wix-zur-individuellen-website', 'Website-Relaunch', 'Wann sich ein Wechsel lohnt, was du von deiner bestehenden Website behalten kannst und welche Kosten du vergleichen solltest.', 'Laptop und lose Entwürfe für ein Webseitenlayout am Fenster'],
     en: ['move-from-wix-to-a-custom-website', 'Website relaunch', 'When a move makes sense, what you can keep from your existing website, and which costs to compare.', 'Laptop and loose website layout drafts by a window'],

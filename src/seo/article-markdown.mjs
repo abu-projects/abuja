@@ -1,7 +1,6 @@
 import { escape, href } from './site.mjs';
 
-// The editorial sources use headings, paragraphs, lists, strong text and links.
-// Escape everything else so source HTML never becomes executable markup.
+// Escape source text and render only supported Markdown elements.
 const inline = (text, base) => {
   const tokens = /\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\((?:<([^<>\s]+)>|([^\s)]+))\)/g;
   let offset = 0;
@@ -21,6 +20,19 @@ const inline = (text, base) => {
   return html + escape(text.slice(offset));
 };
 
+function renderTable(lines, base) {
+  if (lines.length < 3 || !lines.every((line) => /^\|.*\|$/.test(line))) return null;
+  const [headers, separator, ...rows] = lines.map((line) => line.slice(1, -1).split('|').map((cell) => cell.trim()));
+  if (!separator.every((cell) => /^-{3,}$/.test(cell))) return null;
+  if (![separator, ...rows].every((row) => row.length === headers.length)) return null;
+
+  const header = headers.map((cell) => `<th scope="col">${inline(cell, base)}</th>`).join('');
+  const body = rows.map(([label, ...cells]) => `<tr><th scope="row">${inline(label, base)}</th>${
+    cells.map((cell) => `<td>${inline(cell, base)}</td>`).join('')
+  }</tr>`).join('');
+  return `<table class="seo-comparison"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
 export function renderArticleMarkdown(source, base) {
   return source.trim().split(/\n\s*\n/).map((block) => {
     const heading = /^(#{2,3}) (.+)$/.exec(block);
@@ -29,6 +41,11 @@ export function renderArticleMarkdown(source, base) {
       return `<h${level}>${inline(heading[2], base)}</h${level}>`;
     }
     const lines = block.split('\n');
+    const table = renderTable(lines, base);
+    if (table) return table;
+    if (lines.every((line) => line.startsWith('> '))) {
+      return `<blockquote><p>${inline(lines.map((line) => line.slice(2)).join(' '), base)}</p></blockquote>`;
+    }
     const marker = /^(?:- |\d+\. )/;
     if (lines.every((line) => marker.test(line))) {
       const tag = lines[0].startsWith('- ') ? 'ul' : 'ol';

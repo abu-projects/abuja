@@ -10,15 +10,15 @@ import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
 import { notFound, renderPage, renderRecentArticles } from "./render.mjs";
-import { escape, getPage, home, href, locales, logo, opposite, sitemap, socialImage } from "./site.mjs";
+import { escape, getPage, home, href, locales, logo, opposite, pageLocales, sitemap, socialImage } from "./site.mjs";
 
-const keys = Object.keys(locales);
-const routes = pages.flatMap((page) => keys.map((locale) => [page[locale].path, { page, locale }]));
+const routes = pages.flatMap((page) => pageLocales(page).map((locale) => [page[locale].path, { page, locale }]));
 const byPath = new Map(routes);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
   "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
-  ...routes.flatMap(([, { page, locale }]) => page[locale].image ? [page[locale].image.replace(/^\//, "")] : []),
+  ...routes.flatMap(([, { page, locale }]) => [page[locale].image, page[locale].shareImage?.path]
+    .filter(Boolean).map((path) => path.replace(/^\//, ""))),
 ]);
 const templateName = "seo-page.html";
 const robots = readFileSync(new URL("../../robots.txt", import.meta.url), "utf8");

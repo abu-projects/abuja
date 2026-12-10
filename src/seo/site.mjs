@@ -30,6 +30,7 @@ export const home = {
 };
 
 export const indexable = (page) => !page.noindex && page.type !== "error";
+export const pageLocales = (page) => Object.keys(locales).filter((locale) => page[locale]);
 export const opposite = (locale) => locale === "de" ? "en" : "de";
 export const abs = (path) => new URL(path, origin).href;
 export const href = (path, base = "/") => path.startsWith("/") ? base + path.slice(1) : path;
@@ -47,7 +48,7 @@ export const ancestors = (page) => page.type === "home" ? [] : [
 export function sitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${catalog.filter(indexable).flatMap((page) => Object.keys(locales).map((locale) =>
+${catalog.filter(indexable).flatMap((page) => pageLocales(page).map((locale) =>
     `  <url><loc>${escape(abs(page[locale].path))}</loc></url>`,
   )).join("\n")}
 </urlset>

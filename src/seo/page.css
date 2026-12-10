@@ -381,6 +381,34 @@
   overflow-wrap: anywhere;
 }
 
+.seo-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 1.25rem;
+  font-size: clamp(.9rem, 1.7vw, 1rem);
+  line-height: 1.5;
+}
+
+.seo-comparison th:first-child { width: 34%; }
+
+.seo-comparison th,
+.seo-comparison td {
+  padding: clamp(.45rem, 1.5vw, .85rem);
+  border-block-end: 1px solid #dfdfd6;
+  text-align: start;
+  vertical-align: top;
+}
+
+.seo-comparison thead,
+.seo-comparison tbody th { background: #fbfaf7; }
+
+.seo-editorial blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid #dfdfd6;
+}
+
 .seo-article-image {
   width: 100%;
   aspect-ratio: 16 / 9;
