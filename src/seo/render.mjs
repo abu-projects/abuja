@@ -127,9 +127,10 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base, target === booking ? " data-consultation" : "");
-  const renderSection = ({ heading, text, items, links }) => `<section>
+  const renderSection = ({ heading, text, items, links, followUp }) => `<section>
     <h2>${escapeText(heading)}</h2><p>${escapeText(text)}</p>
     ${items?.length ? `<ul>${items.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>` : ""}
+    ${followUp ? renderArticleMarkdown(followUp, base) : ""}
     ${links?.length ? `<ul class="seo-section-links">${links.map((item) => `<li>${sectionLink(item)}</li>`).join("")}</ul>` : ""}
   </section>`;
   const sections = local.sections.map(renderSection);
@@ -139,7 +140,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const image = local.image ? renderImage(local, base, isArticle ? "seo-article-image" : isService ? "service-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const contact = locales[locale].home + "#contact-form";
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections.join("");
-  const quote = isService ? `<div class="seo-actions">${link(contact, l.quote, base, ' class="pill" data-contact')}</div>` : "";
+  const quote = isService ? `<div class="seo-actions">${link(contact, l.quote, base, ' class="pill" data-contact data-quote')}</div>` : "";
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
     : ["legal", "privacy", "articles", "service"].includes(page.type) ? ""
       : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}<a href="${whatsapp}" class="pill seo-whatsapp">${solarIcon('chat-round-call')}${l.whatsapp}</a></div>`
@@ -181,7 +182,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ${isArticle ? "" : cta}
     </main>
     ${renderFooter(locale, base)}
-    ${renderContactDialog(locale, base, false, isService ? local.heading : undefined)}`;
+    ${renderContactDialog(locale, base, false, isService ? local.enquiryTopic ?? local.heading : undefined)}`;
   const type = ({
     project: "case-study", "project-hub": "projects", "service-hub": "services",
     "insights-hub": "insights", article: "insights",

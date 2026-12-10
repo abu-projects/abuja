@@ -30,6 +30,8 @@ Vergleiche Angebote mit demselben Umfang und derselben Mehrwertsteuer-Basis. Ein
 - **Eine Praxis mit mehreren Leistungen und Terminbuchung:** Lass dir den Ablauf zuerst aus Sicht der Kundschaft zeigen. Dann kannst du beurteilen, ob der Baukasten passt oder sich eine individuelle Umsetzung lohnt. Hier ist ein Beispiel für einen [Praxisauftritt von ABUJA](https://physio-beckenboden-yoga.de/).
 - **Ein Betrieb mit mehreren Sprachen, einem Shop oder besonderen Abläufen:** Hol eine Offerte mit klar definiertem Umfang ein. So kannst du vergleichen, statt dich früh auf ein Paket festzulegen.
 
-Bei ABUJA zeigen wir dir, wie dein Auftritt aussehen und funktionieren kann, bevor du dich für die Umsetzung entscheidest. Du kannst vereinbarte Inhalte später selbst pflegen. Wenn du bei uns hostest, können Geschäftspostfächer unter deiner Domain **ohne separate Mailgebühr** eingerichtet werden; die Hostingkosten stehen separat in der Offerte.
+Wenn du die Umsetzung vergeben möchtest, schau dir an, [wie ABUJA KMU-Websites gestaltet](/leistungen/webentwicklung/).
+
+Bei ABUJA zeigen wir dir, wie dein Auftritt aussehen und funktionieren kann, bevor du dich für die Umsetzung entscheidest. Du kannst vereinbarte Inhalte später selbst pflegen. Bei geeigneten ABUJA-Hostingpaketen können Geschäftspostfächer unter deiner Domain **ohne separate Mailgebühr** eingerichtet werden; die Hostingkosten stehen separat in der Offerte.
 
 **Noch unsicher, welche Variante passt?** Sag uns, was deine Website für dein Unternehmen leisten soll. Wir helfen dir einzuschätzen, ob ein Baukasten reicht oder ein individueller Auftritt den Aufwand wert ist.

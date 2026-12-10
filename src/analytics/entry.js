@@ -23,6 +23,7 @@ function identifyClick(target, send) {
   }
 
   const location = item.closest('footer') ? 'footer' : item.closest('header') ? 'header' : 'content';
+  if (item.hasAttribute('data-quote')) send('quote_click', { cta_location: location });
   const consultation = item.hasAttribute('data-consultation');
   if (consultation) send('consultation_click', { cta_location: location });
   if (!item.matches('a[href]')) return;
@@ -129,7 +130,6 @@ if (transport) {
 export function trackContactResult(result) {
   const form_id = 'project-enquiry';
   if (result === 'received') {
-    send('contact_form_submit', { form_id });
     send('generate_lead', { form_id });
   } else if (result === 'draft') {
     send('email_click', { contact_method: 'email' });

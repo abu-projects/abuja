@@ -9,7 +9,7 @@ const fields = {
   case_study_view: ['project_name'],
   portfolio_click: ['project_name'],
   contact_form_start: ['form_id'],
-  contact_form_submit: ['form_id'],
+  quote_click: ['cta_location'],
   contact_form_error: ['form_id', 'error_type'],
   generate_lead: ['form_id'],
   consultation_click: ['cta_location'],

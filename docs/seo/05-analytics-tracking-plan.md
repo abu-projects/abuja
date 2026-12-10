@@ -20,9 +20,9 @@ All permitted events carry the canonical page URL, a sanitized referrer, `page_l
 | `case_study_view` | Dedicated case study view, `project_name` |
 | `portfolio_click` | Project link or expandable homepage story, `project_name` |
 | `contact_form_start` | First consented edit of the inquiry form, `form_id` |
-| `contact_form_submit` | Server confirms a real inquiry was accepted for mail delivery, `form_id` |
+| `quote_click` | A visitor opens the quote enquiry dialog from a service CTA, `cta_location` |
 | `contact_form_error` | Validation, unavailability or delivery error, `form_id`, `error_type` |
-| `generate_lead` | Same confirmed inquiry boundary as `contact_form_submit`, `form_id` |
+| `generate_lead` | Server confirms a real inquiry was accepted for mail delivery, `form_id` |
 | `consultation_click` | Tagged consultation action or Calendly link, `cta_location` |
 | `booking_click` | Calendly link, `cta_location` |
 | `appointment_booked` | Pending verified Calendly confirmation integration |
@@ -36,7 +36,7 @@ All permitted events carry the canonical page URL, a sanitized referrer, `page_l
 | `file_download` | Explicit download link or recognized public document extension |
 | `consent_update` | Consent state is applied locally and to Google Consent Mode. It is excluded from GA4 reporting. |
 
-Use `generate_lead` as the primary GA4 key event when deployment verifies genuine server-delivered inquiries. An email draft, WhatsApp interaction and booking click are engagement only. Configure `appointment_booked` as a key event only after a verified Calendly integration emits a unique booking confirmation. Verify delivery at the intended inbox before enabling the server form. The existing public form’s email-draft mode cannot produce a confirmed lead. Never count `contact_form_submit` and `generate_lead` together as two conversions.
+Use `generate_lead` as the primary GA4 key event when deployment verifies genuine server-delivered inquiries. An email draft, WhatsApp interaction and booking click are engagement only. Configure `appointment_booked` as a key event only after a verified Calendly integration emits a unique booking confirmation. Verify delivery at the intended inbox before enabling the server form. The existing public form’s email-draft mode cannot produce a confirmed lead. Use only `generate_lead` for historical comparisons with dates when `contact_form_submit` also fired.
 
 Register event-scoped custom dimensions for the analysis you need, beginning with `page_language`, `page_type`, `service_name`, `project_name`, `contact_method`, `cta_location`, `target_language`, and `error_type`. The number of consented leads in GA4 will differ from the count received by the business.
 

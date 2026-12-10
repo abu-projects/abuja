@@ -87,6 +87,30 @@ for (const [locale, { home }] of Object.entries(locales)) {
   }
 }
 
+const webDesign = catalog.find(({ id }) => id === "web-development");
+const purchaseGuides = ["website-cost", "wix-oder-webagentur-schweiz", "von-wix-zur-individuellen-website", "website-relaunch"];
+
+for (const locale of Object.keys(locales)) {
+  const service = webDesign[locale];
+  const serviceHtml = contents(service.path);
+  const serviceLinks = tags(serviceHtml, "a");
+  assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 2);
+  assert.ok(serviceHtml.includes(`<option selected>${service.enquiryTopic}</option>`));
+  for (const fragment of ["rail", "shuttle", "physio"]) {
+    assert.ok(serviceLinks.some((tag) => tag.href === `${locales[locale].home}#${fragment}`), `Portfolio reference ${fragment} on ${service.path}`);
+  }
+  for (const [index, id] of purchaseGuides.entries()) {
+    const { path } = catalog.find((page) => page.id === id)[locale];
+    const [, body] = contents(path).match(/<article\b[^>]*>([\s\S]*?)<\/article>/);
+    const links = tags(body, "a");
+    assert.equal(links.filter((tag) => tag.href === service.path).length, 1, `Inline service link on ${path}`);
+    assert.ok(!links.some((tag) => tag.href === webDesign[opposite(locale)].path), `Wrong service language on ${path}`);
+    if (index === 0 || index === 2) {
+      assert.ok(serviceLinks.some((tag) => tag.href === path), `Missing guide ${path} on ${service.path}`);
+    }
+  }
+}
+
 const sitemap = contents("/sitemap.xml");
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]).sort(),
   builds.filter(({ page }) => indexable(page)).map(({ page, locale }) => abs(page[locale].path)).sort());

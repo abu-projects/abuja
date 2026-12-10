@@ -60,9 +60,9 @@ export function seoSite() {
           .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
           .replaceAll(/<!-- abuja:service-link ([a-z]+) -->/g, (_placeholder, card) => {
             const service = byCard.get(card);
-            const { path, heading } = service[locale];
+            const { path, heading, homepageLink } = service[locale];
             const label = locale === "de" ? "Mehr erfahren" : "Learn more";
-            return `<a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${label} · ${escape(heading)}" data-service-click="${service.id}">${label} ${solarIcon('alt-arrow-right')}</a>`;
+            return `<a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${escape(homepageLink ?? `${label} · ${heading}`)}" data-service-click="${service.id}">${escape(homepageLink ?? label)} ${solarIcon('alt-arrow-right')}</a>`;
           })
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
           .replace("<!-- abuja:contact-form -->", () => renderContactForm(locale, config.base))

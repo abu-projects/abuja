@@ -30,6 +30,8 @@ Compare quotes for the same scope and on the same VAT basis. A bespoke site isn'
 - **A practice offering several services and appointment bookings:** Ask to see the journey from a customer's point of view. Then you can decide whether a builder can handle it or a bespoke site makes more sense. Here's an example of [a practice website by ABUJA](https://physio-beckenboden-yoga.de/).
 - **A company with several languages, an online shop or unusual processes:** Get a quote that spells out what's included, so you can compare your options before committing to a plan.
 
-At ABUJA, we'll show you how your site could look and work before you commit to the build. Afterwards, you can update the content we've agreed you can manage yourself. If you host with us, we can set up business mailboxes on your domain **without a separate email charge**; hosting is listed separately in the quote.
+If you want a professional to build it, see [how we design websites for small businesses](/en/services/web-development/).
+
+At ABUJA, we'll show you how your site could look and work before you commit to the build. Afterwards, you can update the content we've agreed you can manage yourself. With eligible ABUJA hosting, we can set up business mailboxes on your domain **without a separate email charge**; hosting is listed separately in the quote.
 
 **Still unsure which option fits?** Tell us what the website needs to do for your business. We'll help you judge whether a website builder is enough or whether a bespoke site is worth the work.
