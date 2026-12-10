@@ -101,13 +101,15 @@ for (const locale of Object.keys(locales)) {
     "https://railcycles.ch/",
     "https://marknate-ch.github.io/transpara/v3/",
     "https://physio-beckenboden-yoga.de/",
+    "https://abu-projects.github.io/recz-search/",
   ], `Direct reference links on ${service.path}`);
-  assert.equal(tags(references, "h3").length, 3);
+  assert.equal(tags(references, "h3").length, 4);
   assert.doesNotMatch(serviceHtml, /class="service-image"/);
   assert.deepEqual(tags(references, "img").map(({ src }) => src), [
     "/assets/imgs/work/rail-screen.webp",
     "/assets/imgs/work/transpara-desktop.webp",
     "/assets/imgs/work/physio-screen.webp",
+    "/assets/imgs/work/recz.webp",
   ], `Project screenshots on ${service.path}`);
   assert.ok(tags(references, "img").every(({ alt, loading }) => alt && loading === "lazy"));
   for (const [index, id] of purchaseGuides.entries()) {

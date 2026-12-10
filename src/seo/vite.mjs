@@ -5,6 +5,7 @@ import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { serviceAssets } from "./service-layout.mjs";
 import { services } from "./services.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
@@ -18,6 +19,7 @@ const byPath = new Map(routes);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
   "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
+  ...services.flatMap(serviceAssets),
   ...routes.flatMap(([, { page, locale }]) => {
     const local = page[locale];
     const references = local.sections?.flatMap(({ references }) => references ?? []) ?? [];
