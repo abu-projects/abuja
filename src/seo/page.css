@@ -138,6 +138,17 @@
   text-decoration: none;
 }
 
+.service-reference-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: left top;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+
 .service-reference-card p { color: var(--body); }
 
 .service-reference-card span {

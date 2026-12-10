@@ -9,6 +9,12 @@ function service(id, card, deSlug, enSlug, de, en, image) {
   };
 }
 
+const referenceImages = {
+  rail: { image: '/assets/imgs/work/rail-screen.webp', imageWidth: 1300, imageHeight: 573 },
+  transpara: { image: '/assets/imgs/work/transpara-desktop.webp', imageWidth: 1440, imageHeight: 850 },
+  evi: { image: '/assets/imgs/work/physio-screen.webp', imageWidth: 1250, imageHeight: 581 },
+};
+
 export const services = [
   service('branding-marketing', 'brand', 'marketing-branding', 'branding-marketing', {
     heading: 'Marketing & Branding',
@@ -86,14 +92,17 @@ export const services = [
         references: [
           {
             id: 'rail-cycles', name: 'RAIL Cycles', url: 'https://railcycles.ch/', action: 'Website ansehen',
+            ...referenceImages.rail, imageAlt: 'Startseite von RAIL Cycles mit einem handgefertigten Stahlvelo',
             text: 'Zweisprachige Website für eine Velowerkstatt. Vier Modelle haben eigene Detailseiten mit direkter Anfrage beim Rahmenbauer.',
           },
           {
             id: 'transpara', name: 'TransPARA', url: 'https://marknate-ch.github.io/transpara/v3/', action: 'Demo ansehen',
+            ...referenceImages.transpara, imageAlt: 'Startseite der TransPARA-Demo mit einem Gleitschirm über Teneriffa',
             text: 'Buchungsdemo für einen Shuttle auf Teneriffa. Reisende wählen ein Datum sowie einzelne Plätze oder das ganze Fahrzeug.',
           },
           {
             id: 'physio-beckenboden-yoga', name: 'Evi Winkler', url: 'https://physio-beckenboden-yoga.de/', action: 'Website ansehen',
+            ...referenceImages.evi, imageAlt: 'Startseite der Praxiswebsite mit Blick in einen Behandlungsraum',
             text: 'Praxiswebsite mit klaren Einstiegen für Physiotherapie, Beckenboden und Yoga. Die Kontaktdaten sind am Handy schnell erreichbar.',
           },
         ],
@@ -134,14 +143,17 @@ export const services = [
         references: [
           {
             id: 'rail-cycles', name: 'RAIL Cycles', url: 'https://railcycles.ch/', action: 'Visit website',
+            ...referenceImages.rail, imageAlt: 'RAIL Cycles homepage featuring a handmade steel bicycle',
             text: 'A bilingual website for a bicycle workshop. Each of the four model pages offers a direct way to contact the framebuilder.',
           },
           {
             id: 'transpara', name: 'TransPARA', url: 'https://marknate-ch.github.io/transpara/v3/', action: 'View demo',
+            ...referenceImages.transpara, imageAlt: 'TransPARA demo homepage with a paraglider over Tenerife',
             text: 'A booking demo for a shuttle in Tenerife. Travellers can choose a date and select individual seats or the whole vehicle.',
           },
           {
             id: 'physio-beckenboden-yoga', name: 'Evi Winkler', url: 'https://physio-beckenboden-yoga.de/', action: 'Visit website',
+            ...referenceImages.evi, imageAlt: 'Clinic homepage showing a treatment room',
             text: 'A clinic website with clear paths to physiotherapy, pelvic health and yoga. Contact details are easy to find on a phone.',
           },
         ],

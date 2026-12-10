@@ -130,8 +130,9 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const renderSection = ({ heading, text, items, links, followUp, references }) => `<section${references ? ' class="service-references"' : ""}>
     <h2>${escapeText(heading)}</h2>
     ${text ? `<p>${escapeText(text)}</p>` : ""}
-    ${references ? `<ul class="service-reference-list" role="list">${references.map(({ id, name, url, action, text: summary }) =>
+    ${references ? `<ul class="service-reference-list" role="list">${references.map(({ id, name, url, action, text: summary, ...preview }) =>
       `<li><a class="service-reference-card" href="${escape(url)}" data-portfolio-click="${escape(id)}" aria-labelledby="reference-${escape(id)}">
+        ${renderImage(preview, base, "service-reference-image", 'loading="lazy"')}
         <h3 id="reference-${escape(id)}">${escapeText(name)}</h3>
         <p>${escapeText(summary)}</p>
         <span>${escapeText(action)}</span>

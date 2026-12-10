@@ -103,8 +103,13 @@ for (const locale of Object.keys(locales)) {
     "https://physio-beckenboden-yoga.de/",
   ], `Direct reference links on ${service.path}`);
   assert.equal(tags(references, "h3").length, 3);
-  assert.doesNotMatch(serviceHtml, /class="service-image"|rail-screen\.webp/);
-  assert.equal(tags(references, "img").length, 0);
+  assert.doesNotMatch(serviceHtml, /class="service-image"/);
+  assert.deepEqual(tags(references, "img").map(({ src }) => src), [
+    "/assets/imgs/work/rail-screen.webp",
+    "/assets/imgs/work/transpara-desktop.webp",
+    "/assets/imgs/work/physio-screen.webp",
+  ], `Project screenshots on ${service.path}`);
+  assert.ok(tags(references, "img").every(({ alt, loading }) => alt && loading === "lazy"));
   for (const [index, id] of purchaseGuides.entries()) {
     const { path } = catalog.find((page) => page.id === id)[locale];
     const [, body] = contents(path).match(/<article\b[^>]*>([\s\S]*?)<\/article>/);
