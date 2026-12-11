@@ -3,12 +3,12 @@ import { escape, href, locales, logo, opposite } from '../seo/site.mjs';
 const sections = ['#projekte', '#schwerpunkte', '#ablauf', '#team', '#articles'];
 const copy = {
   de: {
-    links: ['Projekte', 'Leistungen', 'Ablauf', 'Team', 'Wissen'],
+    links: ['Projekte', 'Leistungen', 'Ablauf', 'Ueber uns', 'Wissen'],
     contact: 'Anfrage starten', navigation: 'Hauptnavigation', mobile: 'Mobile Navigation', menu: 'Menü',
     language: 'English', languageCode: 'EN',
   },
   en: {
-    links: ['Projects', 'Services', 'Process', 'Team', 'Articles'],
+    links: ['Projects', 'Services', 'Process', 'About us', 'Articles'],
     contact: 'Start an enquiry', navigation: 'Main navigation', mobile: 'Mobile navigation', menu: 'Menu',
     language: 'Deutsch', languageCode: 'DE',
   },

@@ -1,4 +1,5 @@
 import { articles } from './articles.mjs';
+import { about } from './about-content.mjs';
 import { services } from './services.mjs';
 
 function section(heading, text, items) {
@@ -97,4 +98,4 @@ const articleHub = {
   },
 };
 
-export const pages = [privacy, legal, articleHub, ...services, ...articles];
+export const pages = [privacy, legal, articleHub, about, ...services, ...articles];

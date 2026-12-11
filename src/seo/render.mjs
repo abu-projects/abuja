@@ -1,6 +1,7 @@
 import { renderContactDialog } from "../ui/contact.mjs";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { renderAbout } from "./about-layout.mjs";
 import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
@@ -165,7 +166,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   </div>`;
   const content = `<a class="skip" href="#main">${l.skip}</a>
     ${renderSiteHeader(locale, base, switchTarget)}
-    <main id="main" class="wrap seo-main${mainClass}">
+    ${page.type === "about" ? renderAbout(local, locale, base) : `<main id="main" class="wrap seo-main${mainClass}">
       ${isService ? renderService(page, locale, base, crumb, renderSection) : `${crumb}
       ${intro}
       ${isArticle ? `<div class="article-layout${articleAside ? " article-layout--related" : ""}">
@@ -180,7 +181,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ${children.length ? `<section aria-label="${l.allArticles}">${isArchive ? articleCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}
       ${isArticle ? "" : cta}
-    </main>
+    </main>`}
     ${renderFooter(locale, base)}
     ${renderContactDialog(locale, base, false, isService ? local.enquiryTopic ?? local.heading : undefined)}`;
   const type = ({

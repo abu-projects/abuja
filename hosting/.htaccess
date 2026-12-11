@@ -22,8 +22,6 @@ RewriteRule ^projekte/transpara(?:/?|/index\.(?:html|md))$ https://abuja.ch/#shu
 RewriteRule ^en/projects/transpara(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#shuttle [R=301,END,NE]
 RewriteRule ^projekte/physio-beckenboden-yoga(?:/?|/index\.(?:html|md))$ https://abuja.ch/#physio [R=301,END,NE]
 RewriteRule ^en/projects/physio-beckenboden-yoga(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#physio [R=301,END,NE]
-RewriteRule ^ueber-uns(?:/?|/index\.(?:html|md))$ https://abuja.ch/#team [R=301,END,NE]
-RewriteRule ^en/about(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#team [R=301,END,NE]
 RewriteRule ^kontakt(?:/?|/index\.(?:html|md))$ https://abuja.ch/#kontakt [R=301,END,NE]
 RewriteRule ^en/contact(?:/?|/index\.(?:html|md))$ https://abuja.ch/en.html#kontakt [R=301,END,NE]
 RewriteRule ^artikel(?:/?|/index\.(?:html|md))$ https://abuja.ch/wissen/ [R=301,END]

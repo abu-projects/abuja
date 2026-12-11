@@ -5,6 +5,8 @@ import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { renderHomeTeam } from "../ui/team.mjs";
+import { people } from "./about-content.mjs";
 import { serviceAssets } from "./service-layout.mjs";
 import { services } from "./services.mjs";
 import { pages } from "./content.mjs";
@@ -18,6 +20,7 @@ const byPath = new Map(routes);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
   "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
+  ...people.map(({ image }) => image),
   ...services.flatMap(serviceAssets),
   ...routes.flatMap(([, { page, locale }]) => {
     const local = page[locale];
@@ -71,6 +74,7 @@ export function seoSite() {
             return `<a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${escape(homepageLink ?? `${label} · ${heading}`)}" data-service-click="${service.id}">${escape(homepageLink ?? label)} ${solarIcon('alt-arrow-right')}</a>`;
           })
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
+          .replace("<!-- abuja:team -->", () => renderHomeTeam(locale, config.base))
           .replace("<!-- abuja:contact-form -->", () => renderContactForm(locale, config.base))
           .replace("<!-- abuja:contact-dialog -->", () => renderContactDialog(locale, config.base, true))
           .replace("<!-- marknate:toolkit -->", () => renderToolkit(locale))
