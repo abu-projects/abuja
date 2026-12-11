@@ -5,6 +5,7 @@ import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { serviceAssets } from "./service-layout.mjs";
 import { services } from "./services.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
@@ -17,8 +18,13 @@ const byPath = new Map(routes);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
   "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
-  ...routes.flatMap(([, { page, locale }]) => [page[locale].image, page[locale].shareImage?.path]
-    .filter(Boolean).map((path) => path.replace(/^\//, ""))),
+  ...services.flatMap(serviceAssets),
+  ...routes.flatMap(([, { page, locale }]) => {
+    const local = page[locale];
+    const references = local.sections?.flatMap(({ references }) => references ?? []) ?? [];
+    return [local.image, local.shareImage?.path, ...references.map(({ image }) => image)]
+      .filter(Boolean).map((path) => path.replace(/^\//, ""));
+  }),
 ]);
 const templateName = "seo-page.html";
 const robots = readFileSync(new URL("../../robots.txt", import.meta.url), "utf8");

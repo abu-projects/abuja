@@ -99,9 +99,22 @@ for (const locale of Object.keys(locales)) {
   const serviceLinks = tags(serviceHtml, "a");
   assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 2);
   assert.ok(serviceHtml.includes(`<option selected>${service.enquiryTopic}</option>`));
-  for (const fragment of ["rail", "shuttle", "physio"]) {
-    assert.ok(serviceLinks.some((tag) => tag.href === `${locales[locale].home}#${fragment}`), `Portfolio reference ${fragment} on ${service.path}`);
-  }
+  const [, references] = serviceHtml.match(/<section class="service-references">([\s\S]*?)<\/section>/);
+  assert.deepEqual(tags(references, "a").map((tag) => tag.href), [
+    "https://railcycles.ch/",
+    "https://marknate-ch.github.io/transpara/v3/",
+    "https://physio-beckenboden-yoga.de/",
+    "https://abu-projects.github.io/recz-search/",
+  ], `Direct reference links on ${service.path}`);
+  assert.equal(tags(references, "h3").length, 4);
+  assert.doesNotMatch(serviceHtml, /class="service-image"/);
+  assert.deepEqual(tags(references, "img").map(({ src }) => src), [
+    "/assets/imgs/work/rail-screen.webp",
+    "/assets/imgs/work/transpara-desktop.webp",
+    "/assets/imgs/work/physio-screen.webp",
+    "/assets/imgs/work/recz.webp",
+  ], `Project screenshots on ${service.path}`);
+  assert.ok(tags(references, "img").every(({ alt, loading }) => alt && loading === "lazy"));
   for (const [index, id] of purchaseGuides.entries()) {
     const { path } = catalog.find((page) => page.id === id)[locale];
     const [, body] = contents(path).match(/<article\b[^>]*>([\s\S]*?)<\/article>/);
