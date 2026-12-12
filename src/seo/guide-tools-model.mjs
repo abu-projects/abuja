@@ -41,8 +41,11 @@ export function calculateBudget(scenario, years, setup = '', monthly = '') {
 }
 
 export function formatCost([min, max], locale) {
-  const number = new Intl.NumberFormat(locale === 'de' ? 'de-CH' : 'en');
-  return 'CHF ' + number.format(min) + (min === max ? '' : '–' + number.format(max));
+  // ICU versions disagree on the Swiss thousands separator. Match the guides in every browser.
+  const number = new Intl.NumberFormat(locale === 'de' ? 'de-CH' : 'en', { useGrouping: true });
+  const format = value => number.formatToParts(value)
+    .map(part => locale === 'de' && part.type === 'group' ? '’' : part.value).join('');
+  return 'CHF ' + format(min) + (min === max ? '' : '–' + format(max));
 }
 
 // Use the same attribution on screen and in the opt-in export, even for mixed inputs.

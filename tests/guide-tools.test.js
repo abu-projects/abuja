@@ -14,6 +14,7 @@ test('Swiss reference budgets include a single build and all months of operation
   ]);
   assert.deepEqual(calculateBudget(guides.shop.scenarios[2], 3).total, [39400, 103200]);
   assert.equal(formatCost([4600, 9800], 'de'), 'CHF 4’600–9’800');
+  assert.equal(formatCost([1234567, 1234567], 'de'), 'CHF 1’234’567');
   assert.equal(formatCost([4600, 9800], 'en'), 'CHF 4,600–9,800');
 });
 
