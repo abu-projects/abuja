@@ -16,6 +16,8 @@ To start with, **order online and collect in the shop** may be simpler than offe
 
 If you offer delivery, decide how you'll pack orders, what you'll charge for shipping, how long it will take and how you'll handle returns. Check which payment methods make sense for your Swiss customers, such as card or TWINT. Before they order, show the total including shipping and when they can expect it to arrive. That's more important than packing the shop with features.
 
+Compare the [cost of building an online store](/en/insights/online-store-cost-switzerland/) with the sales you expect. For smaller orders, pay particular attention to [fees per payment](/en/insights/monthly-online-store-costs/).
+
 ## Invite your existing customers first
 
 Your first customers already know you. A QR code by the till, a note on the receipt or a link on your Google Business Profile might do more for you than a big advertising campaign at launch. Tell people exactly what they can do: **‘Order your favourite product online and collect it in the shop tomorrow.’**

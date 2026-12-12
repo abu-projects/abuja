@@ -27,7 +27,7 @@ const copy = {
 function ProcessArtwork() {
   return `<div class="process-art" aria-hidden="true">
     <svg class="process-orbit" viewBox="0 0 480 520" fill="none"><ellipse cx="240" cy="275" rx="205" ry="175" transform="rotate(-25 240 275)"/><circle cx="64" cy="356" r="5"/><circle cx="381" cy="113" r="5"/><circle cx="411" cy="339" r="5"/></svg>
-    <div class="process-laptop"><div class="process-screen"><img src="/assets/imgs/work/rail-screen.webp" width="1300" height="573" alt="" loading="lazy" /></div><img class="process-frame" src="/assets/imgs/devices/macbook-pro.webp" width="4256" height="2834" alt="" loading="lazy" /></div>
+    <div class="process-laptop"><div class="process-screen"><img src="/assets/imgs/work/rail-screen.webp" width="1300" height="573" alt="" loading="lazy" /></div><img class="process-frame" src="/assets/imgs/devices/macbook-pro-1280.webp" width="1280" height="853" alt="" loading="lazy" /></div>
     <span class="process-tile process-tile--conversation">${solarIcon('chat-round-line')}</span>
     <span class="process-tile process-tile--layers">${solarIcon('layers')}</span>
     <span class="process-tile process-tile--checklist">${solarIcon('checklist')}</span>

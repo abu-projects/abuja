@@ -6,7 +6,7 @@ The localized footer opens an accessible native preferences dialog. When analyti
 
 Basic Consent Mode applies a denied default for analytics and the three advertising signals before any GA4 or GTM script. Acceptance grants analytics storage only. Withdrawal stops application measurement, clears first-party GA4 cookies and disables the direct measurement ID. In GTM mode it refreshes the document after withdrawal to unload the container. Changes propagate across tabs through local storage. The site currently has one optional category because advertising and optional embedded media are inactive.
 
-WhatsApp and Calendly are outbound links and no Calendly script is included in the application entry point. Contact data remains in the visitor’s email client when drafting, or is passed to the same-origin PHP form only after deliberate submission when server mode is configured. Optional Google reCAPTCHA loads at valid submission time if enabled by the backend. The host and contact recipients may still process personal data independently of analytics.
+WhatsApp opens through a direct outbound link. Its icon is served locally. Contact data remains in the visitor’s email client when drafting, or is passed to the same-origin PHP form only after deliberate submission when server mode is configured. Optional Google reCAPTCHA loads at valid submission time if enabled by the backend. The host and contact recipients may still process personal data independently of analytics.
 
 ## Owner and legal review
 

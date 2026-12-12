@@ -4,7 +4,6 @@ export const origin = "https://abuja.ch";
 export const brand = "ABUJA Digitalstudio";
 export const logo = "assets/imgs/abuja-logo.svg";
 export const socialImage = "assets/imgs/abuja-share.png";
-export const booking = "https://calendly.com/janstanja1/30min";
 export const publicEmail = "info@abuja.ch";
 export const whatsapp = "https://wa.me/41788129500";
 export const locales = {
@@ -18,14 +17,14 @@ export const home = {
   de: {
     path: "/",
     heading: "Websites, Onlineshops und Apps für die Schweiz",
-    title: "ABUJA | Webdesign, Apps & Digitalagentur Schweiz",
-    description: "ABUJA entwickelt Websites, Onlineshops und Apps für KMU in der ganzen Schweiz. Strategie, UX/UI-Design und Entwicklung aus einer Hand.",
+    title: "ABUJA · Webentwicklung, Shops & Apps aus Zug",
+    description: "Webdesign und Entwicklung aus Steinhausen bei Zug für Schweizer KMU. Teste unseren anpassbaren Onlineshop oder plane eine individuelle Web-App.",
   },
   en: {
     path: "/en.html",
     heading: "Websites, online stores and apps for Switzerland",
-    title: "ABUJA | Web Design & Digital Agency Switzerland",
-    description: "ABUJA creates websites, online stores and mobile apps for Swiss businesses. Digital strategy, UX/UI design and development from one team.",
+    title: "ABUJA · Web development, stores & apps in Zug",
+    description: "Web design and development from Steinhausen, Zug for Swiss SMEs. Try our configurable online store or plan a custom website, portal or mobile app.",
   },
 };
 

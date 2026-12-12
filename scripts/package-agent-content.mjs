@@ -29,10 +29,12 @@ function renderPage(page, locale, pages) {
       : link(text.html, local.path),
   ];
 
+  if (page.author) parts.push(page.author + (page.dateModified ? ' · ' + page.dateModified : ''));
   if (local.externalUrl) parts.push(link(local.externalLabel, local.externalUrl));
   if (local.bodyMarkdown) parts.push(local.bodyMarkdown);
-  for (const section of local.sections) {
+  for (const section of [...local.sections, ...(local.landing?.guides ? [local.landing.guides] : [])]) {
     parts.push(`## ${section.heading}`, section.text);
+    if (section.id && section.label) parts.push(link(section.label, getPage(section.id)[locale].path));
     for (const { name, url, text: summary } of section.references ?? []) {
       parts.push(`### ${name}`, summary, link(name, url));
     }
@@ -48,8 +50,8 @@ function renderPage(page, locale, pages) {
   if (related.length) {
     parts.push(`## ${text.related}`, related.map((entry) => `- ${link(entry[locale].heading, markdownPath(entry[locale].path))}`).join('\n'));
   }
-  if (page.type === "article") parts.push(
-    link(locale === "de" ? "Erzähl uns von deinem Projekt" : "Tell us about your project", home[locale].path + "#kontakt"),
+  parts.push(
+    link(locale === "de" ? "Anfrage starten" : "Start an enquiry", home[locale].path + "#kontakt"),
     link(locale === "de" ? "Tanja auf WhatsApp schreiben" : "Message Tanja on WhatsApp", whatsapp),
   );
   return `${parts.filter(Boolean).join('\n\n')}\n`;

@@ -10,7 +10,7 @@ Disable the GA4 stream’s Enhanced Measurement features before enabling the web
 
 ## Event contract
 
-All permitted events carry the canonical page URL, a sanitized referrer, `page_language` and `page_type`. The provider receives no query strings, URL fragments, raw form values, emails, phone numbers, messages, coordinates, or booking payloads. Known search-engine referrers retain only their origin so GA4 can attribute organic visits. Other external referrers are suppressed by the application, which may reduce referral attribution. Establish reviewed campaign tagging separately if needed.
+All permitted events carry the canonical page URL, a sanitized referrer, `page_language` and `page_type`. The provider receives no query strings, URL fragments, raw form values, emails, phone numbers, messages or coordinates. Known search-engine referrers retain only their origin so GA4 can attribute organic visits. Other external referrers are suppressed by the application, which may reduce referral attribution. Establish reviewed campaign tagging separately if needed.
 
 | Event | Trigger and additional fields |
 | --- | --- |
@@ -23,26 +23,27 @@ All permitted events carry the canonical page URL, a sanitized referrer, `page_l
 | `quote_click` | A visitor opens the quote enquiry dialog from a service CTA, `cta_location` |
 | `contact_form_error` | Validation, unavailability or delivery error, `form_id`, `error_type` |
 | `generate_lead` | Server confirms a real inquiry was accepted for mail delivery, `form_id` |
-| `consultation_click` | Tagged consultation action or Calendly link, `cta_location` |
-| `booking_click` | Calendly link, `cta_location` |
-| `appointment_booked` | Pending verified Calendly confirmation integration |
-| `whatsapp_click` | WhatsApp contact link, `contact_method` |
+| `whatsapp_click` | Click on a link to `wa.me` or `api.whatsapp.com`, with `contact_method` set to `whatsapp` |
 | `phone_click` | Telephone link, `contact_method` |
 | `email_click` | Email contact link or opening the form’s email draft, `contact_method` |
 | `language_switch` | Crawlable language link, `target_language` |
 | `external_link_click` | Other external HTTP(S) link, `destination_domain` |
 | `faq_open` | User opens a visible FAQ, `faq_number` |
 | `scroll_depth` | First reach of 25%, 50%, 75%, or 90% of a scrollable document, `scroll_percentage` |
+| `website_calculator_use` | First consented edit to the website calculator on a page. No field data or results. |
+| `shop_calculator_use` | First consented edit to the shop calculator on a page. No field data or results. |
+| `project_brief_use` | First consented edit to the brief on a page. No draft text. |
+| `relaunch_checklist_use` | First consented checkbox change on a page. No step numbers or progress. |
 | `file_download` | Explicit download link or recognized public document extension |
 | `consent_update` | Consent state is applied locally and to Google Consent Mode. It is excluded from GA4 reporting. |
 
-Use `generate_lead` as the primary GA4 key event when deployment verifies genuine server-delivered inquiries. An email draft, WhatsApp interaction and booking click are engagement only. Configure `appointment_booked` as a key event only after a verified Calendly integration emits a unique booking confirmation. Verify delivery at the intended inbox before enabling the server form. The existing public form’s email-draft mode cannot produce a confirmed lead. Use only `generate_lead` for historical comparisons with dates when `contact_form_submit` also fired.
+Use `generate_lead` as the primary GA4 key event when deployment verifies genuine server-delivered inquiries. Count email drafts and WhatsApp clicks as engagement only. A WhatsApp click cannot establish whether the visitor sent a message. Verify delivery at the intended inbox before enabling the server form. The existing public form’s email-draft mode cannot produce a confirmed lead. Use only `generate_lead` for historical comparisons with dates when `contact_form_submit` also fired.
 
 Register event-scoped custom dimensions for the analysis you need, beginning with `page_language`, `page_type`, `service_name`, `project_name`, `contact_method`, `cta_location`, `target_language`, and `error_type`. The number of consented leads in GA4 will differ from the count received by the business.
 
 ## Acceptance checks
 
-Validate German and English in Tag Assistant using a separate stream or a controlled debug session. With fresh storage and with Essential only selected, verify no Google tag loads or sends data. Grant consent and confirm one `page_view`. Navigate to a service and case study, open the footer preferences and revoke, and confirm later actions produce no collection requests. Repeat with ad blocking enabled and inspect payloads for tested, controlled query strings and form values. Use an authorized form-only test to confirm live delivery and verify the success event only on a real non-test backend acknowledgement. Separately test a validation failure, an outbound Calendly click, and an email draft.
+Validate German and English in Tag Assistant using a separate stream or a controlled debug session. With fresh storage and with Essential only selected, verify no Google tag loads or sends data. Grant consent and confirm one `page_view`. Navigate to a service and case study, open the footer preferences and revoke, and confirm later actions produce no collection requests. Repeat with ad blocking enabled and inspect payloads for tested, controlled query strings and form values. Use an authorized form-only test to confirm live delivery and verify the success event only on a real non-test backend acknowledgement. Separately test a validation failure and an email draft. With consent, verify that a WhatsApp link click sends one `whatsapp_click` and no `external_link_click` or `generate_lead`. Check that the payload omits the destination phone number and any message text.
 
 Local verification covered both destination modes in isolated headless Chrome with intercepted Google and PHP requests. The browser exercised opt-in, persistence and withdrawal, one initial page view, test and failed inquiries, a successful production-like POST, a booking click, redaction and the staging guard. This confirms the application behavior at the provider boundary. Validate actual GA4 receipt and attribution after an account and stream are configured.
 

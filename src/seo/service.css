@@ -7,6 +7,8 @@
   --service-card: var(--pale);
   --service-divider: #d7dcd1;
   width: min(88%, 80rem);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(2.75rem, 6vw, 5rem);
   gap: clamp(2.75rem, 5vw, 4.75rem);
 }
@@ -16,6 +18,7 @@
   font-weight: 700;
   -webkit-text-stroke: 0;
   text-wrap: balance;
+  hyphens: auto;
 }
 
 .seo-main--service h1 {
@@ -84,21 +87,10 @@
 }
 
 .service-actions .pill {
-  min-height: 2.75rem;
-  border: 1px solid transparent;
+  min-height: 3.2rem;
   border-radius: .45rem;
   padding: .7rem 1rem;
   text-align: center;
-}
-
-.service-actions .service-secondary {
-  border-color: currentColor;
-  background: transparent;
-  color: var(--forest);
-}
-
-.service-actions .service-secondary:hover {
-  background: var(--service-card);
 }
 
 .service-figure {
@@ -236,6 +228,7 @@
 }
 
 .service-projects {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   margin-block-start: 1.25rem;
 }
 
@@ -321,6 +314,7 @@
   gap: 1rem;
   min-height: 3rem;
   padding-block: .65rem;
+  cursor: pointer;
   font-weight: 600;
   list-style: none;
 }
@@ -368,7 +362,7 @@
   color: inherit;
 }
 
-.service-enquiry .service-secondary:hover {
+.service-enquiry .seo-whatsapp:hover {
   background: var(--pale);
 }
 
@@ -376,14 +370,22 @@
   outline-color: var(--forest);
 }
 
-@media (max-width: 760px) {
-  .service-hero,
-  .service-project {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.service-text-section .seo-section-links li + li {
+  margin-block-start: .45rem;
+}
 
-  .service-grid {
-    grid-template-columns: minmax(0, 1fr);
+.service-intro .service-project-link {
+  margin-block-start: .65rem;
+}
+
+.seo-main--service :is(summary, a:not(.pill)):focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  .service-benefits > li {
+    flex-direction: column;
   }
 
   .service-steps {
@@ -391,6 +393,24 @@
   }
 
   .service-steps li:nth-child(even)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .service-hero,
+  .service-project,
+  .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .service-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-steps li::after {
     display: none;
   }
 }

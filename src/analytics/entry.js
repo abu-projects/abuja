@@ -1,14 +1,14 @@
 import './consent.css';
 import { mountConsent } from './consent.js';
-import { eventParameters, pageContext, resolveConfig } from './core.js';
+import { eventParameters, observeGuideUsage, pageContext, resolveConfig } from './core.js';
 import { createTransport } from './transport.js';
 
-const serviceCards = ['branding-marketing', 'web-design', 'ecommerce', 'app-development', 'ux-ui-design'];
+const serviceCards = [...document.querySelectorAll('[data-service] [data-service-click]')].map(link => link.dataset.serviceClick);
 const projectStories = { rail: 'rail-cycles', physio: 'physio-beckenboden-yoga', shuttle: 'transpara' };
 const visibilityThresholds = [25, 50, 75, 90];
 
 function identifyClick(target, send) {
-  const item = target.closest('a[href], [data-service-index], [data-service-click], [data-portfolio-click], [data-consultation]');
+  const item = target.closest('a[href], [data-service-index], [data-service-click], [data-portfolio-click]');
   if (!item) return;
 
   const { serviceClick, serviceIndex, portfolioClick, languageSwitch } = item.dataset;
@@ -24,18 +24,12 @@ function identifyClick(target, send) {
 
   const location = item.closest('footer') ? 'footer' : item.closest('header') ? 'header' : 'content';
   if (item.hasAttribute('data-quote')) send('quote_click', { cta_location: location });
-  const consultation = item.hasAttribute('data-consultation');
-  if (consultation) send('consultation_click', { cta_location: location });
   if (!item.matches('a[href]')) return;
   const url = new URL(item.href, document.baseURI);
   if (url.protocol === 'mailto:') return send('email_click', { contact_method: 'email' });
   if (url.protocol === 'tel:') return send('phone_click', { contact_method: 'phone' });
   if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') {
     return send('whatsapp_click', { contact_method: 'whatsapp' });
-  }
-  if (url.hostname === 'calendly.com') {
-    if (!consultation) send('consultation_click', { cta_location: location });
-    return send('booking_click', { cta_location: location });
   }
   if (!['https:', 'http:'].includes(url.protocol)) return;
   if (item.hasAttribute('download') || /\.(pdf|docx?|xlsx?|zip)$/i.test(url.pathname)) return send('file_download');
@@ -78,6 +72,8 @@ mountConsent({
 });
 
 if (transport) {
+  observeGuideUsage(document, () => active, send);
+
   for (const type of ['click', 'auxclick']) {
     document.addEventListener(type, (event) => {
       if (active && event.target instanceof Element && event.button < 2) identifyClick(event.target, send);

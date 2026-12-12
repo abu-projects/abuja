@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { eventParameters, pageContext, parseConsent, resolveConfig } from '../src/analytics/core.js';
+import { eventParameters, observeGuideUsage, pageContext, parseConsent, resolveConfig } from '../src/analytics/core.js';
 
 const origin = 'https://abuja.ch';
 const home = new URL('/', origin);
@@ -69,4 +69,34 @@ test('event payloads accept only documented, constrained parameters', () => {
     destination_domain: 'https://example.test/path?secret=private',
   }), {});
   assert.equal(eventParameters('appointment_booked'), undefined);
+});
+
+test('guide engagement records only the first consented edit per tool with no input data', () => {
+  const nodes = new Map();
+  const root = {
+    querySelectorAll(selector) {
+      const elements = [new EventTarget(), new EventTarget()];
+      nodes.set(selector, elements);
+      return elements;
+    },
+  };
+  const calls = [];
+  let allowed = false;
+  observeGuideUsage(root, () => allowed, (...args) => calls.push(args));
+  const edit = node => node.dispatchEvent(new Event('input'));
+  for (const [first] of nodes.values()) edit(first);
+  assert.deepEqual(calls, []);
+  allowed = true;
+  for (const group of nodes.values()) {
+    for (const element of group) {
+      edit(element);
+      edit(element);
+    }
+  }
+  assert.deepEqual(calls, [
+    ['website_calculator_use'], ['shop_calculator_use'], ['project_brief_use'], ['relaunch_checklist_use'],
+  ]);
+  for (const [name] of calls) {
+    assert.deepEqual(eventParameters(name, { message: 'private', amount: 5000, done: 3, email: 'person@example.test' }), {});
+  }
 });

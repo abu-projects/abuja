@@ -16,6 +16,8 @@ Für den Anfang kann **Online bestellen und im Laden abholen** einfacher sein al
 
 Wenn du versendest, kläre Verpackung, Versandkosten, Lieferzeiten und Rückgaben. Prüfe, welche Zahlungsmittel zu deiner Schweizer Kundschaft passen, zum Beispiel Karte oder TWINT. Zeig vor dem Bestellen, was der Einkauf inklusive Versand kostet und wann er voraussichtlich ankommt. Das ist wichtiger als ein Shop mit möglichst vielen Funktionen.
 
+Vergleiche die [Kosten für den Aufbau eines Onlineshops](/wissen/onlineshop-kosten-schweiz/) mit deinen erwarteten Verkäufen. Für kleine Bestellungen lohnt sich besonders ein Blick auf die [Gebühren pro Zahlung](/wissen/onlineshop-monatliche-kosten/).
+
 ## Bring deine bestehenden Kundinnen und Kunden zuerst in den Shop
 
 Deine erste Zielgruppe kennt dich schon. Ein QR-Code neben der Kasse, ein Hinweis auf der Quittung oder ein Link im Google-Unternehmensprofil kann mehr bringen als ein aufwendiger Start mit Werbung. Mach den Nutzen konkret: **«Dein Lieblingsprodukt online bestellen und morgen im Laden abholen.»**

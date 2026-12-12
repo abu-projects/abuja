@@ -18,7 +18,7 @@ export function renderTeamCards(locale, base, detailed = false) {
         <span class="person-role">${solarIcon(person.icon, "editorial-icon")}${escape(role)}</span>
         <${heading} id="person-${person.id}">${escape(person.name)}</${heading}>
         <p>${escape(detailed ? bio : summary)}</p>
-        <a class="person-link" href="${escape(person.linkedin)}" aria-label="LinkedIn · ${escape(person.name)}"><span class="linkedin-mark" aria-hidden="true">in</span>LinkedIn · ${escape(detailed && person.id === "abu" ? person.name : person.shortName)}</a>
+        <a class="person-link" href="${escape(person.linkedin)}"><span class="linkedin-mark" aria-hidden="true"></span>LinkedIn · ${escape(detailed && person.id === "abu" ? person.name : person.shortName)}</a>
       </div>
     </article>`;
   }).join("")}</div>`;

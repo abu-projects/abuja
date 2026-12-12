@@ -1,31 +1,34 @@
+import { orderExample, shopVisual } from "../ui/shop-preview.mjs";
+import { contactActions } from "../ui/contact-actions.mjs";
 import { renderContactDialog } from "../ui/contact.mjs";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { renderGuideTools } from "./guide-tools.mjs";
 import { renderAbout } from "./about-layout.mjs";
 import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
 import { renderService } from "./service-layout.mjs";
-import { ancestors, catalog, escape, getPage, home, href, locales, opposite, booking, whatsapp } from "./site.mjs";
+import { ancestors, catalog, escape, getPage, home, href, locales, opposite } from "./site.mjs";
 
 const labels = {
   de: {
     home: "Startseite", services: "Leistungen", projects: "Projekte", about: "Über uns", contact: "Kontakt",
     articles: "Wissen", allArticles: "Alle Artikel ansehen", read: "Artikel lesen",
-    articlesIntro: "Praxisnahe Artikel rund um Websites, digitale Strategien und Online-Kommunikation für Schweizer KMU.", articleContact: "Erzähl uns von deinem Projekt", legal: "Impressum", privacy: "Datenschutz", skip: "Zum Inhalt",
+    articlesIntro: "Praxisnahe Artikel rund um Websites, digitale Strategien und Online-Kommunikation für Schweizer KMU.", articleContact: "Anfrage starten", legal: "Impressum", privacy: "Datenschutz", skip: "Zum Inhalt",
     breadcrumbs: "Brotkrümelnavigation", related: "Passende Leistungen und Projekte", questions: "Häufige Fragen",
-    ask: "Projekt anfragen", book: "Erstgespräch buchen", children: "Übersicht", by: "Von",
+    ask: "Projekt anfragen", children: "Übersicht", by: "Von",
     missing: "Seite nicht gefunden", missingCopy: "Diese Adresse führt zu keiner Seite. Unsere Leistungen und Projekte findest du über die Startseite.",
-    relatedArticles: "Das könnte dich auch interessieren", whatsapp: "Tanja auf WhatsApp schreiben",
+    relatedArticles: "Das könnte dich auch interessieren",
   },
   en: {
     home: "Home", services: "Services", projects: "Projects", about: "About", contact: "Contact",
     articles: "Articles", allArticles: "View all articles", read: "Read article",
-    articlesIntro: "Practical articles on websites, digital strategy and online communication for Swiss SMEs.", articleContact: "Tell us about your project", legal: "Legal notice", privacy: "Privacy", skip: "Skip to content",
+    articlesIntro: "Practical articles on websites, digital strategy and online communication for Swiss SMEs.", articleContact: "Start an enquiry", legal: "Legal notice", privacy: "Privacy", skip: "Skip to content",
     breadcrumbs: "Breadcrumb", related: "Related services and projects", questions: "Frequently asked questions",
-    ask: "Discuss your project", book: "Book an initial consultation", children: "Explore", by: "By",
+    ask: "Discuss your project", children: "Explore", by: "By",
     missing: "Page not found", missingCopy: "This address does not lead to a page. You can find our services and projects from the homepage.",
-    relatedArticles: "You might also like", whatsapp: "Message Tanja on WhatsApp",
+    relatedArticles: "You might also like",
   },
 };
 
@@ -90,6 +93,23 @@ export function renderRecentArticles(locale, base) {
   </section>`;
 }
 
+function archiveCards(entries, locale, base) {
+  const de = locale === "de";
+  const groups = [
+    ["stores", de ? "Onlineshops" : "Online stores"],
+    ["software", de ? "Apps und Software" : "Apps and software"],
+    ["websites", de ? "Websites und Relaunch" : "Websites and relaunches"],
+  ];
+  const groupOf = ({ topics }) => topics.includes("ecommerce") ? "stores"
+    : topics.includes("apps") || topics.includes("software-budget") ? "software" : "websites";
+  return `<nav class="guide-index" aria-label="${de ? "Themen" : "Topics"}">
+    ${groups.map(([id, name]) => link("#" + id, name, base)).join("")}
+    </nav>${groups.map(([id, name]) =>
+      `<section class="guide-group" aria-labelledby="${id}"><h2 id="${id}">${name}</h2>
+        ${articleCards(entries.filter(entry => groupOf(entry) === id), locale, base)}</section>`
+    ).join("")}`;
+}
+
 function relatedArticles(page, locale, base) {
   const related = publishedArticles
     .filter((entry) => entry[locale] && entry !== page
@@ -128,7 +148,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ? `<li aria-current="page">${separator}<span>${escapeText(local.heading)}</span></li>`
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
-  const sectionLink = ({ href: target, label }) => link(target, label, base, target === booking ? " data-consultation" : "");
+  const sectionLink = ({ href: target, label }) => link(target, label, base);
   const renderSection = ({ heading, text, items, links, followUp, references }) => `<section${references ? ' class="service-references"' : isService ? ' class="service-text-section"' : ""}>
     <h2>${escapeText(heading)}</h2>
     ${text ? `<p>${escapeText(text)}</p>` : ""}
@@ -147,38 +167,46 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const faqs = local.faqs?.length ? `<section><h2>${l.questions}</h2>${local.faqs.map(({ question, answer }) =>
     `<details data-faq><summary>${escapeText(question)}</summary><p>${escapeText(answer)}</p></details>`,
   ).join("")}</section>` : "";
-  const image = !isService && local.image ? renderImage(local, base, isArticle ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
-  const contact = locales[locale].home + "#contact-form";
+  const image = page.id === "weshop" ? shopVisual(locale, base)
+    : !isService && local.image ? renderImage(local, base, isArticle ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections.join("");
+  const tools = isArticle ? renderGuideTools(page, locale, base) : "";
   const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
-    : ["legal", "privacy", "articles", "service"].includes(page.type) ? ""
-      : page.type === "article" ? `<div class="seo-actions">${link(contact, l.articleContact, base, ' class="pill" data-contact')}<a href="${whatsapp}" class="pill seo-whatsapp">${solarIcon('chat-round-call')}${l.whatsapp}</a></div>`
-      : `<div class="seo-actions">${link(contact, l.ask, base, ' class="pill" data-contact')}${link(booking, l.book, base, " data-consultation")}</div>`;
+    : ["legal", "privacy", "service"].includes(page.type) ? ""
+    : contactActions(locale, base, isArticle ? l.articleContact : l.ask);
   const switchTarget = missing ? locales[other].home : page[other]?.path;
   const articleAside = isArticle ? relatedArticles(page, locale, base) : "";
-  const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : isService ? " seo-main--service" : "";
+  const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : isService ? " seo-main--service" : ["project", "service-hub"].includes(page.type) ? " seo-main--work" : "";
   const articleClasses = local.bodyMarkdown ? "seo-copy seo-editorial" : "seo-copy";
+  const updated = isArticle && page.dateModified
+    ? ` · ${locale === "de" ? "Aktualisiert" : "Updated"} <time datetime="${page.dateModified}">${new Intl.DateTimeFormat(locale === "de" ? "de-CH" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(page.dateModified))}</time>`
+    : "";
+  const calculatorLink = tools && page.id !== "website-relaunch"
+    ? link("#cost-calculator", locale === "de" ? "Mit Schweizer Richtwerten rechnen" : "Estimate costs using Swiss market rates", base)
+    : "";
   const intro = `<div class="seo-intro"><h1 id="article-title">${escapeText(local.heading)}</h1><p class="lead">${escapeText(local.intro)}</p>
     ${local.address ? `<address class="seo-address">${local.address.map(escapeText).join("<br />")}</address>` : ""}
-    ${page.author ? `<p>${l.by} ${escapeText(page.author)}</p>` : ""}
-    ${isArticle ? "" : image}
+    ${page.author ? `<p>${l.by} ${link(getPage("about")[locale].path, page.author, base)}${updated}</p>` : ""}
+    ${calculatorLink}
+    ${isArticle || page.type === "project" ? "" : image}
     ${local.externalUrl ? `<p>${link(local.externalUrl, local.externalLabel, base, ` data-portfolio-click="${page.id}"`)}</p>` : ""}
   </div>`;
   const content = `<a class="skip" href="#main">${l.skip}</a>
     ${renderSiteHeader(locale, base, switchTarget)}
     ${page.type === "about" ? renderAbout(local, locale, base) : `<main id="main" class="wrap seo-main${mainClass}">
       ${isService ? renderService(page, locale, base, crumb, renderSection) : `${crumb}
-      ${intro}
+      ${page.type === "project" ? `<div class="work-intro">${intro}${image}</div>` : intro}
       ${isArticle ? `<div class="article-layout${articleAside ? " article-layout--related" : ""}">
         <div class="article-content">
           ${image}
-          <article class="${articleClasses}" aria-labelledby="article-title">${articleBody}${faqs}</article>
+          <article class="${articleClasses}" aria-labelledby="article-title">${page.id === "website-relaunch" ? tools + articleBody : articleBody + tools}${faqs}</article>
           ${cta}
         </div>
         ${articleAside}
       </div>` : `<div class="seo-copy">${sections.join("")}${faqs}</div>`}`}
+      ${page.id === "weshop" ? orderExample(locale) : ""}
       ${page.type === "privacy" ? '<div data-cookie-settings></div>' : ""}
-      ${children.length ? `<section aria-label="${l.allArticles}">${isArchive ? articleCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
+      ${children.length ? `<section aria-label="${isArchive ? l.allArticles : l.children}">${isArchive ? archiveCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}
       ${isArticle ? "" : cta}
     </main>`}

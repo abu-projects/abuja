@@ -30,9 +30,11 @@ Wenn du dieselbe Freiheit auch in einer eigenen mobilen App willst, entwickeln w
 
 So kann jemand im Web bestellen und die Lieferung später in der App verfolgen. Bestellt die Person in der App erneut, erscheint der Auftrag auch im Webkonto. Eine App lohnt sich besonders für regelmässige Bestellungen, Lieferverfolgung oder Treuepunkte. Bei seltenen Einkäufen ist eine gute mobile Website oft der sinnvollere erste Schritt.
 
+Ob sich ein [Onlineshop mit App](/wissen/onlineshop-mit-app/) lohnt, kannst du an einer regelmässigen Nachbestellung prüfen. Vergleiche dafür auch die [monatlichen Shop-Kosten](/wissen/onlineshop-monatliche-kosten/).
+
 ## Beispiele aus unserer Arbeit
 
-**House of R-Martin** zeigt, wie ein individueller Mode-Onlineshop aussehen kann. **Ageba Press** ist ein Beispiel für einen Shop mit arabischer Benutzerführung, bei dem auch der Bestellablauf zur Zielgruppe passen muss. Beide findest du im [Portfolio von Abu Designs](https://abudesigns.com/#portfolio). Das sind Beispiele für unterschiedliche Anforderungen, kein Grund, für jeden Shop dieselbe Technik zu wählen.
+[House of R-Martin](/praxis/mode-shop/) zeigt, wie ein individueller Mode-Onlineshop aussehen kann. [Ageba Press](/praxis/naturprodukte/) ist ein Beispiel für einen Shop mit arabischer Benutzerführung, bei dem auch der Bestellablauf zur Zielgruppe passen muss. Beide findest du im [Portfolio von Abu Designs](https://abudesigns.com/#portfolio). Das sind Beispiele für unterschiedliche Anforderungen, kein Grund, für jeden Shop dieselbe Technik zu wählen.
 
 ## Was passt zu deiner nächsten Phase?
 

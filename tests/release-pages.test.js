@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { catalog, pageLocales, getPage, locales } from '../src/seo/site.mjs';
+import { seoSite } from '../src/seo/vite.mjs';
+import { renderPage } from '../src/seo/render.mjs';
+
+const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
+
+test('all service and project references work in production and under the preview prefix', () => {
+  for (const base of ['/', '/tanja/']) {
+    for (const page of catalog.filter(p => ['service', 'project', 'service-hub'].includes(p.type))) {
+      for (const locale of Object.keys(locales)) {
+        const output = renderPage(template, page, locale, base, base !== '/');
+        const main = output.match(/<main\b[\s\S]+?<\/main>/)[0];
+        assert.doesNotMatch(main, /undefined|\[object Object\]/);
+        const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+        assert.equal(ids.length, new Set(ids).size, page.id);
+        for (const [,path] of main.matchAll(/href="(\/[^"#?]*)/g)) {
+          assert.ok(catalog.some(p => p[locale] && base + p[locale].path.slice(1) === path), page.id + ' → ' + path);
+        }
+        if (page.type === 'service') {
+          assert.ok(ids.includes('project-brief'));
+          assert.ok(!ids.includes('cost-calculator'));
+          assert.ok(!ids.includes('include-cost'));
+          const demo = page[locale].landing.demo;
+          if (demo) assert.ok(main.includes('href="' + getPage(demo.id)[locale].externalUrl + '"'));
+        }
+      }
+    }
+  }
+});
+
+test('articles have a matching visible revision and structured author, working archive and calculator anchors', () => {
+  for (const locale of Object.keys(locales)) {
+    const archive = renderPage(template, getPage('articles'), locale);
+    for (const article of catalog.filter(p => p.type === 'article' && pageLocales(p).includes(locale))) {
+      const output = renderPage(template, article, locale);
+      const data = JSON.parse(output.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+      const entity = data['@graph'].find(node => node['@type'] === 'Article');
+      assert.ok(entity.author['@id'].endsWith('#organization'));
+      assert.equal(entity.dateModified, article.dateModified);
+      if (article.dateModified) assert.ok(output.includes('<time datetime="' + article.dateModified + '">'));
+      assert.equal(archive.split('href="' + article[locale].path + '"').length, 2);
+      if (['website-cost','online-store-cost'].includes(article.id)) {
+        assert.match(output, /href="#cost-calculator"/);
+        assert.match(output, /id="cost-calculator"/);
+      }
+    }
+  }
+});
+
+test('homepage calculator links stay inside the correct language and deployment path', () => {
+  for (const base of ['/', '/tanja/']) {
+    const plugin = seoSite();
+    plugin.configResolved({ command: 'build', mode: 'production', base });
+    for (const [locale, file] of [['de', 'index.html'], ['en', 'en.html']]) {
+      const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+      const output = plugin.transformIndexHtml.handler(source, { filename: '/' + file });
+      assert.doesNotMatch(output, /shirt-size|data-sell|data-stock-controls/);
+      assert.match(output, /class="shop-illustration"/);
+      const shop = renderPage(template, getPage('weshop'), locale, base, base !== '/');
+      assert.ok(shop.includes('src="' + base + 'assets/imgs/work/weshop-menu.webp"'));
+      assert.ok(output.includes('href="' + getPage('weshop')[locale].externalUrl + '"'));
+      const links = [...output.matchAll(/href="([^"]+#cost-calculator)"/g)].map(match => match[1]);
+      assert.deepEqual(links, ['website-cost', 'online-store-cost'].map(id =>
+        base + getPage(id)[locale].path.slice(1) + '#cost-calculator'));
+    }
+  }
+});
+
+test('the header and enquiry sections use the WhatsApp logo and Tanja’s direct link in both builds', () => {
+  for (const base of ['/', '/tanja/']) {
+    const plugin = seoSite();
+    plugin.configResolved({ command: 'build', mode: 'production', base });
+    for (const page of catalog) {
+      for (const locale of pageLocales(page)) {
+        const file = locale === 'de' ? 'index.html' : 'en.html';
+        const html = page.type === 'home'
+          ? plugin.transformIndexHtml.handler(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), { filename: '/' + file })
+          : renderPage(template, page, locale, base, base !== '/');
+        const name = page[locale].path;
+        assert.doesNotMatch(html, /calendly|data-consultation|chat-round-call|Gespräch buchen|Book a call/i, name);
+        const contacts = [...html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+        const count = ['legal', 'privacy'].includes(page.type) ? 1 : ['service', 'home'].includes(page.type) ? 3 : 2;
+        assert.equal(contacts.length, count, name);
+        for (const [, number, content] of contacts) {
+          assert.equal(number, '41788129500');
+          assert.ok(content.includes('src="' + base + 'assets/imgs/whatsapp.svg"'), name);
+        }
+        if (page.type === 'article') {
+          assert.match(html, /<\/article>\s*<div class="seo-actions">\s*<a [^>]+data-contact[^>]*>[^<]+<\/a>\s*<a [^>]+href="https:\/\/wa\.me\//, name);
+        }
+      }
+    }
+  }
+});

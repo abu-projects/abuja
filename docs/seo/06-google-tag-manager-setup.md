@@ -10,7 +10,7 @@ GTM is optional. Use a single web container and configure one GA4 destination. L
 6. Save the GTM container version and record its own verification and rollback plan. Publish after authorization. To disable distribution, switch off site analytics and rebuild. If temporarily rolling back a container, retain the consent gating and omit GA4 auto page views.
 
 ```text
-^abuja_(page_view|service_view|service_click|case_study_view|portfolio_click|contact_form_start|quote_click|contact_form_error|generate_lead|consultation_click|booking_click|whatsapp_click|phone_click|email_click|language_switch|external_link_click|faq_open|scroll_depth|file_download)$
+^abuja_(page_view|service_view|service_click|case_study_view|portfolio_click|contact_form_start|quote_click|contact_form_error|generate_lead|whatsapp_click|phone_click|email_click|language_switch|external_link_click|faq_open|scroll_depth|website_calculator_use|shop_calculator_use|project_brief_use|relaunch_checklist_use|file_download)$
 ```
 
 Keep Google Ads, Microsoft Advertising, LinkedIn, Meta, and other marketing tags inactive. These require a reviewed consent category, permitted data mapping and a separate owner decision. Test with all non-analytics Google Consent Mode fields denied. [Google consent mode implementation](https://developers.google.com/tag-platform/security/guides/consent) · [Tag platform privacy controls](https://developers.google.com/tag-platform/security/guides/privacy)

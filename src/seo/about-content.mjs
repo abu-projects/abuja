@@ -8,12 +8,12 @@ export const people = [
     de: {
       role: "Strategie & Kommunikation",
       summary: "Tanja klärt die Botschaft mit dir und begleitet dein Projekt bis zum Launch.",
-      bio: "Tanja ist deine erste Ansprechpartnerin. Mit dir schärft sie die Positionierung, ordnet die Inhalte und hält fest, was dein Projekt zum Start wirklich braucht.",
+      bio: "Tanja Jans ist deine Ansprechpartnerin in Steinhausen. Mit ihr klärst du, wen du erreichen möchtest, welche Inhalte du brauchst und was die Offerte abdecken soll.",
     },
     en: {
       role: "Strategy & communication",
       summary: "Tanja helps you clarify your message and guides your project through to launch.",
-      bio: "Tanja is your first point of contact. She works with you to sharpen your positioning, organise your content and agree what your project needs for launch.",
+      bio: "Tanja Jans is your contact in Steinhausen. She works with you to identify your audience, organise your content and agree what the quote should cover.",
     },
   },
   {
@@ -23,12 +23,12 @@ export const people = [
     de: {
       role: "UX/UI & Entwicklung",
       summary: "Abu gestaltet klare Nutzerwege und entwickelt Websites, Onlineshops und Apps.",
-      bio: "Abu übersetzt Anforderungen in klare Nutzerwege, klickbare Entwürfe und funktionierende Oberflächen. Er übernimmt die technische Umsetzung und zeigt dir bei der Übergabe, wie du Inhalte selbst pflegst.",
+      bio: "Abu gestaltet und entwickelt deine Website, deinen Shop oder deine App. Mit ihm probierst du etwa eine Buchung am Handy aus und prüfst, welche Angaben dein Team danach erhält.",
     },
     en: {
       role: "UX/UI & development",
       summary: "Abu designs clear user journeys and builds websites, online stores and apps.",
-      bio: "Abu turns requirements into clear user journeys, clickable prototypes and working interfaces. He takes care of development and shows you how to update your content at handover.",
+      bio: "Abu designs and builds your website, shop or app. You can test a booking on a phone with him, for example, and check which details reach your team.",
     },
   },
 ];
@@ -41,17 +41,17 @@ export const about = {
     title: "Über uns · Digitalstudio in Steinhausen | ABUJA",
     description: "Lerne Tanja Jans und Abouelkhair Mohamed kennen. So arbeitet das ABUJA Digitalstudio aus Steinhausen bei Zug mit KMU in der ganzen Schweiz.",
     heading: "Digitalstudio in Steinhausen bei Zug.",
-    intro: "Wir gestalten und entwickeln Websites, Onlineshops und Apps für KMU in der ganzen Schweiz.",
+    intro: "Wir gestalten und entwickeln Websites, Onlineshops und Apps für KMU in der ganzen Schweiz. ABUJA ist ein Angebot der Tanja Jans GmbH. Die separat gekennzeichneten Arbeiten stammen aus Abus Portfolio bei Abu Designs.",
     homeLabel: "Über uns", homeTeam: "Unser Team.", more: "Mehr über uns",
-    studio: "Über ABUJA", locationLabel: "Unser Standort", location: "Steinhausen bei Zug",
-    locationCopy: "Für Unternehmen in der ganzen Schweiz.",
+    studio: "Über ABUJA", locationLabel: "Zusammenarbeit vor Ort", location: "Steinhausen bei Zug",
+    locationCopy: "Nach Absprache besuchen wir dich in deinem Betrieb. Schreib Tanja, wo du arbeitest und welchen Ablauf du uns zeigen möchtest.",
     workLabel: "Zusammenarbeit", teamLabel: "Deine Ansprechpersonen",
-    contactLabel: "Kontakt", contactHeading: "Was möchtest du umsetzen?", contactAction: "Projekt besprechen",
+    contactLabel: "Kontakt", contactHeading: "Was möchtest du mit Tanja besprechen?", contactAction: "Tanja schreiben",
     sections: [
       {
         heading: "So arbeiten wir.",
-        text: "Du sprichst direkt mit uns beiden. Gemeinsam klären wir, was deine Kundschaft online finden, buchen oder kaufen soll.",
-        links: [{ href: webDevelopment.de.path, label: "Webdesign für KMU ansehen" }],
+        text: "Du arbeitest direkt mit uns beiden. Zeig uns eine typische Anfrage ohne persönliche Daten. Wir gehen mit dir durch, was deine Kundschaft vor dem Absenden wissen muss und wie dein Team die Anfrage bearbeitet.",
+        links: [{ href: webDevelopment.de.path, label: "Beispiele für KMU-Websites ansehen" }],
         steps: [
           ["Ziele klären", "Mit Tanja legst du Zielgruppe, Inhalte und Projektumfang fest."],
           ["Gestalten und umsetzen", "Abu entwickelt Nutzerwege und Entwürfe, die du vor der Umsetzung ausprobieren kannst."],
@@ -66,17 +66,17 @@ export const about = {
     title: "About our studio in Steinhausen | ABUJA",
     description: "Meet Tanja Jans and Abouelkhair Mohamed and see how our digital studio near Zug works with small and medium-sized businesses across Switzerland.",
     heading: "A digital studio in Steinhausen near Zug.",
-    intro: "We design and build websites, online stores and apps for small and medium-sized businesses across Switzerland.",
+    intro: "We design and build websites, online stores and apps for small and medium-sized businesses across Switzerland. ABUJA is a service of Tanja Jans GmbH. Work labelled Abu Designs comes from Abu’s own portfolio.",
     homeLabel: "About us", homeTeam: "Our team.", more: "More about us",
-    studio: "About ABUJA", locationLabel: "Where we’re based", location: "Steinhausen near Zug",
-    locationCopy: "Working with businesses across Switzerland.",
+    studio: "About ABUJA", locationLabel: "Meeting in person", location: "Steinhausen near Zug",
+    locationCopy: "We can arrange to visit your business. Tell Tanja where you’re based and what you’d like to walk us through.",
     workLabel: "Working together", teamLabel: "Your points of contact",
-    contactLabel: "Contact", contactHeading: "What would you like to build?", contactAction: "Discuss your project",
+    contactLabel: "Contact", contactHeading: "What would you like to discuss with Tanja?", contactAction: "Message Tanja",
     sections: [
       {
         heading: "How we work.",
-        text: "You work directly with both of us. Together we clarify what your customers should be able to find, book or buy online.",
-        links: [{ href: webDevelopment.en.path, label: "Explore web design for small businesses" }],
+        text: "You work directly with both of us. Bring a typical enquiry with personal details removed. We’ll go through what a customer needs to know before sending it and how your team handles it afterwards.",
+        links: [{ href: webDevelopment.en.path, label: "Explore examples of small business websites" }],
         steps: [
           ["Define the goals", "Tanja helps you agree on the audience, content and scope of the project."],
           ["Design and build", "Abu creates user journeys and prototypes you can try before development."],

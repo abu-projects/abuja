@@ -1,3 +1,4 @@
+import { people } from "./about-content.mjs";
 import { searchDiscovery } from "../agents/search-discovery.mjs";
 import { abs, ancestors, brand, escape, indexable, locales, logo, pageLocales, publicEmail, socialImage } from "./site.mjs";
 
@@ -22,11 +23,19 @@ function structuredData(page, locale) {
   const graph = [{
     "@type": "Organization", "@id": organizationId, name: brand, url: abs("/"),
     logo: abs(logo), email: publicEmail, areaServed: country,
-    description: "Digitalstudio für KMU in der Schweiz mit Sitz in Steinhausen, Zug.",
+    telephone: "+41788129500",
+    address: { "@type": "PostalAddress", addressLocality: "Steinhausen", addressRegion: "ZG", postalCode: "6312", addressCountry: "CH" },
+    description: locale === "de" ? "Digitalstudio für KMU in der Schweiz mit Sitz in Steinhausen, Zug." : "Digital studio for Swiss SMEs based in Steinhausen, Zug.",
   }, {
     "@type": "WebSite", "@id": websiteId, url: abs("/"), name: brand,
     publisher: { "@id": organizationId }, inLanguage: Object.values(locales).map(({ lang }) => lang),
   }, webPage];
+  if (page.type === "about" || page.type === "home") {
+    webPage.mentions = people.map(person => ({
+      "@type": "Person", name: person.name, jobTitle: person[locale].role,
+      image: abs(person.image), sameAs: [person.linkedin], worksFor: { "@id": organizationId },
+    }));
+  }
   if (page.type !== "home") {
     webPage.breadcrumb = { "@id": `${url}#breadcrumbs` };
     graph.push({
@@ -44,10 +53,14 @@ function structuredData(page, locale) {
       serviceType: heading, provider: { "@id": organizationId }, areaServed: country,
     });
     else Object.assign(item, {
-      inLanguage: lang, creator: { "@id": organizationId },
+      inLanguage: lang, ...(page.type === "article" ? { creator: { "@id": organizationId } } : {}),
       ...(page.type === "article" ? { headline: heading, author: { "@id": organizationId }, publisher: { "@id": organizationId } } : {}),
       ...(page[locale].image ? { image: abs(page[locale].image) } : {}),
     });
+    if (page.type === "article") {
+      item.mainEntityOfPage = { "@id": webPage["@id"] };
+      if (page.dateModified) item.dateModified = page.dateModified;
+    }
     graph.push(item);
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c");
@@ -59,7 +72,7 @@ const og = (key, value) => meta(`og:${key}`, value, "property");
 export function metadata(page, locale, staging = false) {
   const { path, title, description } = page[locale];
   const url = abs(path);
-  const cover = page.type === "article" ? page[locale] : {};
+  const cover = ["article", "project"].includes(page.type) ? page[locale] : {};
   const preview = abs(cover.shareImage?.path ?? cover.image ?? socialImage);
   const translations = pageLocales(page);
   const previewAlt = cover.imageAlt ?? brand;

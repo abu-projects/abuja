@@ -46,6 +46,12 @@ export function renderArticleMarkdown(source, base) {
     if (lines.every((line) => line.startsWith('> '))) {
       return `<blockquote><p>${inline(lines.map((line) => line.slice(2)).join(' '), base)}</p></blockquote>`;
     }
+    if (lines.every((line) => line.startsWith('- [ ] '))) {
+      const tasks = lines.map((line) =>
+        `<li><label><input type="checkbox"><span>${inline(line.slice(6), base)}</span></label></li>`
+      );
+      return `<ul class="seo-checklist">${tasks.join('')}</ul>`;
+    }
     const marker = /^(?:- |\d+\. )/;
     if (lines.every((line) => marker.test(line))) {
       const tag = lines[0].startsWith('- ') ? 'ul' : 'ol';

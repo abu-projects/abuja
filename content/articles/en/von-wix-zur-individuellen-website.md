@@ -26,6 +26,8 @@ Compare one-off redesign and migration costs with recurring costs for hosting, d
 
 If you would like help rebuilding the site and planning the switch, see [ABUJA’s website redesign and migration service](/en/services/web-development/).
 
+Use the [relaunch checklist](/en/insights/website-relaunch-checklist/) to tick off old URLs, redirects and form tests as you make the switch.
+
 ## What ABUJA takes care of
 
 We design the website around your brand and build the features your business needs. If you want to update text, images or listings yourself, we'll give you a simple way to do it without touching the design or code. We look after the design, development and any technical support we agree with you.

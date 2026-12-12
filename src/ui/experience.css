@@ -142,7 +142,7 @@ select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
   .hero-art { aspect-ratio: 1.15; margin-top: .5rem; }
   .hero-foot { font-size: .75rem; min-height: 4.5rem; }
   .hero-foot > span { max-width: 8rem; }
-  .service-section h2 { font-size: 2.6rem; }
+  .service-section h2 { font-size: min(10.5vw, 2.6rem); }
   .services h3 { font-size: 2rem; }
   .more-grid { gap: 1.5rem 1rem; }
   .more-grid h3 { font-size: 1.25rem; }
@@ -153,3 +153,7 @@ select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
   .steps::after { transform: scaleY(1); }
 }
+
+.hero .actions .pill { min-height:3.3rem; }
+.hero .actions .seo-whatsapp { background:#fff; color:var(--forest); }
+.hero .actions .seo-whatsapp:hover { background:var(--pale); }

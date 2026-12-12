@@ -3,8 +3,10 @@ import { resolve } from "node:path";
 import { renderContactDialog, renderContactForm } from "../ui/contact.mjs";
 import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
+import { whatsappIcon, whatsappLink } from "../ui/contact-actions.mjs";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
+import { shopPreview, shopMenu } from "../ui/shop-preview.mjs";
 import { renderHomeTeam } from "../ui/team.mjs";
 import { people } from "./about-content.mjs";
 import { serviceAssets } from "./service-layout.mjs";
@@ -19,7 +21,7 @@ const routes = pages.flatMap((page) => pageLocales(page).map((locale) => [page[l
 const byPath = new Map(routes);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
-  "llms.txt", logo, socialImage, "assets/fonts/varela-round/OFL.txt",
+  "llms.txt", whatsappIcon, shopMenu, logo, socialImage, "assets/fonts/varela-round/OFL.txt",
   ...people.map(({ image }) => image),
   ...services.flatMap(serviceAssets),
   ...routes.flatMap(([, { page, locale }]) => {
@@ -74,12 +76,23 @@ export function seoSite() {
             return `<a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${escape(homepageLink ?? `${label} · ${heading}`)}" data-service-click="${service.id}">${escape(homepageLink ?? label)} ${solarIcon('alt-arrow-right')}</a>`;
           })
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
+          .replace("<!-- abuja:shop -->", () => shopPreview(locale, config.base))
+          .replaceAll(/<!-- abuja:case ([a-z-]+) -->/g, (_, id) => {
+            const entry = getPage(id)[locale];
+            return `<a class="case-link" data-portfolio-click="${id}" href="${escape(href(entry.path, config.base))}" aria-label="${locale === "de" ? "Zum Projekt" : "View project"} · ${escape(entry.heading)}">${locale === "de" ? "Zum Projekt" : "View project"} ↗</a>`;
+          })
           .replace("<!-- abuja:team -->", () => renderHomeTeam(locale, config.base))
+          .replace("<!-- abuja:whatsapp-person -->", () => whatsappLink(locale, config.base, "person"))
+          .replace("<!-- abuja:whatsapp-hero -->", () => whatsappLink(locale, config.base))
           .replace("<!-- abuja:contact-form -->", () => renderContactForm(locale, config.base))
           .replace("<!-- abuja:contact-dialog -->", () => renderContactDialog(locale, config.base, true))
           .replace("<!-- marknate:toolkit -->", () => renderToolkit(locale))
           .replace("<!-- marknate:process -->", () => renderProcess(locale))
           .replaceAll(/<!-- solar:([a-z-]+)(?: ([a-z-]+))? -->/g, (_placeholder, name, className) => solarIcon(name, className))
+          .replaceAll(/%%ABUJA_(WEB|SHOP)_CALC%%/g, (_tag, type) => {
+            const guide = getPage(type === "WEB" ? "website-cost" : "online-store-cost");
+            return href(guide[locale].path, config.base) + "#cost-calculator";
+          })
           .replaceAll(/%%ABUJA_(PRIVACY|LEGAL)%%/g, (_tag, type) => href(getPage(type.toLowerCase())[locale].path, config.base));
       },
     },

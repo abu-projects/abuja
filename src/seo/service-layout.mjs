@@ -1,12 +1,14 @@
+import { renderGuideTools } from "./guide-tools.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
-import { booking, escape, href, locales, whatsapp } from "./site.mjs";
+import { contactActions } from "../ui/contact-actions.mjs";
+import { escape, getPage, href } from "./site.mjs";
 
 const labels = {
-  de: { quote: "Offerte anfragen", book: "Gespräch buchen", chat: "Jetzt auf WhatsApp schreiben", why: "Warum ABUJA?", process: "So läuft die Zusammenarbeit", questions: "Häufige Fragen", next: "Erzähl uns kurz, was du vorhast. Wir melden uns so schnell wie möglich." },
-  en: { quote: "Request a quote", book: "Book a call", chat: "Chat on WhatsApp now", why: "Why ABUJA?", process: "How we work together", questions: "Frequently asked questions", next: "Tell us what you have in mind. We’ll get back to you as soon as we can." },
+  de: { quote: "Offerte anfragen", why: "Warum ABUJA?", questions: "Häufige Fragen" },
+  en: { quote: "Request a quote", why: "Why ABUJA?", questions: "Frequently asked questions" },
 };
 
-const laptop = "assets/imgs/devices/macbook-pro.webp";
+const laptop = "assets/imgs/devices/macbook-pro-1280.webp";
 const phone = "assets/imgs/devices/iphone-pro-480.webp";
 const retinaPhone = "assets/imgs/devices/iphone-pro-768.webp";
 
@@ -26,7 +28,7 @@ function heroArt(page, local, base) {
   return `<div class="device-pair">
     <div class="hardware macbook">
       <div class="hardware-screen">${image}</div>
-      <img class="hardware-frame" src="${asset(laptop)}" width="4256" height="2834" alt="" decoding="async" />
+      <img class="hardware-frame" src="${asset(laptop)}" width="1280" height="853" alt="" decoding="async" />
     </div>
     <div class="hardware iphone" aria-hidden="true">
       <div class="hardware-screen"><img src="${asset(mobile)}" alt="" decoding="async" /></div>
@@ -35,34 +37,25 @@ function heroArt(page, local, base) {
   </div>`;
 }
 
-function actions(locale, base, showWhatsApp = false) {
-  const copy = labels[locale];
-  return `<div class="seo-actions service-actions">
-    <a href="${escape(href(locales[locale].home + "#contact-form", base))}" class="pill" data-contact data-quote>${copy.quote} ${solarIcon("alt-arrow-right")}</a>
-    ${showWhatsApp
-      ? `<a href="${whatsapp}" class="pill service-secondary">${solarIcon("chat-round-call")} ${copy.chat}</a>`
-      : `<a href="${booking}" class="pill service-secondary" data-consultation>${copy.book}</a>`}
-  </div>`;
-}
-
-function projectLinks(project, base) {
-  return (project.links ?? []).map(({ href: target, label }) =>
-    `<a href="${escape(href(target, base))}" class="service-project-link" data-portfolio-click="${escape(project.id)}">${escape(label)} ${solarIcon("alt-arrow-right")}</a>`,
-  ).join("");
-}
-
 export function renderService(page, locale, base, breadcrumbs, renderSection) {
   const local = page[locale];
   const copy = labels[locale];
   const [offer, process, ...sections] = local.sections;
-  const { cards, benefits, steps, cta, projectName } = local.landing;
+  const actions = contactActions(locale, base, copy.quote, { quote: true });
+  const { cards, benefits, steps, cta, next, projectName, demo, guides } = local.landing;
   const [project, ...moreProjects] = projectName ? sections : [];
+  const projectLink = ({ id, label }, external = false) => {
+    const entry = getPage(id)[locale];
+    const target = external ? entry.externalUrl : entry.path;
+    return `<a href="${escape(href(target, base))}" class="service-project-link" data-portfolio-click="${escape(id)}">${escape(label)} ${solarIcon("alt-arrow-right")}</a>`;
+  };
   return `${breadcrumbs}
     <section class="service-hero${local.image ? "" : " service-hero--text"}" aria-labelledby="service-title">
       <div class="service-intro">
         <h1 id="service-title">${escape(local.heading)}</h1>
         <p class="lead">${escape(local.intro)}</p>
-        ${actions(locale, base)}
+        ${actions}
+        ${demo ? projectLink(demo, true) : ""}
       </div>
       ${local.image ? `<figure class="service-figure">
         ${heroArt(page, local, base)}
@@ -72,21 +65,19 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
     <section aria-labelledby="service-offer">
       <h2 id="service-offer">${escape(offer.heading)}</h2>
       <p class="service-section-intro">${escape(offer.text)}</p>
-      <ul class="service-grid service-offers">
+      <ul class="service-grid service-offers" role="list">
         ${offer.items.map((item, index) => {
           const title = cards[index];
-          const prefix = title + ". ";
-          const description = item.startsWith(prefix) ? item.slice(prefix.length) : item;
           return `<li>
             ${solarIcon(page.offerIcons[index])}<h3>${escape(title)}</h3>
-            <p>${escape(description)}</p>
+            <p>${escape(item)}</p>
           </li>`;
         }).join("")}
       </ul>
     </section>
     <section aria-labelledby="service-benefits">
-      <h2 id="service-benefits">${copy.why}</h2>
-      <ul class="service-grid service-benefits">
+      <h2 id="service-benefits">${escape(local.landing.benefitHeading ?? copy.why)}</h2>
+      <ul class="service-grid service-benefits" role="list">
         ${benefits.map(([title, description], index) => `<li>
           <span class="service-benefit-icon">${solarIcon(["target", "checklist", "layers"][index])}</span>
           <div><h3>${escape(title)}</h3><p>${escape(description)}</p></div>
@@ -94,7 +85,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
       </ul>
     </section>
     <section aria-labelledby="service-process">
-      <h2 id="service-process">${process.items ? escape(process.heading) : copy.process}</h2>
+      <h2 id="service-process">${escape(process.heading)}</h2>
       <p class="service-section-intro">${escape(process.text)}</p>
       <ol class="service-steps">
         ${steps.map((step, index) => `<li>
@@ -110,23 +101,25 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         <div>
           <h3>${escape(projectName)}</h3>
           <p>${escape(project.text)}</p>
-          ${projectLinks(project, base)}
+          ${project.id ? projectLink(project) : ""}
         </div>
       </div>
-      ${moreProjects.length ? `<ul class="service-grid service-projects">
+      ${moreProjects.length ? `<ul class="service-grid service-projects" role="list">
         ${moreProjects.map((example) => `<li>
           <h3>${escape(example.heading)}</h3>
           <p>${escape(example.text)}</p>
-          ${projectLinks(example, base)}
+          ${projectLink(example)}
         </li>`).join("")}
       </ul>` : ""}
     </section>` : sections.map(renderSection).join("")}
+    ${guides ? renderSection(guides) : ""}
+    ${renderGuideTools(page, locale, base)}
     <section class="service-faq" aria-labelledby="service-questions">
       <h2 id="service-questions">${copy.questions}</h2>
       ${local.faqs.map(({ question, answer }) => `<details data-faq><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join("")}
     </section>
     <section class="service-enquiry" aria-labelledby="service-enquiry">
-      <div><h2 id="service-enquiry">${escape(cta)}</h2><p>${copy.next}</p></div>
-      ${actions(locale, base, true)}
+      <div><h2 id="service-enquiry">${escape(cta)}</h2><p>${escape(next)}</p></div>
+      ${actions}
     </section>`;
 }

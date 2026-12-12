@@ -28,3 +28,26 @@
   .wordmark img { width: clamp(7.5rem, 36vw, 9rem); }
   .nav-end { gap: .8rem; }
 }
+
+.nav-whatsapp { display:inline-grid; place-items:center; min-width:2.75rem; min-height:2.75rem; border-radius:50%; }
+.nav-whatsapp:hover { background:var(--pale); }
+.whatsapp-icon { width:1.625rem; height:1.625rem; flex:none; }
+.nav-whatsapp .whatsapp-icon { width:1.875rem; height:1.875rem; }
+.site-head .nav-end { gap:.7rem; }
+@media (min-width:851px) and (max-width:1100px) {
+  .site-head > .wrap { width:95%; }
+  .site-head .main-nav, .site-head .bar { gap:.75rem; }
+  .site-head .wordmark img { width:7.5rem; }
+  .site-head .pill.small { padding-inline:.8rem; }
+}
+@media(max-width:560px) {
+  .site-head .nav-end { gap:.55rem; }
+  .site-head .wordmark img { width:clamp(6rem,30vw,8.5rem); }
+}
+@media(max-width:390px) {
+  .site-head > .wrap { width:92%; }
+  .site-head .nav-end { gap:.4rem; }
+  .site-head .bar { gap:.4rem; }
+  .hero .actions { gap:.65rem; }
+  .hero .actions .pill { padding-inline:.85rem; font-size:.9rem; }
+}

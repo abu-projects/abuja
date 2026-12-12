@@ -23,7 +23,10 @@ export function mountShowcases() {
     slide.classList.remove('is-current');
     slide.hidden = true;
     const data = images[key];
-    slide.querySelector('.macbook .hardware-screen img').src = data.desktop;
+    const screen = slide.querySelector('.macbook .hardware-screen img');
+    screen.removeAttribute('srcset');
+    screen.removeAttribute('sizes');
+    screen.src = data.desktop;
     if (data.mobile) slide.querySelector('.iphone .hardware-screen img').src = data.mobile;
     else { slide.querySelector('.iphone').remove(); slide.querySelector('.device-pair').classList.add('laptop-only'); }
     slide.querySelectorAll('img').forEach((image) => { image.removeAttribute('fetchpriority'); image.loading = 'lazy'; });
@@ -70,12 +73,12 @@ export function mountShowcases() {
       schedule();
     }
     makeButton('', copy('Vorheriges Projekt', 'Previous project'), () => select(index - 1), 'carousel-arrow', 'alt-arrow-left');
-    const pages = slides.map((slide, i) => makeButton(String(i + 1).padStart(2, '0'), copy('Projekt ', 'Project ') + (images[slide.dataset.project || slide.id]?.name || `${i + 1}`), () => select(i), 'carousel-page'));
+    const pages = slides.map((slide, i) => makeButton(String(i + 1).padStart(2, '0'), String(i + 1).padStart(2, '0') + copy(' · Projekt ', ' · Project ') + (images[slide.dataset.project || slide.id]?.name || `${i + 1}`), () => select(i), 'carousel-page'));
     makeButton('', copy('Nächstes Projekt', 'Next project'), () => select(index + 1), 'carousel-arrow', 'alt-arrow-right');
-    const pause = autoplay ? makeButton(copy('Pause', 'Pause'), copy('Automatischen Wechsel pausieren', 'Pause automatic slides'), () => {
+    const pause = autoplay ? makeButton(copy('Pause', 'Pause'), copy('Pause · Automatischen Wechsel pausieren', 'Pause automatic slides'), () => {
       userPaused = !userPaused;
       pause.textContent = userPaused ? copy('Weiter', 'Play') : 'Pause';
-      pause.setAttribute('aria-label', userPaused ? copy('Automatischen Wechsel starten', 'Play automatic slides') : copy('Automatischen Wechsel pausieren', 'Pause automatic slides'));
+      pause.setAttribute('aria-label', userPaused ? copy('Weiter · Automatischen Wechsel starten', 'Play automatic slides') : copy('Pause · Automatischen Wechsel pausieren', 'Pause automatic slides'));
       pause.setAttribute('aria-pressed', String(userPaused));
       schedule();
     }, 'carousel-pause') : null;
@@ -148,11 +151,22 @@ export function mountShowcases() {
   }, { signal });
 
   const servicePreview = document.querySelector('.service-device-preview');
-  const servicePairs = Object.values(images).filter((project) => project.mobile);
+  const serviceShots = {
+    web: images.rail,
+    shop: { desktop: new URL('../../assets/imgs/work/r-martin.webp', import.meta.url).href },
+    app: images.shuttle,
+    design: { desktop: new URL('../../assets/imgs/work/styleiq.webp', import.meta.url).href },
+    brand: { desktop: new URL('../../assets/imgs/work/branding-concept.webp', import.meta.url).href },
+  };
+  const pair = servicePreview.querySelector('.device-pair');
+  const mobile = pair.querySelector('.iphone');
   document.addEventListener('marknate:service', (event) => {
-    const project = servicePairs[event.detail.index % servicePairs.length];
-    servicePreview.querySelector('.macbook .hardware-screen img').src = project.desktop;
-    servicePreview.querySelector('.iphone .hardware-screen img').src = project.mobile;
+    const project = serviceShots[event.detail.card];
+    if (!project) return;
+    pair.classList.toggle('laptop-only', !project.mobile);
+    mobile.hidden = !project.mobile;
+    pair.querySelector('.macbook .hardware-screen img').src = project.desktop;
+    if (project.mobile) mobile.querySelector('.hardware-screen img').src = project.mobile;
   }, { signal });
 
   return { destroy() {

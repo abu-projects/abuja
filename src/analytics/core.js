@@ -2,7 +2,29 @@ export const PRODUCTION_ORIGIN = 'https://abuja.ch';
 export const CONSENT_KEY = 'abuja-consent-v1';
 const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 
+const guideSelectors = {
+  website_calculator_use: '#cost-calculator[data-market="web"]',
+  shop_calculator_use: '#cost-calculator[data-market="shop"]',
+  project_brief_use: '#project-brief',
+  relaunch_checklist_use: '[data-page-topic="website-relaunch"] .seo-checklist',
+};
+
+// Track the first consented edit per tool. Never inspect the input event or field data.
+export function observeGuideUsage(root, allowed, send) {
+  for (const [name, selector] of Object.entries(guideSelectors)) {
+    let recorded = false;
+    for (const element of root.querySelectorAll(selector)) {
+      element.addEventListener('input', () => {
+        if (recorded || !allowed()) return;
+        recorded = true;
+        send(name);
+      });
+    }
+  }
+}
+
 const fields = {
+  ...Object.fromEntries(Object.keys(guideSelectors).map(name => [name, []])),
   page_view: [],
   service_view: ['service_name'],
   service_click: ['service_name'],
@@ -12,8 +34,6 @@ const fields = {
   quote_click: ['cta_location'],
   contact_form_error: ['form_id', 'error_type'],
   generate_lead: ['form_id'],
-  consultation_click: ['cta_location'],
-  booking_click: ['cta_location'],
   whatsapp_click: ['contact_method'],
   phone_click: ['contact_method'],
   email_click: ['contact_method'],

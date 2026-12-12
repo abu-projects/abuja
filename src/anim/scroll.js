@@ -29,7 +29,7 @@ export function mountMotion() {
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     count.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
     state.dirty = true;
-    document.dispatchEvent(new CustomEvent('marknate:service', { detail: { index } }));
+    document.dispatchEvent(new CustomEvent('marknate:service', { detail: { index, card: cards[index].dataset.service } }));
   }
   const ctx = gsap.context(() => {
     gsap.to(state, {

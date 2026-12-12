@@ -6,7 +6,7 @@ Abuja brings strategy, design and development together for small businesses in S
 
 - [Marketing and branding](https://abuja.ch/en.html#service-brand). Audience research, positioning, brand messaging and visual identity.
 - [Websites](https://abuja.ch/en/services/web-development/). Landing pages, business websites and WordPress.
-- [Online shops](https://abuja.ch/en/services/ecommerce/). Small stores, custom stores, or a web storefront and mobile app with shared data.
+- [Online shops](https://abuja.ch/en/services/ecommerce/). Configurable WeShop stores, custom builds and mobile apps. [Try WeShop](https://demo.abudesigns.com/)
 - [Apps and customer portals](https://abuja.ch/en.html#service-app). Custom web apps, iOS and Android apps, and customer portals.
 - [Design and prototypes](https://abuja.ch/en.html#service-design). User journeys, interface design and clickable prototypes.
 
@@ -36,4 +36,4 @@ Tanja Jans GmbH, Steinhausen, Switzerland.
 - [Start a project enquiry with Tanja Jans](https://abuja.ch/en.html#kontakt)
 - [info@abuja.ch](mailto:info@abuja.ch)
 - [+41 78 812 95 00](tel:+41788129500)
-- [Book a call with Tanja](https://calendly.com/janstanja1/30min)
+- [Message Tanja on WhatsApp](https://wa.me/41788129500)

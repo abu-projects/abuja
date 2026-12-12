@@ -1,3 +1,6 @@
+import { work } from './work.mjs';
+import { shopCases } from './shop-cases.mjs';
+import { zug } from './zug.mjs';
 import { articles } from './articles.mjs';
 import { about } from './about-content.mjs';
 import { services } from './services.mjs';
@@ -21,7 +24,7 @@ const privacy = {
       section('Bereitstellung der Website', 'Beim Abruf erhält die Hosting-Infrastruktur technische Verbindungsdaten, damit sie die Website ausliefern und Störungen bearbeiten kann.'),
       section('E-Mail und Projektanfragen', 'Wir verwenden die Angaben, die du uns sendest, um deine Anfrage zu beantworten und Rückfragen zu klären. Das Formular verschickt deine Anfrage direkt über die Website. Bei aktiviertem Spamschutz kann Google reCAPTCHA beim Absenden geladen werden.'),
       section('Optionale Webanalyse', 'Wenn die Webanalyse aktiviert ist und du einwilligst, setzt diese Website Google Analytics 4 ein. Die Messung umfasst Seitenaufrufe, ausgewählte Interaktionen und bestätigte Formularanfragen. Formularinhalte und Buchungsangaben werden dabei nicht an Analytics übermittelt. Werbezwecke sind deaktiviert. Du kannst deine Auswahl jederzeit über die Cookie-Einstellungen auf dieser Seite ändern. Deine Auswahl wird in deinem Browser gespeichert.'),
-      section('WhatsApp und Terminbuchung', 'Die Links zu WhatsApp und Calendly öffnen die Dienste der Anbieter. Wenn du diese Dienste nutzt, gelten auch deren Datenschutzhinweise.'),
+      section('Kontakt über WhatsApp', 'Über den externen WhatsApp-Link kannst du Tanja eine Nachricht schreiben. Wenn du WhatsApp nutzt, gelten auch die Datenschutzhinweise von WhatsApp.'),
     ],
   },
   en: {
@@ -35,7 +38,7 @@ const privacy = {
       section('Delivering the website', 'The hosting infrastructure receives technical connection data when you open the site so it can deliver the website and handle faults.'),
       section('Email and project enquiries', 'We use the information you send to respond to your enquiry and follow up where necessary. The form sends your enquiry directly through the website. If spam prevention is enabled, Google reCAPTCHA may load when you submit the form.'),
       section('Optional website analytics', 'If analytics is enabled and you consent, this website uses Google Analytics 4 to measure page views, selected interactions and confirmed form enquiries. Analytics receives no form contents or booking details. Advertising uses are off. You can change your choice at any time using Cookie settings on this page. Your choice is stored in your browser.'),
-      section('WhatsApp and appointment booking', 'WhatsApp and Calendly links open the providers’ services. Their privacy notices also apply if you use those services.'),
+      section('Contact via WhatsApp', 'The external WhatsApp link opens a chat with Tanja. WhatsApp’s privacy policy also applies when you use that service.'),
     ],
   },
 };
@@ -83,19 +86,19 @@ const articleHub = {
   de: {
     path: '/wissen/',
     title: 'Wissen für Schweizer KMU | ABUJA Digitalstudio',
-    description: 'Praxisnahe Artikel zu Website-Kosten, Relaunch und mehrsprachigen Websites für Schweizer KMU.',
+    description: 'Kosten, Shop-Systeme und individuelle Software für Schweizer KMU vergleichen. Mit Budgetrechnern und einer Checkliste für den Relaunch.',
     heading: 'Wissen',
-    intro: 'Praxisnahe Artikel für Schweizer KMU, die eine Website planen, überarbeiten oder mehrsprachig anbieten möchten.',
+    intro: 'Was kostet dein Projekt? Welche Shop-Lösung passt zu deinem Betrieb? Vergleiche Beispiele in CHF, teste die Rechner und plane deinen nächsten Schritt.',
     sections: [],
   },
   en: {
     path: '/en/insights/',
     title: 'Articles for Swiss SMEs | ABUJA Digitalstudio',
-    description: 'Practical articles for Swiss SMEs on website costs, relaunches and multilingual websites.',
+    description: 'Compare costs for Swiss SME websites, stores and apps. Plan your budget with calculators, practical examples and a relaunch checklist.',
     heading: 'Articles',
-    intro: 'Practical articles for Swiss businesses planning, rebuilding or translating a website.',
+    intro: 'What will your project cost? Which store fits your business? Compare Swiss examples, try the calculators and plan your next step.',
     sections: [],
   },
 };
 
-export const pages = [privacy, legal, articleHub, about, ...services, ...articles];
+export const pages = [privacy, legal, articleHub, about, ...services, zug, ...shopCases, ...work, ...articles];

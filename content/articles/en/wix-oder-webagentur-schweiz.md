@@ -19,10 +19,12 @@ An agency can plan the design, content and technology together and test the key 
 Comparing a builder's monthly price with an agency's one-off quote won't tell you much. First, list what the website needs to do. Then work out the cost of both options in CHF over **24 months**:
 
 1. **Setup:** Pages, design, text and photos, translation, testing and your own time.
-2. **Running costs:** Website plan or hosting, domain costs from the second year, mailboxes, add-ons and support. Wix includes hosting, but Wix Premium and Studio don't include a business mailbox. [Wix: Business email](https://support.wix.com/en/article/receiving-an-email-address-with-the-purchase-of-a-wix-premium-plan)
+2. **Running costs:** Website plan or hosting, domain registration and renewal, mailboxes, add-ons and support. Wix includes hosting, but Wix Premium and Studio don't include a business mailbox. [Wix: Business email](https://support.wix.com/en/article/receiving-an-email-address-with-the-purchase-of-a-wix-premium-plan)
 3. **Changes after launch:** What can you edit yourself? What would cost extra? Who manages the domain?
 
 Compare quotes for the same scope and on the same VAT basis. A bespoke site isn't automatically cheaper. And a low starting price doesn't tell you what the website will cost once it meets your specific needs.
+
+Use the [Swiss website cost comparison](/en/insights/website-cost-swiss-sme/) to check prices for different site sizes. For a first meeting, adapt the [sample brief for choosing a developer in Zug](/en/insights/choosing-a-developer-in-zug/).
 
 ## What that means for your business
 

@@ -19,10 +19,12 @@ Eine Agentur kann in solchen Fällen Gestaltung, Inhalte und Technik zusammen pl
 Vergleiche nicht den monatlichen Preis eines Baukastens mit der einmaligen Offerte einer Agentur. Schreib zuerst auf, welche Leistungen du brauchst, und rechne dann beide Varianten in CHF für **24 Monate**:
 
 1. **Aufbau:** Seiten, Design, Texte und Bilder, Übersetzungen, Tests und deine eigene Arbeitszeit.
-2. **Laufende Kosten:** Website-Paket oder Hosting, Domain ab dem zweiten Jahr, Postfächer, Erweiterungen und Betreuung. Wix enthält Hosting, aber bei Premium und Studio kein geschäftliches Postfach. [Wix: Geschäftliche E-Mail](<https://support.wix.com/en/article/receiving-an-email-address-with-the-purchase-of-a-wix-premium-plan>)
+2. **Laufende Kosten:** Website-Paket oder Hosting, Registrierung und Verlängerung der Domain, Postfächer, Erweiterungen und Betreuung. Wix enthält Hosting, aber bei Premium und Studio kein geschäftliches Postfach. [Wix: Geschäftliche E-Mail](<https://support.wix.com/en/article/receiving-an-email-address-with-the-purchase-of-a-wix-premium-plan>)
 3. **Änderungen nach dem Start:** Was kannst du selbst anpassen? Welche Ergänzungen würden extra kosten? Wer verwaltet die Domain?
 
 Vergleiche Angebote mit demselben Umfang und derselben Mehrwertsteuer-Basis. Eine individuell entwickelte Website ist nicht automatisch günstiger. Umgekehrt sagt ein niedriger Einstiegspreis wenig darüber aus, wie viel die Website mit deinen konkreten Anforderungen kostet.
+
+Zur Orientierung findest du im [Schweizer Kostenvergleich](/wissen/website-kosten-kmu-schweiz/) Richtwerte für verschiedene Website-Grössen. Für das erste Gespräch hilft der [Beispielauftrag für die Entwicklersuche in Zug](/wissen/entwickler-zug-finden/).
 
 ## Was das für dein KMU heisst
 

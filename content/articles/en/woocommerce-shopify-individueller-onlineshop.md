@@ -30,9 +30,11 @@ If you want that same freedom in a mobile app, we build the web store and app as
 
 Someone can order on the website and track the delivery in the app. If they reorder in the app, the order also appears in their web account. An app is most useful for frequent orders, delivery tracking or loyalty points. If customers buy infrequently, a good mobile website is often the better first step.
 
+Try a regular repeat order to see whether [adding a mobile app](/en/insights/online-store-with-mobile-app/) makes sense. Include the [monthly running costs of the store](/en/insights/monthly-online-store-costs/) in your comparison.
+
 ## Examples from our work
 
-**House of R-Martin** shows what a custom fashion store can look like. **Ageba Press** is an example of an Arabic-language shop where the order journey also needs to suit the people using it. Both are in the [Abu Designs portfolio](https://abudesigns.com/#portfolio). They solve different problems, which is why the same technology isn't right for every shop.
+[House of R-Martin](/en/work/fashion-store/) shows what a custom fashion store can look like. [Ageba Press](/en/work/natural-products/) is an example of an Arabic-language shop where the order journey also needs to suit the people using it. Both are in the [Abu Designs portfolio](https://abudesigns.com/#portfolio). They solve different problems, which is why the same technology isn't right for every shop.
 
 ## What fits your next stage?
 

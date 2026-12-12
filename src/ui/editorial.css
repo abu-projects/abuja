@@ -100,3 +100,14 @@
   .more-grid figcaption { padding: .9rem; }
   .questions details { padding-inline: 1rem; }
 }
+
+.shop-preview { background: #f7f5f1; color: #173f30; }
+.shop-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,7vw,7rem); align-items:center; }
+.shop-preview h2 { margin-block: .6rem 1.2rem; }
+.shop-preview .actions { margin-top:1.6rem; }
+.shop-preview .inline-link { display:inline; color:inherit; text-underline-offset:.18em; }
+.shop-illustration { width:100%; height:auto; display:block; }
+.shop-layout > * { min-width:0; }
+@media(max-width: 48rem) { .shop-layout { grid-template-columns:minmax(0,1fr); } }
+.case-link { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.94rem; font-weight:600; text-decoration:underline; text-underline-offset:.25em; margin-inline-end:1rem; }
+.linkedin-mark::before { content:'in'; }

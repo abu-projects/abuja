@@ -1,9 +1,10 @@
-import { escape, href, locales, logo, opposite } from '../seo/site.mjs';
+import { escape, getPage, href, locales, logo, opposite } from '../seo/site.mjs';
+import { whatsappLink } from './contact-actions.mjs';
 
 const sections = ['#projekte', '#schwerpunkte', '#ablauf', '#team', '#articles'];
 const copy = {
   de: {
-    links: ['Projekte', 'Leistungen', 'Ablauf', 'Ueber uns', 'Wissen'],
+    links: ['Projekte', 'Leistungen', 'Ablauf', 'Über uns', 'Wissen'],
     contact: 'Anfrage starten', navigation: 'Hauptnavigation', mobile: 'Mobile Navigation', menu: 'Menü',
     language: 'English', languageCode: 'EN',
   },
@@ -18,9 +19,11 @@ export function renderSiteHeader(locale, base, languagePath, onHome = false) {
   const text = copy[locale];
   const other = opposite(locale);
   const home = onHome ? '' : href(locales[locale].home, base);
-  const navigation = sections.map((anchor, index) =>
-    `<a href="${escape(home + anchor)}">${text.links[index]}</a>`,
-  ).join('');
+  const subpages = { '#articles': 'articles', '#team': 'about' };
+  const navigation = sections.map((anchor, index) => {
+    const target = !onHome && subpages[anchor] ? href(getPage(subpages[anchor])[locale].path, base) : home + anchor;
+    return `<a href="${escape(target)}">${text.links[index]}</a>`;
+  }).join('');
   const contact = `href="${escape(home + '#contact-form')}" data-contact`;
   const image = href('/' + logo, base) + (onHome ? '?no-inline' : '');
 
@@ -31,7 +34,8 @@ export function renderSiteHeader(locale, base, languagePath, onHome = false) {
         <nav class="main-nav" aria-label="${text.navigation}">${navigation}</nav>
         <div class="nav-end">
           <a class="pill small" ${contact}>${text.contact}</a>
-          ${languagePath ? `<a class="lang" lang="${other}" hreflang="${locales[other].lang}" aria-label="${text.language}" href="${escape(href(languagePath, base))}" data-language-switch="${locales[other].lang}">${text.languageCode}</a>` : ""}
+          ${whatsappLink(locale, base, 'header')}
+          ${languagePath ? `<a class="lang" lang="${other}" hreflang="${locales[other].lang}" aria-label="${text.languageCode} · ${text.language}" href="${escape(href(languagePath, base))}" data-language-switch="${locales[other].lang}">${text.languageCode}</a>` : ""}
           <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">${text.menu}</button>
         </div>
       </div>

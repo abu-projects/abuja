@@ -26,6 +26,8 @@ Stell für 24 Monate die einmaligen Kosten für Neugestaltung und Migration den 
 
 Wenn du die Website neu gestalten und den Wechsel vorbereiten lassen möchtest, findest du bei ABUJA [Unterstützung für deinen Wix-Relaunch](/leistungen/webentwicklung/).
 
+Mit der [Relaunch-Checkliste](/wissen/website-relaunch-checkliste/) kannst du die alten Seitenadressen, Weiterleitungen und Formulartests beim Wechsel abhaken.
+
 ## Was ABUJA für dich übernimmt
 
 Wir gestalten die Website passend zu deiner Marke und entwickeln die Funktionen, die dein Betrieb tatsächlich braucht. Möchtest du später Texte, Bilder oder neue Einträge selbst pflegen, richten wir dafür eine einfache Bearbeitung ein. Du musst dafür nicht ins Design oder in den Code eingreifen. Design, Entwicklung und die vereinbarte technische Betreuung übernehmen wir.

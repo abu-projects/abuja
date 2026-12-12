@@ -48,6 +48,7 @@ export function renderFooter(locale, base, onHome = false) {
             </div>
             <div class="footer-link-group">
               <a href="${termsUrl}"${onHome ? " data-legal" : ""}>${solarIcon('document-text', 'footer-icon')}${escape(text.terms)}</a>
+              <a href="${path("zug")}">${solarIcon('map-point', 'footer-icon')}${locale === "de" ? "Webagentur Zug" : "Web agency in Zug"}</a>
               <a href="${path("articles")}">${solarIcon('book-bookmark', 'footer-icon')}${text.articles}</a>
             </div>
           </nav>

@@ -1,10 +1,10 @@
 import { renderTeamCards, studioTitle } from "../ui/team.mjs";
-import { escape, href, locales } from "./site.mjs";
+import { contactActions } from "../ui/contact-actions.mjs";
+import { escape, href } from "./site.mjs";
 
 export function renderAbout(local, locale, base) {
   const [work, team] = local.sections;
   const [service] = work.links;
-  const contact = href(locales[locale].home, base) + "#contact-form";
 
   return `<main id="main" class="about-main">
     <section class="about-hero" aria-labelledby="about-heading">
@@ -50,7 +50,7 @@ export function renderAbout(local, locale, base) {
           <p class="kicker">${escape(local.contactLabel)}</p>
           <h2 id="about-contact-heading">${escape(local.contactHeading)}</h2>
         </div>
-        <a class="pill" href="${escape(contact)}" data-contact>${escape(local.contactAction)} <span aria-hidden="true">→</span></a>
+        ${contactActions(locale, base, local.contactAction)}
       </div>
     </section>
   </main>`;
