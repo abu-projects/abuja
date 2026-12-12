@@ -32,3 +32,17 @@ test('both existing app routes expose three text chapters and one decorative pho
     assert.match(page,/src="\/tanja\/assets\/imgs\/work\/recz\.webp"/);
   }
 });
+
+test('web apps have their own bilingual route, three storyboard chapters and preselected enquiry', () => {
+  const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
+  for (const locale of ['de', 'en']) {
+    const page = getPage('web-apps');
+    const html = renderPage(template, page, locale, '/tanja/', true);
+    assert.equal((html.match(/data-app-step/g) ?? []).length, 3);
+    assert.equal((html.match(/data-app-phone/g) ?? []).length, 1);
+    assert.match(html, /data-portal-story/);
+    assert.ok(html.includes('/tanja' + getPage('app-development')[locale].path));
+    assert.ok(html.includes('/tanja' + getPage('web-app-cost')[locale].path));
+    assert.match(html, /<option selected>Web[ -][aA]pp &amp; [^<]+<\/option>/);
+  }
+});

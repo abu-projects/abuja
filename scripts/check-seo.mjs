@@ -79,10 +79,10 @@ const services = catalog.filter(({ type }) => type === "service");
 for (const [locale, { home }] of Object.entries(locales)) {
   const homepage = contents(home);
   const cards = [...homepage.matchAll(/<article\b[^>]*data-service="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(cards.map(([, card]) => card).sort(), services.map(({ card }) => card).sort(),
+  assert.deepEqual(cards.map(([, card]) => card).sort(), [...new Set(services.map(({ homeCard }) => homeCard))].sort(),
     `Homepage service cards on ${home}`);
   for (const service of services) {
-    const { card, id } = service;
+    const { homeCard: card, id } = service;
     const { path } = service[locale];
     const [, , markup] = cards.find(([, key]) => key === card);
     assert.deepEqual(tags(markup, "a").filter((tag) => tag["data-service-click"] === id).map((tag) => tag.href),

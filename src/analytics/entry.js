@@ -3,7 +3,7 @@ import { mountConsent } from './consent.js';
 import { eventParameters, observeGuideUsage, pageContext, resolveConfig } from './core.js';
 import { createTransport } from './transport.js';
 
-const serviceCards = [...document.querySelectorAll('[data-service] [data-service-click]')].map(link => link.dataset.serviceClick);
+const serviceCards = [...document.querySelectorAll('[data-service]')].map(card => card.querySelector('[data-service-click]')?.dataset.serviceClick);
 const projectStories = { rail: 'rail-cycles', physio: 'physio-beckenboden-yoga', shuttle: 'transpara' };
 const visibilityThresholds = [25, 50, 75, 90];
 

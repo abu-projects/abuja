@@ -32,6 +32,7 @@ function init() {
   const phone = story?.querySelector('[data-app-phone]');
   const stage = story?.querySelector('.app-device-stage');
   if (!story || !phone || !stage || !window.matchMedia || !CSS.supports('position', 'sticky')) return;
+  const isPortal = story.hasAttribute('data-portal-story');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 760px)');
   const steps = [...story.querySelectorAll('[data-app-step]')];
@@ -61,9 +62,11 @@ function init() {
       backdrops.forEach((el, i) => el.toggleAttribute('data-visible', i === active));
     }
     // The same frame expands until the screen fills the stage vertically, then retracts.
-    const maxScale = Math.max(1, (stage.clientHeight + 20) / Math.max(1, phone.offsetHeight));
+    const maxScale = isPortal
+      ? Math.max(1, Math.min((stage.clientHeight * .86) / Math.max(1, phone.offsetHeight), (stage.clientWidth * (narrow.matches ? 1.02 : .70)) / Math.max(1, phone.offsetWidth)))
+      : Math.max(1, (stage.clientHeight + 20) / Math.max(1, phone.offsetHeight));
     phone.style.setProperty('--app-scale', mix(1, maxScale, pose.zoom));
-    phone.style.setProperty('--app-x', pose.x + 'vw');
+    phone.style.setProperty('--app-x', (isPortal && !narrow.matches ? pose.x * .87 : pose.x) + 'vw');
     phone.style.setProperty('--app-y', pose.y + 'px');
     phone.style.setProperty('--app-ry', pose.rotateY + 'deg');
     phone.style.setProperty('--app-rz', pose.rotateZ + 'deg');

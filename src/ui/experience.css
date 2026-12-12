@@ -157,3 +157,5 @@ select:focus-visible { outline: 3px solid #239865; outline-offset: 4px; }
 .hero .actions .pill { min-height:3.3rem; }
 .hero .actions .seo-whatsapp { background:#fff; color:var(--forest); }
 .hero .actions .seo-whatsapp:hover { background:var(--pale); }
+
+.service-route-links { display:flex; flex-wrap:wrap; gap:0 1rem; }

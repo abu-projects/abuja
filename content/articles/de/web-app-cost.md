@@ -25,4 +25,4 @@ Prüfe zuerst, ob die Kursverwaltung schon eine passende Buchungsseite anbietet.
 
 In der [TransPARA-Demo](/praxis/transpara/) kannst du an einer Shuttle-Anfrage ausprobieren, wie sich die Angaben für eine Einzelperson und eine Gruppe unterscheiden. Die Demo reserviert keine Plätze.
 
-Für die [Entwicklung einer Web-App bei ABUJA](/leistungen/app-entwicklung/) kannst du mit einem anonymisierten Kursplan und den Regeln für Stornierungen beginnen. Damit lässt sich die erste Version samt Sonderfällen konkret offerieren.
+Für die [Entwicklung einer Web-App bei ABUJA](/leistungen/web-apps-kundenportale/) kannst du mit einem anonymisierten Kursplan und den Regeln für Stornierungen beginnen. Damit lässt sich die erste Version samt Sonderfällen konkret offerieren.

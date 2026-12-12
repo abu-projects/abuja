@@ -116,7 +116,7 @@ export function renderMobileService(page, locale, base, breadcrumbs) {
     <section class="app-band app-paper app-support" aria-labelledby="app-faq-title"><div class="app-inner">
       <h2 id="app-faq-title">${fmt(t.faq)}</h2>
       <div class="service-faq">${local.faqs.map(({question,answer})=>`<details data-faq><summary>${fmt(question)}</summary><p>${fmt(answer)}</p></details>`).join('')}</div>
-      <div class="app-guide"><h3>${fmt(t.guide)}</h3><a href="${route('app-development-cost',locale,base)}">${fmt(t.guideLink)} ↗</a> <a href="${route('web-app-cost',locale,base)}">${fmt(t.otherLink)} ↗</a></div>
+      <div class="app-guide"><h3>${fmt(t.guide)}</h3><a href="${route('app-development-cost',locale,base)}">${fmt(t.guideLink)} ↗</a> <a href="${route('web-apps',locale,base)}">${fmt(t.otherLink)} ↗</a></div>
       ${renderGuideTools(page,locale,base)}
     </div></section>
     <section class="app-band app-enquiry" aria-labelledby="app-enquiry-title"><div class="app-inner">

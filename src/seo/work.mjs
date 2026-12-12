@@ -24,7 +24,7 @@ export const work = [
     ['Details before a conversation', 'Close-up photography sits alongside frame details. Riders can explore how Sam works in the workshop, then contact him to discuss their own build.'],
     ['One range in two languages', 'Try the same journey in German and English. Choose a model, check a frame detail and find the workshop contact. These three tasks also make a useful acceptance test for a multilingual catalogue.'],
   ]),
-  project('transpara', 'transpara-desktop', 1440, 850, 'https://marknate-ch.github.io/transpara/v3/#booking', ['app-development', 'ux-ui-design'], [
+  project('transpara', 'transpara-desktop', 1440, 850, 'https://marknate-ch.github.io/transpara/v3/#booking', ['web-apps', 'ux-ui-design'], [
     'TransPARA · Eine Fahrt anfragen', 'Interaktiver Shuttle-Prototyp für Gleitschirmpiloten auf Teneriffa. Die Demo zeigt den Weg vom Treffpunkt bis zur Anfrage mit Beispieldaten.',
     'TransPARA mit Gleitschirm über Teneriffa', 'Anfrage in der Demo ausprobieren',
     ['Die Fahrt verstehen', 'Ein Pilot braucht den Transport zum Startplatz und nach der Landung eine Rückfahrt. Die Seite erklärt den Ablauf vom Treffpunkt bis zur Abholung mit der Ausrüstung.'],

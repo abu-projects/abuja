@@ -53,8 +53,12 @@ function briefFields(service, local, t) {
       [t('Schnittstellen', 'Integrations'), t('z. B. Kasse, Versand, Lager', 'e.g. till, shipping, stock')],
     ],
     'app-development': [
-      [t('Geräte und Plattformen', 'Devices and platforms'), t('z. B. Browser, iOS, Android', 'e.g. browser, iOS, Android')],
+      [t('Geräte und Plattformen', 'Devices and platforms'), t('z. B. iOS, Android', 'e.g. iOS, Android')],
       [t('Rollen und Aufgaben', 'Roles and tasks'), t('Wer darf was bearbeiten?', 'Who can edit what?')],
+    ],
+    'web-apps': [
+      [t('Ablauf und Rollen', 'Workflow and roles'), t('z. B. Kunde bucht, Team bestätigt', 'e.g. customer requests, staff approve')],
+      [t('Vorhandene Systeme', 'Existing systems'), t('z. B. Kalender oder CRM', 'e.g. calendar or CRM')],
     ],
     'ux-ui-design': [
       [t('Ablauf', 'User journey'), t('z. B. vom Warenkorb zur Zahlung', 'e.g. basket to payment')],

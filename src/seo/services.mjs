@@ -1,10 +1,10 @@
 const project = (heading, text, id, label) => ({ heading, text, id, label });
 const recz = { image: '/assets/imgs/work/recz.webp', imageWidth: 680, imageHeight: 453 };
 
-function service(id, card, deSlug, enSlug, de, en, image, offerIcons, device) {
+function service(id, card, deSlug, enSlug, de, en, image, offerIcons, device, homeCard = card) {
   const shared = image && { image: `/assets/imgs/work/${image.file}`, imageWidth: image.width, imageHeight: image.height };
   return {
-    id, card, type: 'service', offerIcons, device,
+    id, card, homeCard, type: 'service', offerIcons, device,
     de: { path: `/leistungen/${deSlug}/`, ...shared, ...de },
     en: { path: `/en/services/${enSlug}/`, ...shared, ...en },
   };
@@ -447,6 +447,35 @@ export const services = [
       { question: 'Do I need an app or a customer portal?', answer: 'A browser portal often works well for occasional bookings or downloading a document. If your team needs a camera every day in the field or works offline, we will look at a mobile app.' },
     ],
   }, { file: 'styleiq.webp', width: 680, height: 453 }),
+  service('web-apps', 'portal', 'web-apps-kundenportale', 'web-apps-customer-portals', {
+    heading: 'Web-App-Entwicklung für Schweizer KMU.',
+    title: 'Web-App-Entwicklung & Kundenportale in der Schweiz | ABUJA',
+    homepageLink: 'Web-Apps & Kundenportale ansehen',
+    enquiryTopic: 'Web-App & Kundenportal',
+    landing: { cards: ['Buchung', 'Kundenportal', 'Interner Ablauf', 'Noch offen'] },
+    description: 'ABUJA entwickelt Web-Apps und Kundenportale für Schweizer KMU: Buchungen, Dokumente und interne Abläufe direkt im Browser.',
+    intro: 'Buchungen, Dokumente und interne Abläufe an einem Ort. Wir entwickeln Web-Apps und Kundenportale, die auf dem Handy und am Computer direkt im Browser funktionieren.',
+    faqs: [
+      { question: 'Brauche ich eine Web-App oder eine normale Website?', answer: 'Eine Website stellt dein Angebot vor. Eine Web-App hilft Menschen, eine Aufgabe zu erledigen, etwa einen Termin zu buchen oder ein Dokument im persönlichen Bereich abzurufen.' },
+      { question: 'Wie plant ihr Login und Berechtigungen?', answer: 'Wir definieren vor der Entwicklung, wer welche Daten sehen und ändern darf. Diese Rollen testen wir mit typischen Aufgaben für Kunden und Mitarbeitende.' },
+      { question: 'Kann ich vorhandene Systeme anbinden?', answer: 'Wir prüfen, ob dein Kalender, CRM oder ein anderes System eine geeignete Schnittstelle anbietet. Danach legen wir fest, welche Daten übertragen werden und was bei Fehlern passiert.' },
+      { question: 'Was kostet ein Kundenportal?', answer: 'Die Kosten hängen vor allem von den Abläufen, Rollen und Schnittstellen ab. Für eine Offerte grenzen wir zuerst den wichtigsten Ablauf und den Betrieb der ersten Version ein.' },
+    ],
+  }, {
+    heading: 'Web app development for Swiss SMEs.',
+    title: 'Web App Development & Customer Portals in Switzerland | ABUJA',
+    homepageLink: 'Explore web apps & customer portals',
+    enquiryTopic: 'Web app & customer portal',
+    landing: { cards: ['Bookings', 'Customer portal', 'Internal workflow', 'Not sure yet'] },
+    description: 'ABUJA builds custom web apps and customer portals for Swiss SMEs. Run bookings, document access and internal workflows in the browser.',
+    intro: 'Bookings, documents and day-to-day workflows in one place. We build web apps and customer portals that work in the browser on phones and computers.',
+    faqs: [
+      { question: 'Do I need a web app or a regular website?', answer: 'A website explains what you offer. A web app lets people do something, such as book a slot or retrieve a document from their personal account.' },
+      { question: 'How do you plan sign-in and permissions?', answer: 'We agree who can view and change which information before building, then test those roles against typical customer and staff tasks.' },
+      { question: 'Can you connect our existing systems?', answer: 'We check whether your calendar, CRM or other tools offer a suitable integration. Then we agree what data moves and how failures are handled.' },
+      { question: 'How much does a customer portal cost?', answer: 'Cost depends on workflows, roles and integrations. We scope the main journey and first release operations before preparing a quote.' },
+    ],
+  }, { file: 'transpara-desktop.webp', width: 1440, height: 850 }, undefined, undefined, 'app'),
   service('ux-ui-design', 'design', 'ux-ui-design', 'ux-ui-design', {
     heading: 'UX/UI-Design & Prototypen',
     title: 'UX/UI-Design & Prototypen für Schweizer KMU | ABUJA',
@@ -470,7 +499,7 @@ export const services = [
         links: [
           { href: '/praxis/transpara/', label: 'Eine Shuttle-Anfrage im Prototyp nachvollziehen' },
           { href: '/wissen/web-app-entwicklung-kosten/', label: 'Die Entwicklung einer Web-App budgetieren' },
-          { href: '/leistungen/app-entwicklung/', label: 'Eine App oder ein Kundenportal entwickeln lassen' },
+          { href: '/leistungen/web-apps-kundenportale/', label: 'Ein Kundenportal entwickeln lassen' },
         ],
       },
       projectName: "StyleIQ",
@@ -519,7 +548,7 @@ export const services = [
         links: [
           { href: '/en/work/transpara/', label: 'Follow a shuttle request through a prototype' },
           { href: '/en/insights/web-app-development-costs/', label: 'Plan a web app budget' },
-          { href: '/en/services/app-development/', label: 'Build an app or customer portal' },
+          { href: '/en/services/web-apps-customer-portals/', label: 'Build a customer portal' },
         ],
       },
       projectName: "StyleIQ",
