@@ -76,6 +76,19 @@ function screen({id, image}, base) {
   }
   return id === 'naturprodukte' ? commerceArt(url) : `<img src="${url}" alt="" width="680" height="453" loading="lazy" decoding="async">`;
 }
+export function mobileServiceSections(locale) {
+  const t = localeCopy[locale];
+  return [
+    { heading: t.process, items: t.cards.map(([, title, text]) => title + ': ' + text) },
+    { heading: t.work, text: t.workIntro },
+    ...art.map(({ id, name }, i) => ({ heading: name, text: t.notes[i].slice(1).join(' '), id, label: t.project })),
+    { heading: t.guide, links: [
+      { label: t.guideLink, href: getPage('app-development-cost')[locale].path },
+      { label: t.otherLink, href: getPage('web-apps')[locale].path },
+    ] },
+  ];
+}
+
 export function renderMobileService(page, locale, base, breadcrumbs) {
   const local = page[locale];
   const t = localeCopy[locale];

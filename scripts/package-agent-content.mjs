@@ -1,3 +1,5 @@
+import { mobileServiceSections } from '../src/seo/mobile-service.mjs';
+import { portalServiceSections } from '../src/seo/portal-service.mjs';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,7 +34,10 @@ function renderPage(page, locale, pages) {
   if (page.author) parts.push(page.author + (page.dateModified ? ' · ' + page.dateModified : ''));
   if (local.externalUrl) parts.push(link(local.externalLabel, local.externalUrl));
   if (local.bodyMarkdown) parts.push(local.bodyMarkdown);
-  for (const section of [...local.sections, ...(local.landing?.guides ? [local.landing.guides] : [])]) {
+  const sections = page.id === 'app-development' ? mobileServiceSections(locale)
+    : page.id === 'web-apps' ? portalServiceSections(locale)
+    : local.sections;
+  for (const section of [...sections, ...(local.landing?.guides ? [local.landing.guides] : [])]) {
     parts.push(`## ${section.heading}`, section.text);
     if (section.id && section.label) parts.push(link(section.label, getPage(section.id)[locale].path));
     for (const { name, url, text: summary } of section.references ?? []) {

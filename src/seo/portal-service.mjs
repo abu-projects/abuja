@@ -75,6 +75,22 @@ function dashboard(t, index) {
     </div></div>`;
 }
 
+export function portalServiceSections(locale) {
+  const t = copy[locale];
+  return [
+    { heading: t.process, items: t.cards.map(([, title, text]) => title + ': ' + text) },
+    { heading: t.story, text: t.intro },
+    ...t.chapters.map(([label, name, title, text], i) => ({
+      heading: name, text: title + ' ' + text, ...(i === 0 ? { id: 'transpara', label: t.project } : {}),
+    })),
+    { heading: t.guide, links: [
+      { label: t.cost, href: getPage('web-app-cost')[locale].path },
+      { label: t.mobile, href: getPage('app-development')[locale].path },
+      { label: t.website, href: getPage('web-development')[locale].path },
+    ] },
+  ];
+}
+
 export function renderPortalService(page, locale, base, breadcrumbs) {
   const t = copy[locale];
   const local = page[locale];
