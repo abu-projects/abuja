@@ -1,3 +1,4 @@
+import { mobileServiceAssets, renderMobileService } from "./mobile-service.mjs";
 import { renderGuideTools } from "./guide-tools.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
 import { contactActions } from "../ui/contact-actions.mjs";
@@ -13,6 +14,7 @@ const phone = "assets/imgs/devices/iphone-pro-480.webp";
 const retinaPhone = "assets/imgs/devices/iphone-pro-768.webp";
 
 export function serviceAssets(page) {
+  if (page.id === "app-development") return mobileServiceAssets;
   return page.device ? [laptop, page.device.mobile, phone, retinaPhone] : [];
 }
 
@@ -38,6 +40,7 @@ function heroArt(page, local, base) {
 }
 
 export function renderService(page, locale, base, breadcrumbs, renderSection) {
+  if (page.id === "app-development") return renderMobileService(page, locale, base, breadcrumbs);
   const local = page[locale];
   const copy = labels[locale];
   const [offer, process, ...sections] = local.sections;
