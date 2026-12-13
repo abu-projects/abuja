@@ -97,15 +97,17 @@ for (const locale of Object.keys(locales)) {
   const service = webDesign[locale];
   const serviceHtml = contents(service.path);
   const serviceLinks = tags(serviceHtml, "a");
-  assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 3);
+  assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 4);
   assert.ok(serviceHtml.includes(`<option selected>${service.enquiryTopic}</option>`));
   const [, references] = serviceHtml.match(/<section class="service-references">([\s\S]*?)<\/section>/);
-  assert.deepEqual(tags(references, "a").map((tag) => tag.href), [
-    "https://railcycles.ch/",
-    "https://marknate-ch.github.io/transpara/v3/",
-    "https://physio-beckenboden-yoga.de/",
-    "https://abu-projects.github.io/recz-search/",
-  ], `Direct reference links on ${service.path}`);
+  const referenceCases = ["rail-cycles", "transpara", "physio", "recz"].map(id =>
+    catalog.find(page => page.id === id)[locale]);
+  assert.deepEqual(tags(references, "a").map(tag => tag.href), referenceCases.map(entry => entry.path),
+    `Case study links on ${service.path}`);
+  for (const entry of referenceCases) {
+    assert.ok(tags(contents(entry.path), "a").some(tag => tag.href === entry.externalUrl),
+      `External reference on ${entry.path}`);
+  }
   assert.equal(tags(references, "h3").length, 4);
   assert.doesNotMatch(serviceHtml, /class="service-image"/);
   assert.deepEqual(tags(references, "img").map(({ src }) => src), [

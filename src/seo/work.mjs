@@ -1,10 +1,10 @@
 // Existing public references. Keep demos distinct from commissioned work.
 const project = (id, file, imageWidth, imageHeight, externalUrl, related, de, en) => {
-  function local(prefix, [heading, description, imageAlt, externalLabel, ...sections]) {
+  function local(prefix, [heading, description, imageAlt, externalLabel, facts, ...sections]) {
     return {
       path: prefix + id + '/', title: heading + ' | ABUJA', heading, description, intro: description,
       image: '/assets/imgs/work/' + file + '.webp', imageWidth, imageHeight, imageAlt,
-      externalUrl, externalLabel, sections: sections.map(([heading, text]) => ({ heading, text })),
+      externalUrl, externalLabel, ...facts, sections: sections.map(([heading, text]) => ({ heading, text })),
     };
   }
   return { type: 'project', id, related, de: local('/praxis/', de), en: local('/en/work/', en) };
@@ -14,60 +14,116 @@ export const work = [
   project('rail-cycles', 'rail-screen', 1300, 573, 'https://railcycles.ch/', ['web-development', 'multilingual-website'], [
     'RAIL Cycles · Vom Modell zur Werkstatt', 'Vier Velomodelle, eine Werkstatt in der Zentralschweiz und zwei Sprachen. Wie die Website Interessierte zum Gespräch mit Sam führt.',
     'Startseite von RAIL Cycles mit handgefertigtem Velo', 'RAIL Cycles besuchen',
+    {
+      caseType: 'Website · Deutsch & Englisch',
+      caseGoal: 'Das passende Velo für die eigenen Strecken finden.',
+      caseResult: 'Von vier Modellen zum persönlichen Gespräch über den Rahmen.',
+    },
     ['Welches Velo passt zu mir?', 'Wer einen handgebauten Rahmen sucht, möchte zuerst wissen, welches Modell zum eigenen Fahrstil passt. Die Übersicht ordnet jedem Velo ein Einsatzgebiet zu. So lässt sich etwa ein Enduro Hardtail direkt vom Trail-Modell unterscheiden.'],
-    ['Die Details vor dem Gespräch', 'Auf der Modellseite stehen die Rahmenangaben neben Detailfotos. Wer wissen möchte, wie Sam arbeitet, kann die Werkstatt ansehen. Der nächste Schritt ist der persönliche Kontakt für die eigene Konfiguration.'],
+    ['Die Details vor dem Gespräch', 'Sam baut jeden Stahlrahmen von Hand. Auf der Modellseite zeigen Nahaufnahmen die Details, zu denen man gerade die Rahmenangaben liest. Wer die Fertigung sehen möchte, kann einen Blick in die Werkstatt werfen. Wer schon weiss, welches Velo passt, findet den direkten Kontakt zu Sam auf der Modellseite.'],
     ['Zwei Sprachen, ein Sortiment', 'Probiere den Weg auf Deutsch und Englisch aus. Wähle ein Modell, suche ein Detail am Rahmen und finde den Kontakt zur Werkstatt. Diese drei Aufgaben eignen sich auch als Abnahmetest für deinen eigenen Produktkatalog.'],
   ], [
     'RAIL Cycles · From bike to workshop', 'Four bikes, one frame builder in Central Switzerland and two languages. See how riders can research a model before speaking to Sam.',
     'RAIL Cycles homepage featuring a handmade bicycle', 'Visit RAIL Cycles',
+    {
+      caseType: 'Website · German & English',
+      caseGoal: 'Find a bike suited to the trails you ride.',
+      caseResult: 'Riders can narrow four models down to one and discuss the frame with Sam.',
+    },
     ['Which bike suits my riding?', 'The first decision is about terrain. The model overview pairs each bike with its intended use, helping a rider distinguish an enduro hardtail from a trail bike before diving into frame specifications.'],
-    ['Details before a conversation', 'Close-up photography sits alongside frame details. Riders can explore how Sam works in the workshop, then contact him to discuss their own build.'],
+    ['Details before a conversation', 'Sam builds each steel frame by hand. The model page pairs the specifications with close-ups of the frame so riders can inspect the details as they read. They can look inside the workshop to see how Sam works or contact him directly from the model page to discuss a custom build.'],
     ['One range in two languages', 'Try the same journey in German and English. Choose a model, check a frame detail and find the workshop contact. These three tasks also make a useful acceptance test for a multilingual catalogue.'],
   ]),
   project('transpara', 'transpara-desktop', 1440, 850, 'https://marknate-ch.github.io/transpara/v3/#booking', ['web-apps', 'ux-ui-design'], [
     'TransPARA · Eine Fahrt anfragen', 'Interaktiver Shuttle-Prototyp für Gleitschirmpiloten auf Teneriffa. Die Demo zeigt den Weg vom Treffpunkt bis zur Anfrage mit Beispieldaten.',
     'TransPARA mit Gleitschirm über Teneriffa', 'Anfrage in der Demo ausprobieren',
+    {
+      caseType: 'Interaktiver Prototyp · Shuttle',
+      caseGoal: 'Eine Fahrt für sich oder die ganze Gruppe planen.',
+      caseResult: 'Die Demo spielt die Anfrage für Sitzplätze und ganze Fahrzeuge durch.',
+    },
     ['Die Fahrt verstehen', 'Ein Pilot braucht den Transport zum Startplatz und nach der Landung eine Rückfahrt. Die Seite erklärt den Ablauf vom Treffpunkt bis zur Abholung mit der Ausrüstung.'],
-    ['Allein oder in der Gruppe?', 'Im Formular kannst du ausprobieren, wie sich die Anfrage für einen einzelnen Platz von einer Gruppenfahrt unterscheidet. Vergleiche die Angaben zum Tag und zur Anzahl der Mitfahrenden. Die Demo löst keine echte Buchung aus.'],
+    ['Allein oder in der Gruppe?', 'Im Kalender siehst du freie Termine. Wähle für einen Tag einen einzelnen Platz. Probiere anschliessend aus, wie du für deine Gruppe das ganze Fahrzeug anfragst. Der Vergleich zeigt, warum die Anzahl der Mitfahrenden allein noch nichts darüber sagt, ob die Gruppe den Shuttle für sich haben möchte. Die Demo löst keine echte Buchung aus.'],
     ['Vom Prototyp zum Betrieb', 'Vor dem Einsatz im Betrieb wären noch Regeln zu klären. Wann ist der letzte Platz verbindlich vergeben? Wer informiert die Gruppe, wenn sich der Treffpunkt ändert? Genau dafür lohnt sich der gemeinsame Test am Prototyp.'],
   ], [
     'TransPARA · Requesting a shuttle', 'An interactive prototype for paragliding pilots in Tenerife. Follow the journey from meeting point to ride request using sample data.',
     'TransPARA landing page with a paraglider above Tenerife', 'Try the demo request',
+    {
+      caseType: 'Interactive prototype · Shuttle',
+      caseGoal: 'Plan a ride alone or with a group.',
+      caseResult: 'The demo shows how to request seats or a whole vehicle.',
+    },
     ['Understand the trip', 'Pilots need to reach a launch site and get back after landing. The site walks them through meeting the driver, bringing their equipment and arranging pickup.'],
-    ['One seat or a group?', 'Explore the request form for a solo ride and then for a group. Compare the date and passenger details needed in each case. The demo cannot reserve a real seat.'],
+    ['One seat or a group?', 'Choose an available date in the calendar and try requesting a single seat. Then use the same date to request the whole vehicle for a group. The two options answer a question that a passenger count alone cannot resolve. Does the group want the shuttle to itself? The demo cannot reserve a real seat.'],
     ['From prototype to operations', 'A trial run surfaces decisions for a live system. When is the last seat committed? Who tells the group if the pickup point changes? The prototype gives the team a concrete way to discuss those rules.'],
   ]),
   project('physio', 'physio-screen', 1250, 581, 'https://physio-beckenboden-yoga.de/', ['web-development','ux-ui-design'], [
     'Evi Winkler · Eine Praxis, drei Angebote', 'Physiotherapie, Beckenboden und Yoga in Sankt Wolfgang. Wie neue Besucherinnen und Besucher das passende Angebot und die Praxis erreichen.',
     'Webauftritt der Praxis von Eva Maria Winkler', 'Praxiswebsite ansehen',
+    {
+      caseType: 'Praxiswebsite · Sankt Wolfgang',
+      caseGoal: 'Das passende Angebot finden und die Praxis anrufen.',
+      caseResult: 'Drei Einstiege führen von der ersten Frage zu den Kontaktdaten.',
+    },
     ['Ein Einstieg pro Anliegen', 'Ein Yogakurs und eine physiotherapeutische Behandlung werfen unterschiedliche Fragen auf. Die Praxiswebsite trennt die drei Bereiche bereits beim Einstieg, sodass jede Person direkt zu ihrem Anliegen gelangt.'],
-    ['Kontakt auf dem Handy', 'Praxisbilder vermitteln einen Eindruck vor dem Besuch. Für den Anruf sind vor allem die Bürozeiten und die Telefonnummer wichtig. Öffne die Seite unterwegs und prüfe, wie du diese beiden Angaben vom Angebot aus findest.'],
+    ['Vor dem ersten Termin', 'Bei der Wahl einer Praxis spielt auch der erste Eindruck vor Ort eine Rolle. Die Fotos zeigen die Räume von Evi Winkler. Wer zum ersten Mal kommt, kann sich so schon vor dem Anruf ein Bild von der Praxis machen.'],
+    ['Kontakt auf dem Handy', 'Stell dir vor, du liest in der Mittagspause auf dem Handy von einem Yogakurs und hast eine Frage dazu. Ob du gleich anrufen kannst, hängt von den Bürozeiten ab. Vom Kursangebot aus kannst du die Zeiten prüfen und die Nummer der Praxis aufrufen.'],
   ], [
     'Evi Winkler · One practice, three services', 'Physiotherapy, pelvic floor care and yoga in Sankt Wolfgang. See how new visitors can choose a service and contact the practice.',
     'Eva Maria Winkler’s practice website', 'Visit the practice website',
+    {
+      caseType: 'Practice website · Sankt Wolfgang',
+      caseGoal: 'Choose a service and call the practice.',
+      caseResult: 'Three starting points lead visitors to the right service and contact details.',
+    },
     ['A starting point for each need', 'A visitor looking for a yoga class has different questions from someone looking for physiotherapy. The site separates the three services at the entrance so each visitor can follow the relevant path.'],
-    ['Calling from a phone', 'Practice photos help people picture their first visit. When it is time to call, the key information is the office hours and phone number. Try finding both on a phone starting from the service you need.'],
+    ['Before a first visit', 'For someone visiting a new practice, the setting matters too. Photos of Evi Winkler’s rooms give visitors a sense of what to expect before they pick up the phone.'],
+    ['Calling from a phone', 'Imagine reading about a yoga class on your phone over lunch. You have a question, but is anyone in the office right now? Starting from the service page, you can check office hours and find the number to call.'],
   ]),
   project('styleiq', 'styleiq', 680, 453, 'https://abu-projects.github.io/StyleIQ/', ['ux-ui-design','app-development'], [
     'StyleIQ · Der erste Schritt in die App', 'Eine Designstudie von Abu Designs zum Einstieg in eine Garderoben-App. Vergleiche die mobilen Entwürfe für die Anmeldung.',
     'StyleIQ auf einem Smartphone mit Outfit-Vorschlägen', 'Designstudie öffnen',
-    ['Vom Outfit zum Einstieg', 'Die Produktidee verbindet Kleidungsstücke aus dem eigenen Schrank mit Outfit-Vorschlägen. Die verlinkte Designstudie konzentriert sich auf den Schritt davor, den ersten Zugang zur App.'],
-    ['Was lässt sich am Entwurf prüfen?', 'Vergleiche die Ansichten im Screen Inventory. Achte darauf, welche Aktion zuerst auffällt und ob du erkennst, wie du mit einem bestehenden Konto fortfährst. Die Ansichten dienen der Designbesprechung.'],
+    {
+      caseType: 'Designstudie · Mobile App',
+      caseGoal: 'Den ersten Zugang zur Garderoben-App gestalten.',
+      caseResult: 'Die Entwürfe zeigen den Einstieg für neue und wiederkehrende Nutzer.',
+    },
+    ['Vom Outfit zum Einstieg', 'Ein Outfit aus Kleidern im eigenen Schrank zusammenstellen, das ist die Idee hinter StyleIQ. Die erste Ansicht muss aber schon vor dem ersten Vorschlag zwei Situationen abdecken. Wer die App neu entdeckt, sucht einen Einstieg. Wer zurückkommt, möchte sich mit dem eigenen Konto anmelden.'],
+    ['Die Reihenfolge der Aktionen', 'Im Screen Inventory lassen sich die mobilen Ansichten direkt vergleichen. Welche Aktion fällt dir zuerst auf? Die Reihenfolge von Bild, Einführung und Anmeldung bestimmt, wann du die App kennenlernst und wann du eine Entscheidung treffen musst.'],
+    ['Was lässt sich am Entwurf prüfen?', 'Sieh dir nun die ganze Ansicht an und suche die Anmeldung für dein bestehendes Konto. Ist sie auch dann noch leicht zu finden, wenn dein Blick zuerst auf eine andere Aktion fällt? Die Studie dient der Designbesprechung. Eine echte Anmeldung ist dafür nicht nötig.'],
   ], [
     'StyleIQ · The first screen of a wardrobe app', 'A mobile sign-in study by Abu Designs. Compare entry screens for an app that brings personal wardrobes and outfit ideas together.',
     'StyleIQ outfit suggestions on a smartphone', 'Open the design study',
-    ['Before the first outfit', 'StyleIQ explores how people might plan outfits using clothes they already own. The linked study focuses on the preceding step, getting into the app for the first time.'],
-    ['What can a design review tell you?', 'Compare the views in the screen inventory. Which action stands out first? Can a returning user tell how to continue with an existing account? The screens are intended for design review.'],
+    {
+      caseType: 'Design study · Mobile app',
+      caseGoal: 'Design the first step into a wardrobe app.',
+      caseResult: 'The screens show how new and returning users can get started.',
+    },
+    ['Before the first outfit', 'StyleIQ explores how people might plan outfits using clothes they already own. Before they see an outfit, the first screen has to serve two people. One is exploring the app for the first time. The other already has an account and wants to sign in.'],
+    ['The order of actions', 'The screen inventory brings the mobile views together. Which action catches your eye first? The order of the imagery, introduction and sign-in options determines how much of the idea you see before you have to make a choice.'],
+    ['What can a design review tell you?', 'Now look at the full screen and find the way in for an existing account. Is it easy to spot even if a different action caught your eye first? The study lets you review that choice without signing in.'],
   ]),
-  project('recz', 'recz', 680, 453, 'https://abu-projects.github.io/recz-search/', ['ux-ui-design','web-development'], [
+  project('recz', 'recz', 680, 453, 'https://abu-projects.github.io/recz-search/', ['ux-ui-design','app-development','web-development'], [
     'RECZ · Suche und Empfehlungen', 'Ein Suchprototyp von Abu Designs zeigt, wie sich spontane Ideen, konkrete Fragen und frühere Suchen verbinden lassen.',
     'Drei Smartphones mit Startseite, Einführung und Anmeldung von RECZ', 'Suchoberfläche öffnen',
+    {
+      caseType: 'Suchprototyp · Web und Mobile',
+      caseGoal: 'Ein Ausflugsziel entdecken und später wiederfinden.',
+      caseResult: 'Freie Suche, Vorschläge und gespeicherte Ideen teilen sich eine Oberfläche.',
+    },
     ['Wenn der Suchbegriff noch fehlt', 'Wer ein Café nahe einer Galerie sucht, hat schon ein klares Ziel. Wer den Abend planen will, braucht vielleicht erst eine Idee. Die Oberfläche bietet dafür ein Suchfeld und direkt auswählbare Vorschläge an.'],
-    ['Eine Suche wiederfinden', 'Angeheftete und zuletzt verwendete Beispiele stehen getrennt in der Seitenleiste. So kann das Team im Prototyp zwei Wege vergleichen, eine neue Frage stellen oder zu einer früheren Idee zurückkehren.'],
+    ['Eine Suche wiederfinden', 'In der Seitenleiste steht eine angeheftete Idee getrennt von den letzten Suchen. Das ist beim Planen eines Abends ein wichtiger Unterschied. Das Café kann ein fester Teil des Plans sein, auch wenn sich die letzte Frage schon um das Abendessen dreht.'],
+    ['Drei Einstiege im Vergleich', 'Probiere im Entwurf eine eigene Frage aus, wähle einen Vorschlag und suche anschliessend in den Beispielen der Seitenleiste. So lässt sich prüfen, ob man auf Anhieb erkennt, wo eine Suche beginnt und wo man sie fortsetzt.'],
   ], [
     'RECZ · Search and recommendations', 'An Abu Designs search prototype explores how prompts, specific questions and previous searches can share one interface.',
     'Three phones showing the RECZ welcome, introduction and sign-in screens', 'Explore the search interface',
+    {
+      caseType: 'Search prototype · Web and mobile',
+      caseGoal: 'Find somewhere to go and revisit the idea later.',
+      caseResult: 'Search, suggested prompts and saved ideas share one interface.',
+    },
     ['When the query is still taking shape', 'Someone looking for coffee near a gallery has a precise question. Someone planning an evening might need an idea first. The interface pairs an open search field with suggested starting points.'],
-    ['Picking up a previous search', 'The sidebar separates pinned examples from recent searches. This lets a team compare two journeys in the prototype, asking a new question and returning to a previous idea.'],
+    ['Picking up a previous search', 'The sidebar separates pinned examples from recent searches. Think of a café you want to visit after the gallery. It can stay on your shortlist even after your latest question has moved on to dinner.'],
+    ['Three ways to start', 'Try typing a question, picking a suggestion and then looking for a previous idea among the examples in the sidebar. This gives the team a way to check whether people can tell where to start a search and where to pick one up again.'],
   ]),
 ];

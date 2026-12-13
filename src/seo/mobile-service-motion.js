@@ -2,31 +2,6 @@ const clamp = n => Math.min(1, Math.max(0, n));
 const smooth = n => { const t = clamp(n); return t * t * (3 - 2 * t); };
 const mix = (a, b, t) => a + (b - a) * t;
 
-// A pure timeline: reversing native scrolling reverses the same scene.
-export function appStoryPose(position, count = 3, narrow = false) {
-  const bounded = Math.max(0, Math.min(count - .00001, position));
-  const chapter = Math.floor(bounded);
-  const phase = bounded - chapter;
-  const enter = smooth((phase - .11) / .27);
-  const exit = smooth((phase - .61) / .26);
-  const zoom = enter * (1 - exit);
-  const shift = narrow ? 15 : 46;
-  const direction = chapter % 2 ? -1 : 1;
-  const nextDirection = chapter === count - 1 ? direction : -direction;
-  // Keep the chassis moving through the cut instead of teleporting on screen swap.
-  const travel = mix(direction, nextDirection, smooth((phase - .84) / .16));
-  const drift = Math.sin(phase * Math.PI * 2);
-  const tilt = mix(-19 * direction, 19 * direction, smooth(phase));
-  return {
-    chapter,
-    zoom,
-    x: narrow ? drift * 2 : travel * (17 - 6 * zoom),
-    y: (narrow ? -17 : 0) + drift * shift / 2 - zoom * (narrow ? 0 : 12),
-    rotateY: tilt * (narrow ? .45 : 1) * (1 - zoom),
-    rotateZ: (narrow ? -2 : -4) * travel * (1 - zoom),
-  };
-}
-
 // The hero unfolds once. On a phone, pass the same three steps through the centre in order.
 export function previewPose(progress, narrow) {
   const p = clamp(progress);
@@ -77,59 +52,71 @@ function paintPreview(preview, panels, narrow, heroTop) {
   });
 }
 
+// Measure the grid and its static cells, never the transformed links. By the time the
+// cards reach the reading area they have settled into their normal document positions.
+export function projectPose(progress, index, narrow) {
+  const flat = smooth(progress / .45);
+  const unfold = smooth((progress - .21) / .79);
+  const side = narrow ? index : index - 1;
+  const behind = Math.abs(side);
+  return {
+    collapse: (narrow ? .92 : .78) * (1 - unfold),
+    tilt: (narrow ? -8 : -19) * (1 - flat),
+    rotation: (narrow ? 3 : 6) * side * (1 - unfold) - 3 * (1 - flat),
+    scale: 1 - (.04 + .055 * behind) * (1 - unfold),
+  };
+}
+
+function paintProjects(deck, cells, narrow) {
+  const { top, bottom } = deck.getBoundingClientRect();
+  if (top > innerHeight || bottom < 0) return;
+  const progress = (.95 - top / innerHeight) / (narrow ? .38 : .56);
+  const centre = narrow ? cells[0] : cells[1];
+  const offsets = cells.map(cell => narrow
+    ? centre.offsetTop - cell.offsetTop
+    : centre.offsetLeft - cell.offsetLeft);
+  cells.forEach((cell, index) => {
+    const pose = projectPose(progress, index, narrow);
+    const shift = offsets[index] * pose.collapse;
+    if (narrow) {
+      const reveal = smooth((.98 - (top - offsets[index]) / innerHeight) / .38);
+      cell.style.setProperty('--art-scale', mix(1.14, 1, reveal));
+    }
+    cell.style.setProperty('--case-x', (narrow ? 0 : shift) + 'px');
+    cell.style.setProperty('--case-y', (narrow ? shift : 0) + 'px');
+    cell.style.setProperty('--case-tilt', pose.tilt + 'deg');
+    cell.style.setProperty('--case-turn', pose.rotation + 'deg');
+    cell.style.setProperty('--case-scale', pose.scale);
+  });
+}
+
 function init() {
-  const story = document.querySelector('[data-app-story]');
-  const phone = story?.querySelector('[data-app-phone]');
-  const stage = story?.querySelector('.app-device-stage');
-  if (!story || !phone || !stage || !window.matchMedia || !CSS.supports('position', 'sticky')) return;
-  const isPortal = story.hasAttribute('data-portal-story');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 760px)');
-  const steps = [...story.querySelectorAll('[data-app-step]')];
-  const screens = [...stage.querySelectorAll('[data-app-screen]')];
-  const backdrops = [...stage.querySelectorAll('[data-app-backdrop]')];
   const hero = document.querySelector('.app-hero');
   const preview = hero?.querySelector('.app-preview');
   const panels = preview?.querySelectorAll('[data-preview-step]');
-  let frame = 0, active = -1;
+  const deck = document.querySelector('[data-project-deck]');
+  if (!window.matchMedia || (!preview && !deck)) return;
+  const cells = deck ? [...deck.children] : [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 760px)');
+  let frame = 0;
 
   function paint() {
     frame = 0;
-    if (reduce.matches || !steps.length) return;
-    const box = story.getBoundingClientRect();
-    const probe = innerHeight * (narrow.matches ? .42 : .48);
+    if (reduce.matches) return;
     if (panels?.length === 3) paintPreview(preview, panels, narrow.matches, hero.getBoundingClientRect().top);
-    if (box.bottom < 0 || box.top > innerHeight) return;
-    const idx = Math.max(0, steps.findLastIndex(step => step.getBoundingClientRect().top <= probe));
-    const rect = steps[idx].getBoundingClientRect();
-    const pose = appStoryPose(idx + clamp((probe - rect.top) / Math.max(1, rect.height)) * .99999, steps.length, narrow.matches);
-    if (pose.chapter !== active) {
-      active = pose.chapter;
-      screens.forEach((el, i) => el.toggleAttribute('data-visible', i === active));
-      backdrops.forEach((el, i) => el.toggleAttribute('data-visible', i === active));
-    }
-    // The same frame expands until the screen fills the stage vertically, then retracts.
-    const maxScale = isPortal
-      ? Math.max(1, Math.min((stage.clientHeight * .86) / Math.max(1, phone.offsetHeight), (stage.clientWidth * (narrow.matches ? 1.02 : .70)) / Math.max(1, phone.offsetWidth)))
-      : Math.max(1, (stage.clientHeight + 20) / Math.max(1, phone.offsetHeight));
-    phone.style.setProperty('--app-scale', mix(1, maxScale, pose.zoom));
-    phone.style.setProperty('--app-x', (isPortal && !narrow.matches ? pose.x * .87 : pose.x) + 'vw');
-    phone.style.setProperty('--app-y', pose.y + 'px');
-    phone.style.setProperty('--app-ry', pose.rotateY + 'deg');
-    phone.style.setProperty('--app-rz', pose.rotateZ + 'deg');
-    stage.style.setProperty('--app-backdrop', mix(.33, .75, pose.zoom));
+    if (cells.length === 3) paintProjects(deck, cells, narrow.matches);
   }
-  const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
+  const queue = () => { if (!frame && !reduce.matches) frame = requestAnimationFrame(paint); };
   function sync() {
     if (reduce.matches) {
-      delete story.dataset.motion;
+      cells.forEach(cell => cell.removeAttribute('style'));
       if (preview) {
         delete preview.dataset.motion;
         preview.removeAttribute('style');
         panels.forEach(panel => panel.removeAttribute('style'));
       }
     } else {
-      story.dataset.motion = 'on';
       if (panels?.length === 3) preview.dataset.motion = 'on';
       queue();
     }
@@ -137,6 +124,7 @@ function init() {
   reduce.addEventListener?.('change', sync);
   narrow.addEventListener?.('change', () => {
     panels?.forEach(panel => panel.removeAttribute('style'));
+    cells.forEach(cell => cell.removeAttribute('style'));
     queue();
   });
   window.addEventListener('scroll', queue, { passive: true });

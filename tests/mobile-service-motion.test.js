@@ -1,52 +1,63 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { appStoryPose, previewPose } from '../src/seo/mobile-service-motion.js';
+import { projectPose, previewPose } from '../src/seo/mobile-service-motion.js';
 import { getPage } from '../src/seo/site.mjs';
 import { renderPage } from '../src/seo/render.mjs';
 
-test('the same scroll position yields the same pose and a different chapter changes the screen', () => {
-  for (let i=0; i<3; i++) {
-    const first=appStoryPose(i+.03);
-    const close=appStoryPose(i+.45);
-    const back=appStoryPose(i+.97);
-    assert.equal(first.chapter,i);
-    assert.equal(close.zoom,1);
-    assert.equal(back.zoom,0);
-    assert.notEqual(first.rotateY, back.rotateY);
-    assert.deepEqual(appStoryPose(i+.45),close);
-    assert.ok(Math.abs(appStoryPose(i+.03,3,true).rotateY)<Math.abs(first.rotateY));
-  }
-  assert.equal(appStoryPose(3).chapter,2);
-});
-test('both existing app routes expose three text chapters and one decorative phone with the shared chrome', () => {
-  const template=readFileSync(new URL('../seo-page.html',import.meta.url),'utf8');
-  for (const locale of ['de','en']) {
-    const page=renderPage(template,getPage('app-development'),locale,'/tanja/',true);
-    assert.equal((page.match(/data-app-phone\b/g)??[]).length,1);
-    assert.equal((page.match(/data-app-step\b/g)??[]).length,3);
-    assert.equal((page.match(/class="app-still"/g)??[]).length,3);
-    assert.match(page,/class="site-head"/);
-    assert.match(page,/class="site-footer"/);
-    assert.match(page,/name="interest"[\s\S]*?<option selected>App<\/option>/);
-    assert.match(page,/src="\/tanja\/assets\/imgs\/work\/recz\.webp"/);
+test('project cards straighten before spreading, then stay put as the page scrolls', () => {
+  for (const narrow of [false, true]) {
+    for (const index of [0, 1, 2]) {
+      const stacked = projectPose(0, index, narrow);
+      const straight = projectPose(.45, index, narrow);
+      const settled = projectPose(1, index, narrow);
+      assert.ok(stacked.tilt < 0 && stacked.collapse > .7);
+      assert.equal(Math.abs(straight.tilt), 0);
+      assert.ok(straight.collapse > 0 && straight.collapse < stacked.collapse);
+      assert.equal(settled.scale, 1);
+      assert.equal(settled.collapse, 0);
+      assert.equal(Math.abs(settled.rotation), 0);
+      assert.deepEqual(projectPose(2, index, narrow), settled);
+      assert.deepEqual(projectPose(-1, index, narrow), stacked);
+    }
   }
 });
 
-test('web apps have their own bilingual route, three storyboard chapters and preselected enquiry', () => {
+test('three linked project cards precede a direct enquiry and WhatsApp in either language and base', () => {
   const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
-  for (const locale of ['de', 'en']) {
-    const page = getPage('web-apps');
-    const html = renderPage(template, page, locale, '/tanja/', true);
-    assert.equal((html.match(/data-app-step/g) ?? []).length, 3);
-    assert.equal((html.match(/data-app-phone/g) ?? []).length, 1);
-    assert.match(html, /data-portal-story/);
-    assert.ok(html.includes('/tanja' + getPage('app-development')[locale].path));
-    assert.ok(html.includes('/tanja' + getPage('web-app-cost')[locale].path));
-    assert.match(html, /<option selected>Web[ -][aA]pp &amp; [^<]+<\/option>/);
+  const cases = {
+    'app-development': ['styleiq', 'recz', 'naturprodukte'],
+    'web-apps': ['transpara', 'customer-portal', 'team-workflow'],
+  };
+  for (const base of ['/', '/tanja/']) {
+    for (const locale of ['de', 'en']) {
+      for (const [service, ids] of Object.entries(cases)) {
+        const page = getPage(service);
+        const html = renderPage(template, page, locale, base, base !== '/');
+        const section = html.match(/<section class="app-band app-work".*?<\/section>/s)?.[0];
+        assert.ok(section);
+        const cards = [...section.matchAll(/<a class="app-project" href="([^"]+)" data-portfolio-click="([^"]+)" aria-labelledby="([^"]+)"/g)];
+        assert.deepEqual(cards.map(match => match[2]), ids);
+        for (const [, url, id, labelledBy] of cards) {
+          assert.equal(url, base + getPage(id)[locale].path.slice(1));
+          for (const key of labelledBy.split(' ')) assert.ok(section.includes(`id="${key}"`));
+        }
+        assert.match(section, /<\/ol>.*?data-contact data-quote.*?https:\/\/wa\.me\//s);
+        assert.doesNotMatch(section, /data-app-phone|app-device-stage|data-app-story/);
+        assert.match(html, /class="site-head"/);
+        assert.match(html, /class="site-footer"/);
+        if (service === 'app-development') {
+          assert.match(html, /<option selected>App<\/option>/);
+          assert.ok(section.includes('src="' + base + 'assets/imgs/work/recz.webp"'));
+        } else {
+          assert.match(html, /<option selected>Web[ -][aA]pp &amp; [^<]+<\/option>/);
+          assert.match(section, /portal-ui--1.*portal-ui--2/s);
+          assert.ok(html.includes(base + getPage('web-app-cost')[locale].path.slice(1)));
+        }
+      }
+    }
   }
 });
-
 
 test('preview straightens before unfolding and reverses with scroll', () => {
   const stack = previewPose(0, false);

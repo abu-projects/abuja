@@ -1,3 +1,4 @@
+import { portalDashboard } from "./portal-service.mjs";
 import { orderExample, shopVisual } from "../ui/shop-preview.mjs";
 import { contactActions } from "../ui/contact-actions.mjs";
 import { renderContactDialog } from "../ui/contact.mjs";
@@ -138,6 +139,8 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const missing = page.type === "error";
   const local = missing ? { heading: l.missing, intro: l.missingCopy, sections: [], title: `${l.missing} | ABUJA`, description: l.missingCopy } : page[locale];
   const isService = page.type === "service";
+  const isProject = page.type === "project";
+  const de = locale === "de";
   const isArticle = page.type === "article";
   const isArchive = page.type === "articles";
   const children = (isArchive ? publishedArticles : catalog.filter((entry) => entry.parent === page.id))
@@ -154,12 +157,12 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     <h2>${escapeText(heading)}</h2>
     ${websitePrice ? renderWebsitePrice(locale, link(locales[locale].home + "#contact-form", l.ask, base, ' class="pill" data-contact data-quote')) : ""}
     ${text ? `<p>${escapeText(text)}</p>` : ""}
-    ${references ? `<ul class="service-reference-list" role="list">${references.map(({ id, name, url, action, text: summary, ...preview }) =>
-      `<li><a class="service-reference-card" href="${escape(url)}" data-portfolio-click="${escape(id)}" aria-labelledby="reference-${escape(id)}">
+    ${references ? `<ul class="service-reference-list" role="list">${references.map(({ id, name, text: summary, ...preview }) =>
+      `<li><a class="service-reference-card" href="${escape(href(getPage(id)[locale].path, base))}" data-portfolio-click="${escape(id)}" aria-labelledby="reference-${escape(id)}">
         ${renderImage(preview, base, "service-reference-image", 'loading="lazy"')}
         <h3 id="reference-${escape(id)}">${escapeText(name)}</h3>
         <p>${escapeText(summary)}</p>
-        <span>${escapeText(action)}</span>
+        <span>${de ? "Fallstudie ansehen" : "View case study"} ↗</span>
       </a></li>`).join("")}</ul>` : ""}
     ${items?.length ? `<ul>${items.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>` : ""}
     ${followUp ? renderArticleMarkdown(followUp, base) : ""}
@@ -169,7 +172,8 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const faqs = local.faqs?.length ? `<section><h2>${l.questions}</h2>${local.faqs.map(({ question, answer }) =>
     `<details data-faq><summary>${escapeText(question)}</summary><p>${escapeText(answer)}</p></details>`,
   ).join("")}</section>` : "";
-  const image = page.id === "weshop" ? shopVisual(locale, base)
+  const image = local.dashboard ? `<div class="case-dashboard" aria-hidden="true">${portalDashboard(locale, local.dashboard)}</div>`
+    : page.id === "weshop" ? shopVisual(locale, base)
     : !isService && local.image ? renderImage(local, base, isArticle ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections.join("");
   const tools = isArticle ? renderGuideTools(page, locale, base) : "";
@@ -177,7 +181,16 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     ? renderWebsitePrice(locale, link(getPage("web-development")[locale].path + "#website-price",
       locale === "de" ? "Webdesign ansehen" : "Explore web design", base, ' class="pill" data-service-click="web-development"'))
     : "";
-  const cta = missing ? link(locales[locale].home, l.home, base, ' class="pill"')
+  const caseTopic = isProject ? (de ? "Ähnliches Projekt" : "Similar project") + " · " + local.heading.split(" · ")[0] : undefined;
+  const caseSummary = isProject ? `<dl class="case-summary">
+    <div><dt>${de ? "Aufgabe" : "Challenge"}</dt><dd>${escape(local.caseGoal)}</dd></div>
+    <div><dt>${de ? "Lösung" : "Solution"}</dt><dd>${escape(local.caseResult)}</dd></div>
+  </dl>` : "";
+  const cta = isProject ? `<section class="service-enquiry case-enquiry" aria-labelledby="case-enquiry-title">
+    <div><h2 id="case-enquiry-title">${de ? "Möchtest du ein ähnliches Projekt umsetzen?" : "Want to build a project like this?"}</h2>
+    <p>${de ? "Was hat dir an diesem Beispiel gefallen? Erzähl uns, was deine Kundschaft damit machen soll." : "What caught your eye in this example? Tell us what you’d like your customers to do."}</p></div>
+    ${contactActions(locale, base, de ? "Projekt besprechen" : "Discuss your project", { quote: true })}
+  </section>` : missing ? link(locales[locale].home, l.home, base, ' class="pill"')
     : ["legal", "privacy", "service"].includes(page.type) ? ""
     : contactActions(locale, base, isArticle ? l.articleContact : l.ask);
   const switchTarget = missing ? locales[other].home : page[other]?.path;
@@ -190,7 +203,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
   const calculatorLink = tools && page.id !== "website-relaunch"
     ? link("#cost-calculator", locale === "de" ? "Mit Schweizer Richtwerten rechnen" : "Estimate costs using Swiss market rates", base)
     : "";
-  const intro = `<div class="seo-intro"><h1 id="article-title">${escapeText(local.heading)}</h1><p class="lead">${escapeText(local.intro)}</p>
+  const intro = `<div class="seo-intro">${isProject ? `<p class="kicker">${de ? "Fallstudie" : "Case study"} · ${escape(local.caseType)}</p>` : ""}<h1 id="article-title">${escapeText(local.heading)}</h1><p class="lead">${escapeText(local.intro)}</p>
     ${local.address ? `<address class="seo-address">${local.address.map(escapeText).join("<br />")}</address>` : ""}
     ${page.author ? `<p>${l.by} ${link(getPage("about")[locale].path, page.author, base)}${updated}</p>` : ""}
     ${calculatorLink}
@@ -201,7 +214,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     ${renderSiteHeader(locale, base, switchTarget, false, page.id)}
     ${page.type === "about" ? renderAbout(local, locale, base) : `<main id="main" class="wrap seo-main${mainClass}">
       ${isService ? renderService(page, locale, base, crumb, renderSection) : `${crumb}
-      ${page.type === "project" ? `<div class="work-intro">${intro}${image}</div>` : intro}
+      ${page.type === "project" ? `<div class="work-intro">${intro}${image}</div>${caseSummary}` : intro}
       ${isArticle ? `<div class="article-layout${articleAside ? " article-layout--related" : ""}">
         <div class="article-content">
           ${image}
@@ -217,7 +230,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ${isArticle ? "" : cta}
     </main>`}
     ${renderFooter(locale, base)}
-    ${renderContactDialog(locale, base, false, isService ? local.enquiryTopic ?? local.heading : undefined)}`;
+    ${renderContactDialog(locale, base, false, isService ? local.enquiryTopic ?? local.heading : caseTopic)}`;
   const type = ({
     project: "case-study", "project-hub": "projects", "service-hub": "services",
     "insights-hub": "insights", article: "insights",

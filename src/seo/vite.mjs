@@ -84,7 +84,7 @@ export function seoSite() {
           .replace("<!-- abuja:shop -->", () => shopPreview(locale, config.base))
           .replaceAll(/<!-- abuja:case ([a-z-]+) -->/g, (_, id) => {
             const entry = getPage(id)[locale];
-            return `<a class="case-link" data-portfolio-click="${id}" href="${escape(href(entry.path, config.base))}" aria-label="${locale === "de" ? "Zum Projekt" : "View project"} · ${escape(entry.heading)}">${locale === "de" ? "Zum Projekt" : "View project"} ↗</a>`;
+            return `<a class="case-link" data-portfolio-click="${id}" href="${escape(href(entry.path, config.base))}" aria-label="${locale === "de" ? "Fallstudie ansehen" : "View case study"} · ${escape(entry.heading)}">${locale === "de" ? "Fallstudie ansehen" : "View case study"} ↗</a>`;
           })
           .replace("<!-- abuja:team -->", () => renderHomeTeam(locale, config.base))
           .replace("<!-- abuja:whatsapp-person -->", () => whatsappLink(locale, config.base, "person"))

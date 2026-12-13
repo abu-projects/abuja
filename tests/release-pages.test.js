@@ -82,7 +82,7 @@ test('the header and enquiry sections use the WhatsApp logo and Tanja’s direct
         const name = page[locale].path;
         assert.doesNotMatch(html, /calendly|data-consultation|chat-round-call|Gespräch buchen|Book a call/i, name);
         const contacts = [...html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-        const count = ['legal', 'privacy'].includes(page.type) ? 1 : ['service', 'home'].includes(page.type) ? 3 : 2;
+        const count = ['legal', 'privacy'].includes(page.type) ? 1 : page.type === 'service' ? 4 : page.type === 'home' ? 3 : 2;
         assert.equal(contacts.length, count, name);
         for (const [, number, content] of contacts) {
           assert.equal(number, '41788129500');
@@ -91,6 +91,35 @@ test('the header and enquiry sections use the WhatsApp logo and Tanja’s direct
         if (page.type === 'article') {
           assert.match(html, /<\/article>\s*<div class="seo-actions">\s*<a [^>]+data-contact[^>]*>[^<]+<\/a>\s*<a [^>]+href="https:\/\/wa\.me\//, name);
         }
+      }
+    }
+  }
+});
+
+test('every project is a bilingual case study with a relevant enquiry and every service links to cases', () => {
+  const projects = catalog.filter(page => page.type === 'project');
+  for (const locale of Object.keys(locales)) {
+    for (const base of ['/', '/tanja/']) {
+      const render = page => renderPage(template, page, locale, base, base !== '/').match(/<main\b[\s\S]+?<\/main>/)[0];
+      const linked = new Set();
+      for (const service of catalog.filter(page => page.type === 'service')) {
+        const main = render(service);
+        const cases = projects.filter(p => main.includes('href="' + base + p[locale].path.slice(1) + '"'));
+        assert.ok(cases.length, service.id);
+        cases.forEach(p => linked.add(p.id));
+        assert.equal((main.match(/class="seo-actions service-actions"/g) ?? []).length, 3, service.id);
+      }
+      for (const page of projects) {
+        assert.ok(linked.has(page.id), page.id);
+        const local = page[locale];
+        const main = render(page);
+        for (const key of ['caseType', 'caseGoal', 'caseResult']) assert.ok(local[key]?.length, page.id + ' ' + key);
+        assert.ok(local.sections.length >= 2);
+        assert.match(main, /class="case-summary"/);
+        assert.doesNotMatch(main, /undefined|\[object Object\]/);
+        assert.match(main, /id="case-enquiry-title"[\s\S]+data-contact data-quote[\s\S]+https:\/\/wa\.me\/41788129500[\s\S]+<\/section>\s*<\/main>/);
+        const form = renderPage(template, page, locale, base);
+        assert.ok(form.includes('<option selected>' + (locale === 'de' ? 'Ähnliches Projekt' : 'Similar project') + ' · '));
       }
     }
   }

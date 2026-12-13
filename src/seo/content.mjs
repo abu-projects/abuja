@@ -1,3 +1,4 @@
+import { conceptCases } from './concept-cases.mjs';
 import { work } from './work.mjs';
 import { shopCases } from './shop-cases.mjs';
 import { zug } from './zug.mjs';
@@ -101,4 +102,4 @@ const articleHub = {
   },
 };
 
-export const pages = [privacy, legal, articleHub, about, ...services, zug, ...shopCases, ...work, ...articles];
+export const pages = [privacy, legal, articleHub, about, ...services, zug, ...shopCases, ...work, ...conceptCases, ...articles];

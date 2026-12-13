@@ -1,3 +1,4 @@
+import { projectCards } from './mobile-service-projects.mjs';
 import { appSwitcher, appPreview } from './mobile-service-preview.mjs';
 import { renderGuideTools } from './guide-tools.mjs';
 import { contactActions } from '../ui/contact-actions.mjs';
@@ -23,7 +24,8 @@ const copy = {
       ['KONZEPT · TEAM-ANSICHT', 'Interner Ablauf', 'Anfragen bearbeiten und zuweisen.', 'Das Team sieht neue Anfragen, Zuständigkeiten und offene Schritte. Die Rollen bestimmen, wer zuteilen oder Änderungen freigeben darf.'],
     ],
     dashboard: ['Übersicht', 'Meine Anfragen', 'Dokumente', 'Anfragen', 'Erledigt', 'Offen', 'Vorgang', 'Status', 'Termin bestätigen', 'Unterlagen prüfen', 'Zuständig', 'Team Service', 'Team Betrieb', 'Anfragen zuweisen'],
-    project: 'TransPARA-Prototyp ansehen',
+    project: 'Fallstudie ansehen',
+    concept: 'Konzept ansehen',
     faq: 'Häufige Fragen.',
     guide: 'Web-App-Budget und Alternativen',
     cost: 'Kosten einer Web-App in der Schweiz',
@@ -50,7 +52,8 @@ const copy = {
       ['CONCEPT · TEAM VIEW', 'Internal workflow', 'Triage and assign requests.', 'Staff see new requests, ownership and outstanding steps. Roles determine who can assign work or approve changes.'],
     ],
     dashboard: ['Overview', 'My requests', 'Documents', 'Requests', 'Complete', 'Open', 'Request', 'Status', 'Confirm appointment', 'Check documents', 'Assignee', 'Service team', 'Operations team', 'Assign requests'],
-    project: 'Explore the TransPARA prototype',
+    project: 'View case study',
+    concept: 'Explore the concept',
     faq: 'Frequently asked questions.',
     guide: 'Web app costs and alternatives',
     cost: 'Web app development costs in Switzerland',
@@ -61,6 +64,7 @@ const copy = {
   },
 };
 
+const projectIds = ['transpara', 'customer-portal', 'team-workflow'];
 const transpara = 'assets/imgs/work/transpara-desktop.webp';
 export const portalAssets = [transpara];
 const route = (id, locale, base) => e(href(getPage(id)[locale].path, base));
@@ -79,14 +83,15 @@ function bookingPreview(locale) {
     </div>`), de ? 'Von der Terminanfrage zur Bestätigung' : 'From appointment request to confirmation');
 }
 
-function dashboard(t, index) {
+export function portalDashboard(locale, index) {
+  const t = copy[locale];
   const [overview, requests, documents, metrics, complete, open, request, status, meeting, review, assignee, support, ops, queue] = t.dashboard;
-  return `<div class="portal-ui portal-ui--${index}">
+  return `<div class="portal-still"><div class="portal-ui portal-ui--${index}">
     <div class="portal-ui-rail"><b>AB<span>·</span></b><span>${e(overview)}</span><span>${e(requests)}</span><span>${e(documents)}</span></div>
     <div class="portal-ui-body"><strong>${e(index === 2 ? queue : overview)}</strong>
       <div class="portal-ui-stats"><div><span>${e(metrics)}</span><b>08</b></div><div><span>${e(complete)}</span><b>05</b></div><div><span>${e(open)}</span><b>03</b></div></div>
       <div class="portal-ui-table"><div><b>${e(request)}</b><b>${e(index === 2 ? assignee : status)}</b></div><div><span>${e(meeting)}</span><em>${e(index === 2 ? support : complete)}</em></div><div><span>${e(review)}</span><em>${e(index === 2 ? ops : open)}</em></div></div>
-    </div></div>`;
+    </div></div></div>`;
 }
 
 export function portalServiceSections(locale) {
@@ -95,7 +100,7 @@ export function portalServiceSections(locale) {
     { heading: t.process, items: t.cards.map(([, title, text]) => title + ': ' + text) },
     { heading: t.story, text: t.intro },
     ...t.chapters.map(([label, name, title, text], i) => ({
-      heading: name, text: title + ' ' + text, ...(i === 0 ? { id: 'transpara', label: t.project } : {}),
+      heading: name, text: title + ' ' + text, id: projectIds[i], label: i ? t.concept : t.project,
     })),
     { heading: t.guide, links: [
       { label: t.cost, href: getPage('web-app-cost')[locale].path },
@@ -122,16 +127,12 @@ export function renderPortalService(page, locale, base, breadcrumbs) {
     </div></section>
     <section class="app-band app-work" id="portal-work" aria-labelledby="portal-work-title"><div class="app-inner">
       <h2 id="portal-work-title">${e(t.story)}</h2><p>${e(t.intro)}</p>
-      <nav class="app-chapters" aria-label="${e(t.story)}">${t.chapters.map((chapter, i) => `<a href="#portal-case-${i+1}"><span>0${i+1}</span> ${e(chapter[1])}</a>`).join('')}</nav>
-      <div class="app-story portal-story" data-app-story data-portal-story>
-        <div class="app-device-stage" aria-hidden="true"><div class="app-stage-art portal-backdrop">${t.chapters.map((_,i) => `<i data-app-backdrop="${i}"></i>`).join('')}</div>
-          <div class="app-phone portal-browser portal-story-browser" data-app-phone><div class="portal-chrome"><i></i><i></i><i></i><span></span></div><div class="portal-view">${t.chapters.map((_,i) => `<div class="app-phone-screen" data-app-screen="${i}">${i ? dashboard(t,i) : portalImage(base, 'loading="lazy" decoding="async"')}</div>`).join('')}</div></div>
-        </div>
-        <ol class="app-story-steps" role="list">${t.chapters.map(([label,name,title,detail],i) => `<li id="portal-case-${i+1}" data-app-step><div class="app-case-copy">
-          <p class="app-kicker">0${i+1} / 03 · ${e(label)}</p><h3>${e(name)}</h3><p class="app-case-lead">${e(title)}</p><p>${e(detail)}</p>
-          ${i===0?`<a href="${route('transpara',locale,base)}" data-portfolio-click="transpara">${e(t.project)} ↗</a>`:''}
-        </div><figure class="app-still portal-still" aria-hidden="true">${i ? dashboard(t,i) : portalImage(base,'loading="lazy" decoding="async"')}</figure></li>`).join('')}</ol>
-      </div>
+      ${projectCards(t.chapters.map(([category, name, description], i) => ({
+        id: projectIds[i], name, anchor: `portal-case-${i + 1}`, category, description,
+        label: i ? t.concept : t.project,
+        visual: i ? portalDashboard(locale, i) : portalImage(base, 'loading="lazy" decoding="async"'),
+      })), locale, base)}
+      ${actions}
     </div></section>
     <section class="app-band app-paper app-support" aria-labelledby="portal-faq"><div class="app-inner"><h2 id="portal-faq">${e(t.faq)}</h2>
       <div class="service-faq">${local.faqs.map(({question,answer})=>`<details data-faq><summary>${e(question)}</summary><p>${e(answer)}</p></details>`).join('')}</div>

@@ -416,3 +416,42 @@
     display: none;
   }
 }
+
+.service-project-actions,
+.case-summary {
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: .9rem;
+  color: var(--forest);
+  background: var(--pale);
+}
+.service-project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.service-project-actions > strong {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.2;
+  max-width: 25ch;
+  text-wrap: balance;
+}
+.case-summary {
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.case-summary dt { font-size: .85rem; font-weight: 600; color: var(--green); }
+.case-summary dd { margin: .45rem 0 0; max-width: 41ch; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.4; }
+.case-dashboard { padding: 6%; border-radius: 1rem; background: var(--forest); }
+.case-dashboard .portal-ui { font-size: clamp(.55rem, 1.2vw, 1rem); }
+.case-enquiry { background: var(--forest); color: white; }
+.case-enquiry h2 { color: white; text-wrap: balance; }
+.case-enquiry .service-actions .pill:first-child { background: var(--mint); color: var(--forest); }
+.case-enquiry .service-actions .pill:first-child:hover { background: white; }
+.case-enquiry .service-actions .pill:focus-visible { outline-color: white; }
+@media (max-width: 38rem) {
+  :is(.service-project-actions, .case-enquiry) .service-actions { width: 100%; }
+  :is(.service-project-actions, .case-enquiry) .pill { flex: 1 1 100%; }
+}

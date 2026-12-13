@@ -31,6 +31,7 @@ function renderPage(page, locale, pages) {
       : link(text.html, local.path),
   ];
 
+  if (page.type === 'project') parts.push(local.caseType, local.caseGoal, local.caseResult);
   if (page.author) parts.push(page.author + (page.dateModified ? ' · ' + page.dateModified : ''));
   if (local.externalUrl) parts.push(link(local.externalLabel, local.externalUrl));
   if (local.bodyMarkdown) parts.push(local.bodyMarkdown);
@@ -40,8 +41,8 @@ function renderPage(page, locale, pages) {
   for (const section of [...sections, local.landing?.pricing, local.landing?.guides].filter(Boolean)) {
     parts.push(`## ${section.heading}`, section.text);
     if (section.id && section.label) parts.push(link(section.label, getPage(section.id)[locale].path));
-    for (const { name, url, text: summary } of section.references ?? []) {
-      parts.push(`### ${name}`, summary, link(name, url));
+    for (const { name, id, text: summary } of section.references ?? []) {
+      parts.push(`### ${name}`, summary, link(name, getPage(id)[locale].path));
     }
     if (section.followUp) parts.push(section.followUp);
     if (section.items?.length) parts.push(section.items.map((item) => `- ${item}`).join('\n'));

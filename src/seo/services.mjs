@@ -68,7 +68,7 @@ export const services = [
         heading: 'So entsteht dein Markenauftritt',
         text: 'Wir nehmen eine typische Kundenfrage und prüfen gemeinsam, ob die Antwort bereits auf deiner Startseite zu finden ist. Dann testen wir, wie sich dieselbe Botschaft in einer kurzen Offerte liest. Dein Team erhält Textbeispiele und Vorgaben für die Gestaltung.',
       },
-      { heading: 'Gestaltungsbeispiel', text: 'Auf der Broschüre ist Platz für ein Foto, auf der runden Trinkflasche ist der Platz begrenzt. Das illustrative Konzept zeigt, wie eine einfache Bergsilhouette die Teile einer Serie verbindet.' },
+      { id: 'alpine-brand', label: 'Fallstudie ansehen', heading: 'Gestaltungsbeispiel', text: 'Auf der Broschüre ist Platz für ein Foto, auf der runden Trinkflasche ist der Platz begrenzt. Das illustrative Konzept zeigt, wie eine einfache Bergsilhouette die Teile einer Serie verbindet.' },
     ],
   }, {
     heading: 'Marketing & branding',
@@ -118,7 +118,7 @@ export const services = [
         heading: 'How we develop your brand',
         text: 'We take a question customers often ask and check whether the homepage answers it. Then we try the same message in a short proposal. Your team receives examples and guidelines for future designs.',
       },
-      { heading: 'Design example', text: 'A brochure has space for a photograph. A cycling bottle has a narrow, curved surface. This illustrative concept uses a simple mountain silhouette to tie the range together.' },
+      { id: 'alpine-brand', label: 'View case study', heading: 'Design example', text: 'A brochure has space for a photograph. A cycling bottle has a narrow, curved surface. This illustrative concept uses a simple mountain silhouette to tie the range together.' },
     ],
   }, { file: 'branding-concept.webp', width: 1200, height: 800 }, ['compass', 'pen', 'chat-round-line']),
   service('web-development', 'web', 'webentwicklung', 'web-development', {
@@ -190,22 +190,22 @@ export const services = [
         heading: 'Referenzen',
         references: [
           {
-            id: 'rail-cycles', name: 'RAIL Cycles', url: 'https://railcycles.ch/', action: 'Website ansehen',
+            id: 'rail-cycles', name: 'RAIL Cycles',
             ...referenceImages.rail, imageAlt: 'Startseite von RAIL Cycles mit einem handgefertigten Stahlvelo',
             text: 'Zweisprachige Website für eine Velowerkstatt. Vier Modelle haben eigene Detailseiten mit direkter Anfrage beim Rahmenbauer.',
           },
           {
-            id: 'transpara', name: 'TransPARA', url: 'https://marknate-ch.github.io/transpara/v3/', action: 'Demo ansehen',
+            id: 'transpara', name: 'TransPARA',
             ...referenceImages.transpara, imageAlt: 'Startseite der TransPARA-Demo mit einem Gleitschirm über Teneriffa',
             text: 'Buchungsdemo für einen Shuttle auf Teneriffa. Reisende wählen ein Datum sowie einzelne Plätze oder das ganze Fahrzeug.',
           },
           {
-            id: 'physio-beckenboden-yoga', name: 'Evi Winkler', url: 'https://physio-beckenboden-yoga.de/', action: 'Website ansehen',
+            id: 'physio', name: 'Evi Winkler',
             ...referenceImages.evi, imageAlt: 'Startseite der Praxiswebsite mit Blick in einen Behandlungsraum',
             text: 'Praxiswebsite mit klaren Einstiegen für Physiotherapie, Beckenboden und Yoga. Die Kontaktdaten sind am Handy schnell erreichbar.',
           },
           {
-            id: 'recz', name: 'RECZ', url: 'https://abu-projects.github.io/recz-search/', action: 'Webprojekt ansehen',
+            id: 'recz', name: 'RECZ',
             ...recz, imageAlt: 'Drei Smartphones mit Startseite, Einführung und Anmeldung von RECZ',
             text: 'Eine englischsprachige Suchoberfläche aus dem Portfolio von Abu Designs.',
           },
@@ -280,22 +280,22 @@ export const services = [
         heading: 'Project references',
         references: [
           {
-            id: 'rail-cycles', name: 'RAIL Cycles', url: 'https://railcycles.ch/', action: 'Visit website',
+            id: 'rail-cycles', name: 'RAIL Cycles',
             ...referenceImages.rail, imageAlt: 'RAIL Cycles homepage featuring a handmade steel bicycle',
             text: 'A bilingual website for a bicycle workshop. Each of the four model pages offers a direct way to contact the framebuilder.',
           },
           {
-            id: 'transpara', name: 'TransPARA', url: 'https://marknate-ch.github.io/transpara/v3/', action: 'View demo',
+            id: 'transpara', name: 'TransPARA',
             ...referenceImages.transpara, imageAlt: 'TransPARA demo homepage with a paraglider over Tenerife',
             text: 'A booking demo for a shuttle in Tenerife. Travellers can choose a date and select individual seats or the whole vehicle.',
           },
           {
-            id: 'physio-beckenboden-yoga', name: 'Evi Winkler', url: 'https://physio-beckenboden-yoga.de/', action: 'Visit website',
+            id: 'physio', name: 'Evi Winkler',
             ...referenceImages.evi, imageAlt: 'Clinic homepage showing a treatment room',
             text: 'A clinic website with clear paths to physiotherapy, pelvic health and yoga. Contact details are easy to find on a phone.',
           },
           {
-            id: 'recz', name: 'RECZ', url: 'https://abu-projects.github.io/recz-search/', action: 'Explore web project',
+            id: 'recz', name: 'RECZ',
             ...recz, imageAlt: 'Three phones showing the RECZ welcome, introduction and sign-in screens',
             text: 'An English-language search interface from the Abu Designs portfolio.',
           },

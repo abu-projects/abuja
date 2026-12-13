@@ -121,6 +121,10 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         </li>`).join("")}
       </ul>` : ""}
     </section>` : sections.map(renderSection).join("")}
+    <div class="service-project-actions">
+      <strong>${locale === "de" ? "Hast du ein ähnliches Projekt im Kopf?" : "Have a similar project in mind?"}</strong>
+      ${actions}
+    </div>
     ${pricing ? renderSection(pricing) : ""}
     ${guides ? renderSection(guides) : ""}
     ${renderGuideTools(page, locale, base)}

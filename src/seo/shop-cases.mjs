@@ -12,12 +12,15 @@ export const shopCases = [
       heading: 'WeShop · Ein konfigurierbarer Onlineshop',
       description: 'Entdecke die öffentliche Shop-Demo und erfahre, wie das Team im Hintergrund Varianten, Lagerbestände, Bestellungen und Rücksendungen verwaltet.',
       intro: 'Mit WeShop verwaltest du Sortiment, Bestellungen und Retouren an einem Ort. Probiere die englische Shop-Demo von Abu Designs aus und sieh dir hier an, wie dein Team eine Bestellung bearbeitet.',
+      caseType: 'Shop-Demo · WeShop',
+      caseGoal: 'Eine Produktvariante auswählen und die Menge ändern.',
+      caseResult: 'In der öffentlichen Demo lässt sich der Einkauf bis zum Warenkorb testen.',
       imageAlt: 'House of R-Martin auf einem Laptop mit der Leinenkollektion im Onlineshop',
       externalLabel: 'WeShop-Demo auf Englisch öffnen',
       sections: [
         {
           heading: 'Ein Produkt auswählen',
-          text: 'Öffne eine Kollektion, wähle einen Artikel und prüfe die verfügbaren Varianten. Lege eine Variante in den Warenkorb und ändere die Menge. Um die Auswahl zu testen, brauchst du keine Bestellung abzuschicken.',
+          text: 'Stell dir vor, du möchtest zwei Hemden in derselben Grösse kaufen. Ein Blick auf den Bestand aller Hemden hilft dir dabei wenig. Öffne in der Demo eine Kollektion, wähle eine verfügbare Variante und ändere im Warenkorb die Menge. Dafür musst du keine Bestellung abschicken.',
         },
         {
           heading: 'Bestände verwalten',
@@ -25,7 +28,7 @@ export const shopCases = [
         },
         {
           heading: 'Eine Bestellung bearbeiten',
-          text: 'Die interne Verwaltung trennt Zahlung und Versand. Das Team kann eine Notiz hinterlegen, die Sendungsnummer ergänzen und eine Retoure oder einen Umtausch bearbeiten. Diese Funktionen sind dem Team vorbehalten. In der öffentlichen Demo siehst du die Sicht der Kundschaft.',
+          text: 'Ein bezahltes Paket kann noch im Lager stehen. Deshalb führt die interne Verwaltung Zahlung und Versand getrennt. Das Team kann eine Notiz hinterlegen, die Sendungsnummer ergänzen und eine Retoure oder einen Umtausch bearbeiten. Diese Funktionen sind dem Team vorbehalten. In der öffentlichen Demo siehst du die Sicht der Kundschaft.',
         },
         {
           heading: 'Was sich für deinen Shop ändert',
@@ -40,12 +43,15 @@ export const shopCases = [
       heading: 'WeShop · A configurable online shop',
       description: 'Explore the public storefront and see how the team behind it handles product variants, stock, orders and returns.',
       intro: 'Manage your catalogue, orders and returns in WeShop. Try the customer view in the public demo by Abu Designs, then see how your team handles an order below.',
+      caseType: 'Storefront demo · WeShop',
+      caseGoal: 'Choose a product variant and adjust the quantity.',
+      caseResult: 'The public demo takes shoppers from a collection to their basket.',
       imageAlt: 'House of R-Martin storefront displaying its linen collection on a laptop',
       externalLabel: 'Open the WeShop demo',
       sections: [
         {
           heading: 'Choose a product',
-          text: 'Browse a collection, open an item and check the available options. Add a variant to the basket and change the quantity. You can try these steps without placing an order.',
+          text: 'Suppose you want two shirts in the same size. The total number of shirts in stock tells you little about whether you can buy that pair. In the demo, open a collection, choose an available variant and change the quantity in your basket. You can stop there without placing an order.',
         },
         {
           heading: 'Manage stock',
@@ -53,7 +59,7 @@ export const shopCases = [
         },
         {
           heading: 'Handle the order',
-          text: 'In the admin area, staff track payment and shipping separately. They can leave an internal note, add a tracking number and handle a return or exchange. These controls are for staff. The public demo shows the customer view.',
+          text: 'An order can be paid for and still be waiting in the warehouse. The admin area tracks payment and shipping separately. They can leave an internal note, add a tracking number and handle a return or exchange. These controls are for staff. The public demo shows the customer view.',
         },
         {
           heading: 'What changes for your shop',
@@ -71,11 +77,14 @@ export const shopCases = [
       heading: 'House of R-Martin · Vom Lookbook zur passenden Grösse',
       description: 'Wie der Entwurf für einen Modeshop die Kollektion, eine Grössentabelle und die Verfügbarkeit einzelner Varianten miteinander verbindet.',
       intro: 'Eine Kollektion vermittelt einen Stil. Vor dem Kauf eines Hemds zählt eine viel konkretere Frage. Passt mir das Modell und ist es in meiner Grösse verfügbar? Der Entwurf aus dem Portfolio von Abu Designs verbindet beide Schritte.',
+      caseType: 'Designentwurf · Modeshop',
+      caseGoal: 'Ein Hemd aus dem Lookbook in der passenden Grösse finden.',
+      caseResult: 'Die Produktseite zeigt Passform und Verfügbarkeit bei der Grössenwahl.',
       imageAlt: 'Startseite von House of R-Martin mit dem Lookbook einer Leinenkollektion',
       sections: [
         {
           heading: 'Über die Kollektion einsteigen',
-          text: 'Auf der Startseite zeigt ein Lookbook, wie sich die Teile der Leinenkollektion kombinieren lassen. Wer bereits ein bestimmtes Kleidungsstück sucht, kann im Entwurf direkt über die Produktkategorie einsteigen.',
+          text: 'Ein Bild im Lookbook zeigt ein ganzes Outfit. Vielleicht interessiert dich aber nur das Hemd. Im Entwurf gibt es zwei Einstiege. Du kannst die Kombinationen der Leinenkollektion auf der Startseite ansehen oder über die Produktkategorie gezielt nach Hemden suchen.',
         },
         {
           heading: 'Eine Grösse wählen',
@@ -83,7 +92,7 @@ export const shopCases = [
         },
         {
           heading: 'Die letzten Fragen vor dem Kauf',
-          text: 'Aufklappbare Bereiche erklären Material, Pflege, Versand und Rückgabe. Auf dem Handy bleibt die Aktion für den Warenkorb beim Scrollen erreichbar. Der Entwurf zeigt, wie sich diese Informationen direkt beim Produkt unterbringen lassen.',
+          text: 'Kann ich das Hemd zu Hause waschen? Was passiert, wenn es doch nicht passt? Aufklappbare Bereiche erklären Material, Pflege, Versand und Rückgabe direkt beim Produkt. Auf dem Handy bleibt die Schaltfläche für den Warenkorb erreichbar, auch wenn du gerade die Pflegehinweise liest.',
         },
       ],
     },
@@ -94,11 +103,14 @@ export const shopCases = [
       heading: 'House of R-Martin · From lookbook to size selection',
       description: 'See how a fashion shop design brings together collection photography, a size guide and availability for individual variants.',
       intro: 'A collection sets the style. Someone about to buy a shirt has a more specific question. Will it fit, and is my size available? This design from the Abu Designs portfolio connects the two decisions.',
+      caseType: 'Design concept · Fashion store',
+      caseGoal: 'Find a shirt from the lookbook in the right size.',
+      caseResult: 'Shoppers can check fit and availability as they select a size.',
       imageAlt: 'House of R-Martin homepage with the linen collection lookbook',
       sections: [
         {
           heading: 'Browse the collection',
-          text: 'The homepage lookbook pairs pieces from the linen collection. Shoppers who already have a particular garment in mind can go straight to the relevant category in the design.',
+          text: 'A lookbook photograph shows an entire outfit. You might only want the shirt. The design gives you two ways in. Browse combinations from the linen collection on the homepage or head straight to the shirt category.',
         },
         {
           heading: 'Choose a size',
@@ -106,13 +118,13 @@ export const shopCases = [
         },
         {
           heading: 'Check the details before buying',
-          text: 'Expandable sections cover fabric, care, shipping and returns. On a phone, the add-to-bag action stays within reach while shoppers scroll. The design keeps these decisions on the product page.',
+          text: 'Can I wash this shirt at home? What if it turns out to be the wrong size? Expandable sections on the product page cover fabric, care, shipping and returns. On a phone, the add-to-bag button stays within reach while you scroll through the care instructions.',
         },
       ],
     },
   },
   {
-    id: 'naturprodukte', type: 'project', related: ['ecommerce', 'weshop'],
+    id: 'naturprodukte', type: 'project', related: ['ecommerce', 'app-development', 'weshop'],
     de: {
       ...naturalProducts,
       path: '/praxis/naturprodukte/',
@@ -120,11 +132,18 @@ export const shopCases = [
       heading: 'Ageba Press · Naturprodukte aus Matrouh',
       description: 'Vom Produktkatalog bis zur Rechnung im Kundenkonto. Ein Onlineshop für Naturprodukte zeigt, wie Verkauf und Versand zusammenspielen.',
       intro: 'Ageba Press verkauft Naturprodukte aus Matrouh, darunter Olivenöl. Bei diesem Shop aus dem Portfolio von Abu Designs reicht der Ablauf vom Erfassen des Sortiments bis zur Rechnung im Kundenkonto.',
+      caseType: 'Onlineshop · Naturprodukte',
+      caseGoal: 'Eine Bestellung vom Lager bis zur Rechnung verfolgen.',
+      caseResult: 'Das Team erfasst den Versand, die Kundschaft findet die Rechnung im Konto.',
       imageAlt: 'Olivenöl von Ageba Press vor einem Olivenhain mit arabischer Beschriftung',
       sections: [
         {
+          heading: 'Vom Produktfoto zum Sortiment',
+          text: 'Auf dem Handy füllt das Bild der Olivenölflasche schnell den Bildschirm. Wie findet man von hier aus die passende Variante? Der Weg führt vom Bild zur Kollektion und dort zur verfügbaren Auswahl.',
+        },
+        {
           heading: 'Das Sortiment pflegen',
-          text: 'Das Team kann Produktdaten als Tabelle importieren, Artikel in Kollektionen ordnen und den Bestand je Variante anpassen. So lässt sich auch nach einer Inventur eine einzelne Variante korrigieren.',
+          text: 'Beim Einrichten eines Sortiments geht es um viele Artikel auf einmal. Nach einer Inventur stimmt vielleicht nur eine einzige Menge nicht. Für den ersten Fall kann das Team Produktdaten als Tabelle importieren und Artikel in Kollektionen ordnen. Für den zweiten lässt sich der Bestand einer einzelnen Variante korrigieren.',
         },
         {
           heading: 'Vom Auftrag zum Paket',
@@ -132,7 +151,7 @@ export const shopCases = [
         },
         {
           heading: 'Nach dem Kauf',
-          text: 'Im eigenen Konto kann die Kundschaft den Bestellverlauf einsehen und die Rechnung öffnen. Bei einer Rückfrage beziehen sich beide Seiten auf dieselbe Bestellung.',
+          text: 'Wer mehrmals Olivenöl bestellt hat und eine bestimmte Rechnung braucht, öffnet den Bestellverlauf im eigenen Konto. Von der passenden Bestellung aus lässt sich die Rechnung aufrufen. Bei einer Rückfrage können sich beide Seiten auf denselben Auftrag beziehen.',
         },
       ],
     },
@@ -143,11 +162,18 @@ export const shopCases = [
       heading: 'Ageba Press · Natural products from Matrouh',
       description: 'Follow a natural products shop from catalogue management to dispatch and the invoice in a customer’s account.',
       intro: 'Ageba Press sells natural products from Matrouh, including olive oil. This shop from the Abu Designs portfolio connects the work of maintaining a catalogue with the order details customers see after checkout.',
+      caseType: 'Online shop · Natural products',
+      caseGoal: 'Follow an order from stock check to invoice.',
+      caseResult: 'Staff record dispatch and customers can retrieve the invoice in their account.',
       imageAlt: 'Ageba Press olive oil in front of an olive grove with Arabic lettering',
       sections: [
         {
+          heading: 'From a photo to the collection',
+          text: 'A bottle of olive oil can fill a phone screen. How does someone who likes what they see find the right product? The mobile shopping journey starts with that photo, leads into the collection and ends with a choice of available variants.',
+        },
+        {
           heading: 'Maintain the catalogue',
-          text: 'Staff can import product data from a spreadsheet, organise items into collections and adjust stock per variant. After a stocktake they can correct the count for a single variant.',
+          text: 'Setting up the catalogue means handling many products at once. After a stocktake, a single count might need correcting. Staff can import a spreadsheet and organise items into collections for the initial setup, then adjust stock for just one variant when necessary.',
         },
         {
           heading: 'From order to dispatch',
@@ -155,7 +181,7 @@ export const shopCases = [
         },
         {
           heading: 'After the purchase',
-          text: 'Customers can sign in to review their order history and open their invoice. If a question comes up, both sides can refer to the same order.',
+          text: 'Someone who regularly buys olive oil might need the invoice for a particular delivery. They can sign in, find the purchase in their order history and open its invoice. If they need help, the customer and the team can refer to the same order.',
         },
       ],
     },
