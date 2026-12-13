@@ -72,7 +72,7 @@ export const articles = [
           shareImage: { path: `/assets/imgs/articles/${quoteComparison}-social.jpg`, width: 1200, height: 630 },
         },
       ],
-    }),
+    }, { dateModified: '2026-12-13' }),
     excludeRelated: ['website-cost'],
   },
   editorial('von-wix-zur-individuellen-website', ['website-planning', 'relaunch', 'website-budget'], {
@@ -94,7 +94,7 @@ export const articles = [
   editorial('website-cost', ['website-budget', 'website-planning'], {
     de: ['website-kosten-kmu-schweiz', 'Kosten & Budget', 'Vergleiche Schweizer Richtpreise für Websites und rechne am Beispiel einer Praxis aus, was Aufbau und Betrieb über fünf Jahre kosten.', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'],
     en: ['website-cost-swiss-sme', 'Costs & Budget', 'Compare Swiss website price ranges and use a sample practice website to work out what you would spend over five years.', 'Calculator, notebook and laptop on a desk'],
-  }, { dateModified: '2026-12-12' }),
+  }, { dateModified: '2026-12-13' }),
   editorial('multilingual-website', ['website-planning', 'relaunch'], {
     de: ['mehrsprachige-website-schweiz', 'Internationalisierung', 'So planst du Sprachversionen, Seitenadressen, Übersetzungen und Kontaktformulare für eine mehrsprachige Website in der Schweiz.', 'Varianten eines Website-Layouts als Ausdrucke auf einem Tisch'],
     en: ['multilingual-website-switzerland', 'Internationalisation', 'Plan language versions, URLs, translations and contact forms for a multilingual business website in Switzerland.', 'Printed variations of a website layout on a table'],

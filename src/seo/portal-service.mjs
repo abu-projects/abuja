@@ -1,3 +1,4 @@
+import { appSwitcher, appPreview } from './mobile-service-preview.mjs';
 import { renderGuideTools } from './guide-tools.mjs';
 import { contactActions } from '../ui/contact-actions.mjs';
 import { solarIcon } from '../ui/solar-icons.mjs';
@@ -65,6 +66,19 @@ export const portalAssets = [transpara];
 const route = (id, locale, base) => e(href(getPage(id)[locale].path, base));
 const portalImage = (base, attrs = '') => `<img src="${e(href('/' + transpara, base))}" alt="" width="1440" height="850" ${attrs}>`;
 
+function bookingPreview(locale) {
+  const de = locale === 'de';
+  const titles = de ? ['Anfrage senden', 'Termin prüfen', 'Termin bestätigt'] : ['Send request', 'Review slot', 'Booking confirmed'];
+  const status = de ? ['Anfragen →', 'In Prüfung', 'Bestätigt ✓'] : ['Request →', 'In review', 'Confirmed ✓'];
+  const slots = ['09.00', '10.30', '14.00'];
+  return appPreview(locale, titles.map((title, i) => `
+    <div class="portal-chrome"><i></i><i></i><i></i><span></span></div>
+    <div class="slot-preview"><small>0${i+1} / 03</small><b>${title}</b>
+      <div class="slot-grid">${slots.map(slot => `<i>${slot}</i>`).join('')}</div>
+      <span>${status[i]}</span>
+    </div>`), de ? 'Von der Terminanfrage zur Bestätigung' : 'From appointment request to confirmation');
+}
+
 function dashboard(t, index) {
   const [overview, requests, documents, metrics, complete, open, request, status, meeting, review, assignee, support, ops, queue] = t.dashboard;
   return `<div class="portal-ui portal-ui--${index}">
@@ -98,9 +112,10 @@ export function renderPortalService(page, locale, base, breadcrumbs) {
   return `<div class="mobile-service portal-service">
     <section class="app-band app-hero" aria-labelledby="service-title"><div class="app-inner">
       ${breadcrumbs}
+      ${appSwitcher(page.id, locale, base)}
       <div class="app-hero-grid"><div><p class="app-kicker">${e(t.kicker)}</p><h1 id="service-title">${e(local.heading)}</h1>
       <p class="lead">${e(local.intro)}</p>${actions}<a class="app-hero-link" href="#portal-work">${e(t.jump)} ↓</a></div>
-      <div class="app-hero-stage portal-hero-stage" aria-hidden="true"><div class="app-hero-device portal-browser"><div class="portal-chrome"><i></i><i></i><i></i><span></span></div>${dashboard(t,1)}</div></div></div>
+      ${bookingPreview(locale)}</div>
     </div></section>
     <section class="app-band app-paper" aria-labelledby="portal-process"><div class="app-inner">
       <h2 id="portal-process">${e(t.process)}</h2><ul class="app-cards" role="list">${t.cards.map(([icon, title, body]) => `<li><div class="app-icon">${solarIcon(icon)}</div><h3>${e(title)}</h3><p>${e(body)}</p></li>`).join('')}</ul>

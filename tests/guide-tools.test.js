@@ -20,6 +20,8 @@ test('Swiss reference budgets include a single build and all months of operation
 
 test('custom figures replace the chosen reference and allow zero', () => {
   const site = guides.web.scenarios[0];
+  // Reproduce the 24-month example in the Swiss quote comparison guide.
+  assert.deepEqual(calculateBudget(site, 2, '500', '150').total, [4100, 4100]);
   assert.deepEqual(calculateBudget(site, 5, '8000', '25').total, [9500, 9500]);
   assert.equal(formatCost(calculateBudget(site, 5, '8000', '25').total, 'en'), 'CHF 9,500');
   assert.deepEqual(calculateBudget(site, 1, '', '0').total, site.setup);

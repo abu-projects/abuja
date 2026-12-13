@@ -1,3 +1,5 @@
+@import "./website-pricing.css";
+
 .seo-page[data-page-type="service"] {
   background: #faf9f5;
 }

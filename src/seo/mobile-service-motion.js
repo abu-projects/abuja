@@ -27,6 +27,56 @@ export function appStoryPose(position, count = 3, narrow = false) {
   };
 }
 
+// The hero unfolds once. On a phone, pass the same three steps through the centre in order.
+export function previewPose(progress, narrow) {
+  const p = clamp(progress);
+  const tilt = 1 - smooth(p / .48);
+  const open = smooth((p - .28) / .67);
+  const current = smooth((p - .12) / .3) + smooth((p - .56) / .3);
+  return {
+    rotateY: tilt * (narrow ? -10 : -23),
+    rotateZ: tilt * (narrow ? -3 : -7),
+    scale: narrow ? 1 : mix(1.34, 1, open),
+    spread: mix(23, 109, open),
+    fan: 8 * (1 - open),
+    panels: narrow ? [0, 1, 2].map(index => {
+      const offset = index - current;
+      const distance = Math.abs(offset);
+      return {
+        slide: offset * 41,
+        lift: distance * 3,
+        depth: -distance * 90,
+        lean: offset * 5,
+        scale: 1 - distance * .12,
+        visibility: 1 - smooth(distance / 1.65),
+      };
+    }) : [],
+  };
+}
+
+function paintPreview(preview, panels, narrow, heroTop) {
+  const rect = preview.getBoundingClientRect();
+  if (rect.bottom < 0 || rect.top > innerHeight) return;
+  const progress = narrow
+    ? (.83 * innerHeight - rect.top - rect.height / 2) / (.55 * innerHeight)
+    : -heroTop / Math.max(1, (rect.top - heroTop) * .85);
+  const pose = previewPose(progress, narrow);
+  preview.style.setProperty('--deck-y', pose.rotateY + 'deg');
+  preview.style.setProperty('--deck-z', pose.rotateZ + 'deg');
+  preview.style.setProperty('--deck-scale', pose.scale);
+  preview.style.setProperty('--spread', pose.spread + '%');
+  preview.style.setProperty('--fan', pose.fan + 'deg');
+  pose.panels.forEach((step, index) => {
+    const { style } = panels[index];
+    style.setProperty('--slide', step.slide + '%');
+    style.setProperty('--lift', step.lift + '%');
+    style.setProperty('--depth', step.depth + 'px');
+    style.setProperty('--lean', step.lean + 'deg');
+    style.setProperty('--panel-scale', step.scale);
+    style.setProperty('--visibility', step.visibility);
+  });
+}
+
 function init() {
   const story = document.querySelector('[data-app-story]');
   const phone = story?.querySelector('[data-app-phone]');
@@ -39,7 +89,8 @@ function init() {
   const screens = [...stage.querySelectorAll('[data-app-screen]')];
   const backdrops = [...stage.querySelectorAll('[data-app-backdrop]')];
   const hero = document.querySelector('.app-hero');
-  const heroDevice = hero?.querySelector('.app-hero-device');
+  const preview = hero?.querySelector('.app-preview');
+  const panels = preview?.querySelectorAll('[data-preview-step]');
   let frame = 0, active = -1;
 
   function paint() {
@@ -47,11 +98,7 @@ function init() {
     if (reduce.matches || !steps.length) return;
     const box = story.getBoundingClientRect();
     const probe = innerHeight * (narrow.matches ? .42 : .48);
-    if (heroDevice && hero?.getBoundingClientRect().bottom > 0) {
-      const p = clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight));
-      heroDevice.style.setProperty('--app-hero-y', p * 34 + 'px');
-      heroDevice.style.setProperty('--app-hero-ry', mix(-16, 5, p) + 'deg');
-    }
+    if (panels?.length === 3) paintPreview(preview, panels, narrow.matches, hero.getBoundingClientRect().top);
     if (box.bottom < 0 || box.top > innerHeight) return;
     const idx = Math.max(0, steps.findLastIndex(step => step.getBoundingClientRect().top <= probe));
     const rect = steps[idx].getBoundingClientRect();
@@ -76,15 +123,22 @@ function init() {
   function sync() {
     if (reduce.matches) {
       delete story.dataset.motion;
-      heroDevice?.style.removeProperty('--app-hero-y');
-      heroDevice?.style.removeProperty('--app-hero-ry');
+      if (preview) {
+        delete preview.dataset.motion;
+        preview.removeAttribute('style');
+        panels.forEach(panel => panel.removeAttribute('style'));
+      }
     } else {
       story.dataset.motion = 'on';
+      if (panels?.length === 3) preview.dataset.motion = 'on';
       queue();
     }
   }
   reduce.addEventListener?.('change', sync);
-  narrow.addEventListener?.('change', queue);
+  narrow.addEventListener?.('change', () => {
+    panels?.forEach(panel => panel.removeAttribute('style'));
+    queue();
+  });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue, { passive: true });
   sync();

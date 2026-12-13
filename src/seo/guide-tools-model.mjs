@@ -20,7 +20,7 @@ export const guides = {
   },
 };
 
-export const horizons = [1, 3, 5];
+export const horizons = [1, 2, 3, 5];
 export const maxCost = 9999999;
 
 // Empty fields use the published reference. An explicit zero overrides it.

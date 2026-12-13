@@ -1,3 +1,4 @@
+import { appSwitcher, shopAppPreview, previewAssets } from './mobile-service-preview.mjs';
 import { contactActions } from '../ui/contact-actions.mjs';
 import { solarIcon } from '../ui/solar-icons.mjs';
 import { renderGuideTools } from './guide-tools.mjs';
@@ -8,7 +9,7 @@ const art = [
   { id: 'recz', image: 'recz.webp', name: 'RECZ' },
   { id: 'naturprodukte', image: 'ageba.webp', name: 'Ageba Press' },
 ];
-export const mobileServiceAssets = art.map(({ image }) => 'assets/imgs/work/' + image);
+export const mobileServiceAssets = [...previewAssets, ...art.map(({ image }) => 'assets/imgs/work/' + image)];
 
 const localeCopy = {
   de: {
@@ -96,6 +97,7 @@ export function renderMobileService(page, locale, base, breadcrumbs) {
   return `<div class="mobile-service">
     <section class="app-band app-hero" aria-labelledby="service-title"><div class="app-inner">
       ${breadcrumbs}
+      ${appSwitcher(page.id, locale, base)}
       <div class="app-hero-grid"><div>
         <p class="app-kicker">${fmt(t.label)}</p>
         <h1 id="service-title">${fmt(local.heading)}</h1>
@@ -103,9 +105,7 @@ export function renderMobileService(page, locale, base, breadcrumbs) {
         ${actions}
         <a class="app-hero-link" href="#app-projects">${fmt(t.workLink)} ↓</a>
       </div>
-      <div class="app-hero-stage" aria-hidden="true"><div class="app-hero-device">
-        <div class="app-generic-top"></div><div class="app-generic-art"></div><div class="app-generic-cards"><i></i><i></i><i></i></div><div class="app-generic-bar"></div>
-      </div></div></div>
+      ${shopAppPreview(locale, base)}</div>
     </div></section>
     <section class="app-band app-paper" aria-labelledby="app-process"><div class="app-inner">
       <h2 id="app-process">${fmt(t.process)}</h2>

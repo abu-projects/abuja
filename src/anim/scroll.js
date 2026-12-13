@@ -27,7 +27,7 @@ export function mountMotion() {
       // Visibility is only changed on desktop; mobile retains every service.
     });
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    count.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
+    count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
     state.dirty = true;
     document.dispatchEvent(new CustomEvent('marknate:service', { detail: { index, card: cards[index].dataset.service } }));
   }
@@ -53,7 +53,7 @@ export function mountMotion() {
         invalidateOnRefresh: true, anticipatePin: 1,
         onUpdate: (self) => {
           state.serviceProgress = self.progress;
-          const index = Math.min(4, Math.floor(self.progress * 5));
+          const index = Math.min(cards.length - 1, Math.floor(self.progress * cards.length));
           if (index !== state.service) activate(index);
         },
       });
@@ -68,7 +68,7 @@ export function mountMotion() {
   const handlers = buttons.map((button, index) => {
     const handler = () => {
       if (serviceTrigger) {
-        const y = serviceTrigger.start + (index + .45) / 5 * (serviceTrigger.end - serviceTrigger.start);
+        const y = serviceTrigger.start + (index + .45) / cards.length * (serviceTrigger.end - serviceTrigger.start);
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     };

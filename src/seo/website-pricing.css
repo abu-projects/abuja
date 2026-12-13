@@ -1,0 +1,76 @@
+.website-price-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.service-text-section#website-price {
+  max-width: none;
+}
+
+#website-price > p {
+  max-width: 76ch;
+}
+
+.website-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem clamp(1.5rem, 5vw, 5rem);
+  margin-block: .75rem;
+  padding: clamp(1.2rem, 3.5vw, 3rem);
+  border-radius: .75rem;
+  color: var(--paper);
+  background: var(--forest);
+}
+
+.website-price > div:first-child {
+  flex: 1 1 15rem;
+}
+
+.website-price > div:last-child {
+  flex: 2 1 22rem;
+  display: grid;
+  gap: .6rem;
+}
+
+.website-price p {
+  color: inherit;
+}
+
+.website-price-amount {
+  margin: .5rem 0 1.25rem;
+}
+
+.website-price-amount strong {
+  white-space: nowrap;
+  font-size: clamp(1.8rem, 4vw, 3.25rem);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.website-price-amount small {
+  display: block;
+}
+
+.website-price .pill {
+  padding: .7rem 1rem;
+  border-radius: .45rem;
+  color: var(--forest);
+  background: var(--mint);
+  text-align: center;
+}
+
+.website-price .pill:hover {
+  background: var(--paper);
+}
+
+.website-price .pill:focus-visible {
+  outline-color: var(--paper);
+}
+
+.website-price .website-price-renewal {
+  color: var(--line);
+  font-size: .92rem;
+}

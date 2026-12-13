@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { appStoryPose } from '../src/seo/mobile-service-motion.js';
+import { appStoryPose, previewPose } from '../src/seo/mobile-service-motion.js';
 import { getPage } from '../src/seo/site.mjs';
 import { renderPage } from '../src/seo/render.mjs';
 
@@ -44,5 +44,45 @@ test('web apps have their own bilingual route, three storyboard chapters and pre
     assert.ok(html.includes('/tanja' + getPage('app-development')[locale].path));
     assert.ok(html.includes('/tanja' + getPage('web-app-cost')[locale].path));
     assert.match(html, /<option selected>Web[ -][aA]pp &amp; [^<]+<\/option>/);
+  }
+});
+
+
+test('preview straightens before unfolding and reverses with scroll', () => {
+  const stack = previewPose(0, false);
+  const open = previewPose(1, false);
+  assert.ok(stack.rotateY < 0 && stack.fan > 0 && stack.spread < 40);
+  assert.equal(previewPose(.25, false).spread, stack.spread);
+  assert.equal(Math.abs(previewPose(.5, false).rotateY), 0);
+  assert.ok(open.spread > 100);
+  assert.equal(open.scale, 1);
+  assert.deepEqual(previewPose(-1, false), stack);
+  assert.deepEqual(previewPose(2, false), open);
+  for (const [step, progress] of [0, .5, 1].entries()) {
+    const { panels } = previewPose(progress, true);
+    assert.equal(panels[step].slide, 0);
+    assert.equal(panels[step].visibility, 1);
+    assert.equal(panels.filter(panel => panel.visibility === 1).length, 1);
+  }
+});
+
+test('both app heroes expose a localized service switcher and three concept screens', () => {
+  const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
+  const services = ['app-development', 'web-apps'];
+  for (const locale of ['de', 'en']) {
+    for (const id of services) {
+      const html = renderPage(template, getPage(id), locale, '/tanja/', true);
+      const nav = html.match(/<nav class="app-switcher"[^>]*>(.*?)<\/nav>/s)?.[1];
+      assert.ok(nav);
+      for (const target of services) {
+        const path = '/tanja' + getPage(target)[locale].path;
+        const attribute = id === target ? 'aria-current="page"' : `data-service-click="${target}"`;
+        assert.ok(nav.includes(`href="${path}" ${attribute}>`));
+      }
+      assert.equal((nav.match(/aria-current=/g) ?? []).length, 1);
+      assert.equal((html.match(/data-preview-step=/g) ?? []).length, 3);
+      assert.ok(html.includes(locale === 'de' ? 'Konzept ·' : 'Concept ·'));
+      if (id === 'app-development') assert.ok(html.includes('/tanja/assets/imgs/work/rail-model.webp'));
+    }
   }
 });

@@ -79,10 +79,10 @@ const services = catalog.filter(({ type }) => type === "service");
 for (const [locale, { home }] of Object.entries(locales)) {
   const homepage = contents(home);
   const cards = [...homepage.matchAll(/<article\b[^>]*data-service="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(cards.map(([, card]) => card).sort(), [...new Set(services.map(({ homeCard }) => homeCard))].sort(),
+  assert.deepEqual(cards.map(([, card]) => card).sort(), services.map(({ card }) => card).sort(),
     `Homepage service cards on ${home}`);
   for (const service of services) {
-    const { homeCard: card, id } = service;
+    const { card, id } = service;
     const { path } = service[locale];
     const [, , markup] = cards.find(([, key]) => key === card);
     assert.deepEqual(tags(markup, "a").filter((tag) => tag["data-service-click"] === id).map((tag) => tag.href),
@@ -97,7 +97,7 @@ for (const locale of Object.keys(locales)) {
   const service = webDesign[locale];
   const serviceHtml = contents(service.path);
   const serviceLinks = tags(serviceHtml, "a");
-  assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 2);
+  assert.equal([...serviceHtml.matchAll(/<a\b[^>]*\bdata-contact data-quote>/g)].length, 3);
   assert.ok(serviceHtml.includes(`<option selected>${service.enquiryTopic}</option>`));
   const [, references] = serviceHtml.match(/<section class="service-references">([\s\S]*?)<\/section>/);
   assert.deepEqual(tags(references, "a").map((tag) => tag.href), [
@@ -131,7 +131,8 @@ const quoteGuide = catalog.find(({ id }) => id === "webdesign-offerten-vergleich
 assert.deepEqual(pageLocales(quoteGuide), ["de"], "Swiss German only for the offerten guide");
 const quotePath = quoteGuide.de.path;
 const quoteHtml = contents(quotePath);
-const quoteLinks = tags(quoteHtml, "a");
+// Check editorial links separately from the shared service menu.
+const quoteLinks = tags(quoteHtml.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1], "a");
 assert.equal(tags(quoteHtml, "table").length, 1);
 assert.equal(tags(quoteHtml, "th").filter(({ scope }) => scope === "row").length, 8);
 assert.equal(tags(quoteHtml, "blockquote").length, 1);

@@ -1,10 +1,12 @@
+import { websitePrice } from './website-pricing.mjs';
+
 const project = (heading, text, id, label) => ({ heading, text, id, label });
 const recz = { image: '/assets/imgs/work/recz.webp', imageWidth: 680, imageHeight: 453 };
 
-function service(id, card, deSlug, enSlug, de, en, image, offerIcons, device, homeCard = card) {
+function service(id, card, deSlug, enSlug, de, en, image, offerIcons, device) {
   const shared = image && { image: `/assets/imgs/work/${image.file}`, imageWidth: image.width, imageHeight: image.height };
   return {
-    id, card, homeCard, type: 'service', offerIcons, device,
+    id, card, type: 'service', offerIcons, device,
     de: { path: `/leistungen/${deSlug}/`, ...shared, ...de },
     en: { path: `/en/services/${enSlug}/`, ...shared, ...en },
   };
@@ -48,6 +50,7 @@ export const services = [
     faqs: [
       { question: "Könnt ihr auf einem bestehenden Logo aufbauen?", answer: "Ja. Wir sichten deine bestehenden Materialien und klären, welche Elemente du behalten und weiterentwickeln möchtest." },
       { question: "Muss ich schon eine Website haben?", answer: "Nein. Positionierung, Botschaften und visuelle Richtung können die Grundlage für eine neue Website bilden." },
+      { question: "Was kostet ein Markenauftritt?", answer: "Für Logo, Farben und Schriften kalkulieren wir die Gestaltung einmalig. Vorlagen, laufende Kampagnen und Werbebudget weisen wir bei Bedarf getrennt aus." },
       { question: "Was braucht ihr zum Start?", answer: "Eine Übersicht über dein Angebot, typische Kundenfragen und vorhandene Texte oder Gestaltungsmaterialien genügen für das erste Gespräch." },
     ],
     sections: [
@@ -97,6 +100,7 @@ export const services = [
     faqs: [
       { question: "Can you work with an existing logo?", answer: "Yes. We review your materials and agree which elements to keep and develop further." },
       { question: "Do I need an existing website?", answer: "No. Positioning, messaging and visual direction can be the starting point for a new website." },
+      { question: "How do you price a branding project?", answer: "We quote a one-off fee for a logo, colour palette and typography. Templates, ongoing campaigns and ad spend are separate items if you need them." },
       { question: "What do you need to get started?", answer: "Bring an overview of your offer, common customer questions and any existing copy or design materials." },
     ],
     sections: [
@@ -118,10 +122,10 @@ export const services = [
   }, { file: 'branding-concept.webp', width: 1200, height: 800 }, ['compass', 'pen', 'chat-round-line']),
   service('web-development', 'web', 'webentwicklung', 'web-development', {
     heading: 'Webdesign für KMU in der Schweiz',
-    title: 'Webdesign & Webentwicklung für KMU in der Schweiz | ABUJA',
+    title: 'Website erstellen lassen in der Schweiz · Webdesign für KMU | ABUJA',
     homepageLink: 'Webdesign für KMU ansehen',
     enquiryTopic: 'Neue Website',
-    description: 'Lass deine KMU-Website von ABUJA gestalten oder erneuern. Von der mobilen Landingpage bis zum mehrsprachigen Firmenauftritt mit CMS oder Buchung.',
+    description: `Firmenwebsite für Schweizer KMU ab ${websitePrice}. Bis zu fünf Seiten in einer Sprache, mit Kontaktformular, Hosting und Geschäfts-E-Mail im ersten Jahr.`,
     intro: 'Soll deine Kundschaft eine Offerte anfragen, freie Termine finden oder ein Produkt konfigurieren? Unser Studio in Steinhausen bei Zug gestaltet und entwickelt Websites für Schweizer KMU, vom kompakten Firmenauftritt bis zur individuellen Webanwendung.',
     landing: {
       cards: ['WordPress', 'Individuelle Webentwicklung', 'Statische Websites'],
@@ -143,7 +147,8 @@ export const services = [
       },
     },
     faqs: [
-      { question: "Wie viel kostet eine Website?", answer: "Das hängt unter anderem von Umfang, Sprachen und Funktionen ab. Nach dem Erstgespräch können wir eine Offerte für den vereinbarten Umfang erstellen." },
+      { question: "Wie viel kostet eine Website?", answer: `Eine Firmenwebsite mit bis zu fünf Seiten in einer Sprache beginnt bei ${websitePrice}. Du lieferst Texte und Bilder. Hosting und Geschäfts-E-Mail sind im ersten Jahr inbegriffen.` },
+      { question: "Was zahle ich über zwei Jahre?", answer: "Vor dem Auftrag siehst du in der Offerte den einmaligen Preis und die Kosten für das zweite Jahr. Domain, Lizenzen und eine optionale WordPress-Wartung weisen wir bei Bedarf separat aus." },
       { question: "Kann ich Inhalte später selbst ändern?", answer: "Ja. Wenn du Inhalte selbst pflegen möchtest, planen wir ein passendes Redaktionssystem und zeigen dir die Bearbeitung bei der Übergabe." },
       { question: "Übernehmt ihr auch bestehende Websites?", answer: "Ja. Beim Relaunch prüfen wir bestehende Inhalte und berücksichtigen Weiterleitungen für Adressen, die sich ändern." },
     ],
@@ -169,9 +174,11 @@ export const services = [
       },
       {
         heading: 'Was kostet eine Website?',
-        text: 'Seitenzahl, Sprachen, Inhalte und Anbindungen bestimmen den Aufwand. Für deine Offerte in CHF unterscheiden wir einmalige Arbeiten wie Gestaltung, Entwicklung und Migration von laufenden Kosten für Hosting, Lizenzen und vereinbarte Wartung.',
+        websitePrice: true,
+        text: 'Für einen kleinen Betrieb reichen oft fünf Seiten. Ein Beispiel dafür sind Startseite, Leistungen, Referenzen, Über uns und Kontakt.',
         links: [
           { href: '/wissen/website-kosten-kmu-schweiz/', label: 'Website-Kosten in der Schweiz vergleichen' },
+          { href: '/wissen/webdesign-offerten-vergleichen/', label: 'Zwei Offerten über 24 Monate vergleichen' },
           { href: '/wissen/entwickler-zug-finden/', label: 'Entwickler in Zug auswählen' },
           { href: '/webagentur-zug/', label: 'Mit unserem Studio in Steinhausen planen' },
           { href: '/wissen/von-wix-zur-individuellen-website/', label: 'Den Wechsel von Wix vorbereiten' },
@@ -208,7 +215,7 @@ export const services = [
     title: 'Web design & custom development for Swiss SMEs | ABUJA',
     homepageLink: 'Explore small-business web design',
     enquiryTopic: 'New website',
-    description: 'ABUJA designs and rebuilds mobile-friendly websites for Swiss small businesses, from landing pages to multilingual sites with editing or booking features.',
+    description: `Business websites for Swiss SMEs from ${websitePrice}. Up to five pages in one language, with a contact form and a year of hosting and business email.`,
     intro: 'Should customers be able to request a quote, check available dates or configure a product? Our studio in Steinhausen near Zug designs and builds websites for Swiss businesses, from a single landing page to a custom web application.',
     landing: {
       cards: ['WordPress', 'Custom web development', 'Static websites'],
@@ -230,7 +237,8 @@ export const services = [
       },
     },
     faqs: [
-      { question: "How much does a website cost?", answer: "It depends on factors such as scope, languages and features. After the first call, we can prepare a quote for the agreed scope." },
+      { question: "How much does a website cost?", answer: `A business website with up to five pages in one language starts at ${websitePrice}. You supply the text and images. Hosting and business email are included for the first year.` },
+      { question: "What will I pay over two years?", answer: "Before you commit, your quote shows the one-off cost and the cost for year two. We list any domain fees, licences and optional WordPress maintenance separately." },
       { question: "Can I update the content myself?", answer: "Yes. If you want to manage content in-house, we plan a suitable editing system and walk you through it at handover." },
       { question: "Can you rebuild an existing site?", answer: "Yes. For a relaunch we review existing content and account for redirects when addresses change." },
     ],
@@ -256,7 +264,8 @@ export const services = [
       },
       {
         heading: 'How much does a website cost?',
-        text: 'Page count, languages, content and integrations shape the budget. A quote in CHF separates one-off work such as design, development and migration from recurring costs for hosting, licences and agreed maintenance.',
+        websitePrice: true,
+        text: 'Five pages are often enough for a small business. A typical site includes Home, Services, Projects, About and Contact.',
         links: [
           { href: '/en/insights/website-cost-swiss-sme/', label: 'Compare website costs in Switzerland' },
           { href: '/en/insights/choosing-a-developer-in-zug/', label: 'Choose a developer in Zug' },
@@ -325,6 +334,7 @@ export const services = [
       },
     },
     faqs: [
+      { question: "Was bestimmt den Preis eines Onlineshops?", answer: "Für eine erste Schätzung reichen die Zahl der Produkte, die Zahlungsarten und ein Beispiel für den Versand. Eine Anbindung an die Kasse und laufende Gebühren weisen wir separat aus." },
       { question: 'Was kann ich in der Demo ausprobieren?', answer: 'Du kannst Kollektionen und Produkte ansehen, eine Variante auswählen und den Warenkorb prüfen. Die interne Verwaltung ist dem Team vorbehalten. Für einen ersten Eindruck brauchst du keine Bestellung abzuschicken.' },
       { question: 'Welche Zahlungsarten und Versanddienste sind in der Schweiz möglich?', answer: 'Nenne uns deine bevorzugten Anbieter, Liefergebiete und die gewünschte Währung. Wir prüfen vor der Offerte, welche Anbindungen vorhanden sind, welche Verträge du brauchst und wo zusätzlicher Aufwand entsteht.' },
       { question: 'Könnt ihr Daten aus meinem bisherigen Shop übernehmen?', answer: 'Anhand einer anonymisierten Beispieldatei prüfen wir, wie sich Produkte, Varianten und Bilder zuordnen lassen. Für Kundenkonten, frühere Bestellungen und Weiterleitungen klären wir die Übernahme separat.' },
@@ -388,6 +398,7 @@ export const services = [
       },
     },
     faqs: [
+      { question: "What determines the price of an online shop?", answer: "For an initial estimate, tell us how many products you sell, how customers pay and how you ship an order. We list any till integration and recurring fees separately." },
       { question: 'What can I try in the demo?', answer: 'Browse collections, open products, select a variant and check the basket. The admin area is for staff. You can explore the shop without placing an order.' },
       { question: 'Which payment and shipping providers can I use in Switzerland?', answer: 'Tell us your preferred providers, delivery regions and currency. Before quoting, we check which connections are available, what contracts you need and what would take additional work.' },
       { question: 'Can you transfer data from my current shop?', answer: 'We use an anonymised sample file to see how products, variants and images map to the new shop. We assess customer accounts, past orders and redirects separately.' },
@@ -475,7 +486,7 @@ export const services = [
       { question: 'Can you connect our existing systems?', answer: 'We check whether your calendar, CRM or other tools offer a suitable integration. Then we agree what data moves and how failures are handled.' },
       { question: 'How much does a customer portal cost?', answer: 'Cost depends on workflows, roles and integrations. We scope the main journey and first release operations before preparing a quote.' },
     ],
-  }, { file: 'transpara-desktop.webp', width: 1440, height: 850 }, undefined, undefined, 'app'),
+  }, { file: 'transpara-desktop.webp', width: 1440, height: 850 }),
   service('ux-ui-design', 'design', 'ux-ui-design', 'ux-ui-design', {
     heading: 'UX/UI-Design & Prototypen',
     title: 'UX/UI-Design & Prototypen für Schweizer KMU | ABUJA',
@@ -505,6 +516,7 @@ export const services = [
       projectName: "StyleIQ",
     },
     faqs: [
+      { question: "Was kostet ein Prototyp?", answer: "Wir schätzen zuerst einen konkreten Ablauf, etwa die Buchung eines Termins. Die Zahl der Ansichten und die gewünschten Nutzertests bestimmen den Preis. Die Entwicklung kalkulieren wir getrennt." },
       { question: "Wann lohnt sich ein klickbarer Prototyp?", answer: "Wenn du einen neuen Ablauf prüfen oder verschiedene Ansätze besprechen möchtest, bevor du ihn entwickelst." },
       { question: "Könnt ihr einen bestehenden Ablauf verbessern?", answer: "Ja. Wir beginnen mit einer konkreten Aufgabe, prüfen den bestehenden Ablauf und skizzieren die wichtigsten Verbesserungen." },
       { question: "Was erhält die Entwicklung bei der Übergabe?", answer: "Die vereinbarten Ansichten und Zustände, den klickbaren Prototyp und Hinweise zu offenen Fragen oder wichtigen Details." },
@@ -554,6 +566,7 @@ export const services = [
       projectName: "StyleIQ",
     },
     faqs: [
+      { question: "How do you price a prototype?", answer: "We start with one task, such as booking an appointment. The number of screens and the user tests you need determine the price. We quote development separately." },
       { question: "When is a clickable prototype useful?", answer: "Use one to review a new flow or discuss competing approaches before committing to development." },
       { question: "Can you improve an existing flow?", answer: "Yes. We start with a specific task, review the current experience and sketch the most important changes." },
       { question: "What do developers receive at handover?", answer: "The agreed screens and states, the clickable prototype and notes on important details or open questions." },

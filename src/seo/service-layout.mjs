@@ -1,6 +1,7 @@
 import { portalAssets, renderPortalService } from "./portal-service.mjs";
 import { mobileServiceAssets, renderMobileService } from "./mobile-service.mjs";
 import { renderGuideTools } from "./guide-tools.mjs";
+import { websitePriceLink } from "./website-pricing.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
 import { contactActions } from "../ui/contact-actions.mjs";
 import { escape, getPage, href } from "./site.mjs";
@@ -60,6 +61,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
       <div class="service-intro">
         <h1 id="service-title">${escape(local.heading)}</h1>
         <p class="lead">${escape(local.intro)}</p>
+        ${sections.some(section => section.websitePrice) ? websitePriceLink(locale) : ""}
         ${actions}
         ${demo ? projectLink(demo, true) : ""}
       </div>

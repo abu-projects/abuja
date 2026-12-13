@@ -1,7 +1,15 @@
 import { escape, getPage, href, locales, logo, opposite } from '../seo/site.mjs';
 import { whatsappLink } from './contact-actions.mjs';
+import { solarIcon } from './solar-icons.mjs';
 
-const sections = ['#projekte', '#schwerpunkte', '#ablauf', '#team', '#articles'];
+const serviceLinks = [
+  ['web-development', 'monitor', 'Webentwicklung', 'Web development'],
+  ['ecommerce', 'layers', 'Onlineshops', 'Online shops'],
+  ['app-development', 'phone', 'Mobile Apps', 'Mobile apps'],
+  ['web-apps', 'code', 'Web-Apps & Kundenportale', 'Web apps & customer portals'],
+  ['ux-ui-design', 'pen', 'UX/UI-Design', 'UX/UI design'],
+  ['branding-marketing', 'target', 'Marketing & Branding', 'Marketing & branding'],
+];
 const copy = {
   de: {
     links: ['Projekte', 'Leistungen', 'Ablauf', 'Über uns', 'Wissen'],
@@ -15,19 +23,32 @@ const copy = {
   },
 };
 
-export function renderSiteHeader(locale, base, languagePath, onHome = false) {
+export function renderSiteHeader(locale, base, languagePath, onHome = false, pageId = '') {
   const text = copy[locale];
   const other = opposite(locale);
   const home = onHome ? '' : href(locales[locale].home, base);
-  const subpages = { '#articles': 'articles', '#team': 'about' };
-  const navigation = sections.map((anchor, index) => {
-    const target = !onHome && subpages[anchor] ? href(getPage(subpages[anchor])[locale].path, base) : home + anchor;
-    return `<a href="${escape(target)}">${text.links[index]}</a>`;
-  }).join('');
+  const pageLink = (id, label, icon) => {
+    const target = escape(href(getPage(id)[locale].path, base));
+    const current = pageId === id ? ' aria-current="page"' : '';
+    const tracking = icon ? ` data-service-click="${id}"` : '';
+    return `<a href="${target}"${current}${tracking}>${icon ? solarIcon(icon) : ''}${escape(label)}</a>`;
+  };
+  const services = serviceLinks.map(([id, icon, de, en]) =>
+    pageLink(id, locale === 'de' ? de : en, icon)).join('');
+  const [projects, offer, process, about, articles] = text.links;
+  const navigation = `
+    <a href="${escape(home)}#projekte">${projects}</a>
+    <details class="nav-services">
+      <summary>${offer}${solarIcon('alt-arrow-up')}</summary>
+      <div class="nav-service-list">${services}</div>
+    </details>
+    <a href="${escape(home)}#ablauf">${process}</a>
+    ${pageLink('about', about)}
+    ${pageLink('articles', articles)}`;
   const contact = `href="${escape(home + '#contact-form')}" data-contact`;
   const image = href('/' + logo, base) + (onHome ? '?no-inline' : '');
 
-  return `<noscript><style>.mobile-nav { display: grid; padding-block: 1rem; }.menu-toggle { display: none; }</style></noscript>
+  return `<noscript><style>@media(max-width:850px){.site-head{position:static}.mobile-nav{display:grid;padding-block:1rem}.menu-toggle{display:none}}</style></noscript>
     <header class="site-head">
       <div class="wrap bar">
         <a class="wordmark" href="${escape(home || '#top')}"><img src="${escape(image)}" alt="Abuja" width="88" height="39" /></a>

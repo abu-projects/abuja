@@ -154,8 +154,9 @@ export function mountShowcases() {
   const serviceShots = {
     web: images.rail,
     shop: { desktop: new URL('../../assets/imgs/work/r-martin.webp', import.meta.url).href },
-    app: images.shuttle,
-    design: { desktop: new URL('../../assets/imgs/work/styleiq.webp', import.meta.url).href },
+    app: { desktop: new URL('../../assets/imgs/work/styleiq.webp', import.meta.url).href },
+    portal: images.shuttle,
+    design: { desktop: new URL('../../assets/imgs/work/recz.webp', import.meta.url).href },
     brand: { desktop: new URL('../../assets/imgs/work/branding-concept.webp', import.meta.url).href },
   };
   const pair = servicePreview.querySelector('.device-pair');
