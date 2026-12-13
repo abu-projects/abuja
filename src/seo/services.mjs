@@ -1,4 +1,5 @@
-import { websitePrice } from './website-pricing.mjs';
+import { designPricing } from './design-pricing.mjs';
+import { websiteMaintenance, websitePrice } from './website-pricing.mjs';
 
 const project = (heading, text, id, label) => ({ heading, text, id, label });
 const recz = { image: '/assets/imgs/work/recz.webp', imageWidth: 680, imageHeight: 453 };
@@ -148,7 +149,8 @@ export const services = [
     },
     faqs: [
       { question: "Wie viel kostet eine Website?", answer: `Eine Firmenwebsite mit bis zu fünf Seiten in einer Sprache beginnt bei ${websitePrice}. Du lieferst Texte und Bilder. Hosting und Geschäfts-E-Mail sind im ersten Jahr inbegriffen.` },
-      { question: "Was zahle ich über zwei Jahre?", answer: "Vor dem Auftrag siehst du in der Offerte den einmaligen Preis und die Kosten für das zweite Jahr. Domain, Lizenzen und eine optionale WordPress-Wartung weisen wir bei Bedarf separat aus." },
+      { question: "Was umfasst die Website-Wartung?", answer: `${websiteMaintenance.de.rate}. ${websiteMaintenance.de.scope} ${websiteMaintenance.de.extra}` },
+      { question: "Was zahle ich über zwei Jahre?", answer: "Vor dem Auftrag siehst du in der Offerte den einmaligen Preis und die Kosten für das zweite Jahr. Domain, Lizenzen und eine optionale Website-Wartung weisen wir bei Bedarf separat aus." },
       { question: "Kann ich Inhalte später selbst ändern?", answer: "Ja. Wenn du Inhalte selbst pflegen möchtest, planen wir ein passendes Redaktionssystem und zeigen dir die Bearbeitung bei der Übergabe." },
       { question: "Übernehmt ihr auch bestehende Websites?", answer: "Ja. Beim Relaunch prüfen wir bestehende Inhalte und berücksichtigen Weiterleitungen für Adressen, die sich ändern." },
     ],
@@ -238,7 +240,8 @@ export const services = [
     },
     faqs: [
       { question: "How much does a website cost?", answer: `A business website with up to five pages in one language starts at ${websitePrice}. You supply the text and images. Hosting and business email are included for the first year.` },
-      { question: "What will I pay over two years?", answer: "Before you commit, your quote shows the one-off cost and the cost for year two. We list any domain fees, licences and optional WordPress maintenance separately." },
+      { question: "What does website maintenance cover?", answer: `${websiteMaintenance.en.rate}. ${websiteMaintenance.en.scope} ${websiteMaintenance.en.extra}` },
+      { question: "What will I pay over two years?", answer: "Before you commit, your quote shows the one-off cost and the cost for year two. We list any domain fees, licences and optional website maintenance separately." },
       { question: "Can I update the content myself?", answer: "Yes. If you want to manage content in-house, we plan a suitable editing system and walk you through it at handover." },
       { question: "Can you rebuild an existing site?", answer: "Yes. For a relaunch we review existing content and account for redirects when addresses change." },
     ],
@@ -335,6 +338,7 @@ export const services = [
     },
     faqs: [
       { question: "Was bestimmt den Preis eines Onlineshops?", answer: "Für eine erste Schätzung reichen die Zahl der Produkte, die Zahlungsarten und ein Beispiel für den Versand. Eine Anbindung an die Kasse und laufende Gebühren weisen wir separat aus." },
+      { question: 'Wie viel kostet die Wartung meines Onlineshops?', answer: 'Wir kalkulieren die Wartung nach den vereinbarten Aufgaben. Dazu können Shop-Updates, Testbestellungen mit Zahlung und Versand oder die Prüfung der Lageranbindung gehören. Umfang und Häufigkeit bestimmen den Preis.' },
       { question: 'Was kann ich in der Demo ausprobieren?', answer: 'Du kannst Kollektionen und Produkte ansehen, eine Variante auswählen und den Warenkorb prüfen. Die interne Verwaltung ist dem Team vorbehalten. Für einen ersten Eindruck brauchst du keine Bestellung abzuschicken.' },
       { question: 'Welche Zahlungsarten und Versanddienste sind in der Schweiz möglich?', answer: 'Nenne uns deine bevorzugten Anbieter, Liefergebiete und die gewünschte Währung. Wir prüfen vor der Offerte, welche Anbindungen vorhanden sind, welche Verträge du brauchst und wo zusätzlicher Aufwand entsteht.' },
       { question: 'Könnt ihr Daten aus meinem bisherigen Shop übernehmen?', answer: 'Anhand einer anonymisierten Beispieldatei prüfen wir, wie sich Produkte, Varianten und Bilder zuordnen lassen. Für Kundenkonten, frühere Bestellungen und Weiterleitungen klären wir die Übernahme separat.' },
@@ -399,6 +403,7 @@ export const services = [
     },
     faqs: [
       { question: "What determines the price of an online shop?", answer: "For an initial estimate, tell us how many products you sell, how customers pay and how you ship an order. We list any till integration and recurring fees separately." },
+      { question: 'How much does online shop maintenance cost?', answer: 'We quote based on the tasks you need and how often you need them. Examples include shop updates, test orders covering payment and shipping, and inventory sync checks.' },
       { question: 'What can I try in the demo?', answer: 'Browse collections, open products, select a variant and check the basket. The admin area is for staff. You can explore the shop without placing an order.' },
       { question: 'Which payment and shipping providers can I use in Switzerland?', answer: 'Tell us your preferred providers, delivery regions and currency. Before quoting, we check which connections are available, what contracts you need and what would take additional work.' },
       { question: 'Can you transfer data from my current shop?', answer: 'We use an anonymised sample file to see how products, variants and images map to the new shop. We assess customer accounts, past orders and redirects separately.' },
@@ -441,6 +446,7 @@ export const services = [
     faqs: [
       { question: 'Brauche ich iOS und Android von Anfang an?', answer: 'Nicht immer. Wir klären, welche Geräte deine Zielgruppe nutzt und ob der Start mit einer Plattform sinnvoll ist.' },
       { question: 'Was kostet es, eine App entwickeln zu lassen?', answer: 'Der Aufwand hängt von Funktionen, Plattformen und Schnittstellen ab. Für das erste Angebot grenzen wir gemeinsam die erste Version ein.' },
+      { question: 'Was kostet die Wartung meiner mobilen App?', answer: 'Wir vereinbaren mit dir, welche Geräte und Betriebssysteme wir testen, welche Fehler wir beheben und ob wir Store-Updates übernehmen. Den Preis berechnen wir nach dem Aufwand für diese Aufgaben.' },
       { question: 'Brauche ich eine App oder ein Kundenportal?', answer: 'Für gelegentliche Buchungen oder einen Dokumentenabruf genügt oft ein Portal im Browser. Wenn dein Team unterwegs täglich die Kamera nutzt oder ohne Netz arbeiten muss, prüfen wir eine mobile App.' },
     ],
   }, {
@@ -455,6 +461,7 @@ export const services = [
     faqs: [
       { question: 'Do I need iOS and Android from day one?', answer: 'Not always. We look at the devices your audience uses and whether a single platform suits the first release.' },
       { question: 'What does it cost to have an app built?', answer: 'Effort depends on features, platforms and integrations. We agree what belongs in the first release before preparing a quote.' },
+      { question: 'How much does mobile app maintenance cost?', answer: 'We agree which devices and operating systems to test, which issues to fix and whether to handle app store updates. We quote based on the work those tasks require.' },
       { question: 'Do I need an app or a customer portal?', answer: 'A browser portal often works well for occasional bookings or downloading a document. If your team needs a camera every day in the field or works offline, we will look at a mobile app.' },
     ],
   }, { file: 'styleiq.webp', width: 680, height: 453 }),
@@ -470,6 +477,7 @@ export const services = [
       { question: 'Brauche ich eine Web-App oder eine normale Website?', answer: 'Eine Website stellt dein Angebot vor. Eine Web-App hilft Menschen, eine Aufgabe zu erledigen, etwa einen Termin zu buchen oder ein Dokument im persönlichen Bereich abzurufen.' },
       { question: 'Wie plant ihr Login und Berechtigungen?', answer: 'Wir definieren vor der Entwicklung, wer welche Daten sehen und ändern darf. Diese Rollen testen wir mit typischen Aufgaben für Kunden und Mitarbeitende.' },
       { question: 'Kann ich vorhandene Systeme anbinden?', answer: 'Wir prüfen, ob dein Kalender, CRM oder ein anderes System eine geeignete Schnittstelle anbietet. Danach legen wir fest, welche Daten übertragen werden und was bei Fehlern passiert.' },
+      { question: 'Wie kalkuliert ihr die Wartung einer Web-App?', answer: 'Für Kundenportale und Unternehmensanwendungen legen wir die Aufgaben gemeinsam fest, etwa Schnittstellen prüfen, Updates einspielen oder Fehler beheben. Der Preis richtet sich nach Aufwand und gewünschter Reaktionszeit.' },
       { question: 'Was kostet ein Kundenportal?', answer: 'Die Kosten hängen vor allem von den Abläufen, Rollen und Schnittstellen ab. Für eine Offerte grenzen wir zuerst den wichtigsten Ablauf und den Betrieb der ersten Version ein.' },
     ],
   }, {
@@ -484,6 +492,7 @@ export const services = [
       { question: 'Do I need a web app or a regular website?', answer: 'A website explains what you offer. A web app lets people do something, such as book a slot or retrieve a document from their personal account.' },
       { question: 'How do you plan sign-in and permissions?', answer: 'We agree who can view and change which information before building, then test those roles against typical customer and staff tasks.' },
       { question: 'Can you connect our existing systems?', answer: 'We check whether your calendar, CRM or other tools offer a suitable integration. Then we agree what data moves and how failures are handled.' },
+      { question: 'How do you price web app maintenance?', answer: 'For customer portals and enterprise web apps, we agree on tasks such as checking integrations, applying updates and fixing issues. We quote based on the work involved and the response time you need.' },
       { question: 'How much does a customer portal cost?', answer: 'Cost depends on workflows, roles and integrations. We scope the main journey and first release operations before preparing a quote.' },
     ],
   }, { file: 'transpara-desktop.webp', width: 1440, height: 850 }),
@@ -505,9 +514,11 @@ export const services = [
       steps: ["Analysieren", "Abläufe skizzieren", "Ansichten gestalten", "Mit Nutzenden testen"],
       cta: 'Welchen Schritt möchtest du testen?',
       next: 'Beschreibe eine Aufgabe und die Stelle, an der deine Kundschaft heute hängen bleibt. Ein Link oder eine Skizze hilft beim Einstieg.',
+      pricing: designPricing('de'),
       guides: {
         heading: 'Vom Prototyp zur Umsetzung',
         links: [
+          { href: '/wissen/ux-ui-design-kosten-schweiz/', label: 'UX/UI-Preise in der Schweiz vergleichen' },
           { href: '/praxis/transpara/', label: 'Eine Shuttle-Anfrage im Prototyp nachvollziehen' },
           { href: '/wissen/web-app-entwicklung-kosten/', label: 'Die Entwicklung einer Web-App budgetieren' },
           { href: '/leistungen/web-apps-kundenportale/', label: 'Ein Kundenportal entwickeln lassen' },
@@ -516,6 +527,7 @@ export const services = [
       projectName: "StyleIQ",
     },
     faqs: [
+      { question: "Kann ich nur ein UX-Audit buchen?", answer: "Ja. Schick uns einen Link und beschreibe eine Aufgabe, etwa einen Einkauf. Wir prüfen den Ablauf, zeigen dir die Hürden und empfehlen, was du zuerst ändern solltest." },
       { question: "Was kostet ein Prototyp?", answer: "Wir schätzen zuerst einen konkreten Ablauf, etwa die Buchung eines Termins. Die Zahl der Ansichten und die gewünschten Nutzertests bestimmen den Preis. Die Entwicklung kalkulieren wir getrennt." },
       { question: "Wann lohnt sich ein klickbarer Prototyp?", answer: "Wenn du einen neuen Ablauf prüfen oder verschiedene Ansätze besprechen möchtest, bevor du ihn entwickelst." },
       { question: "Könnt ihr einen bestehenden Ablauf verbessern?", answer: "Ja. Wir beginnen mit einer konkreten Aufgabe, prüfen den bestehenden Ablauf und skizzieren die wichtigsten Verbesserungen." },
@@ -555,9 +567,11 @@ export const services = [
       steps: ["Analyse", "Sketch workflows", "Design screens", "Test with users"],
       cta: 'Which step would you like to test?',
       next: 'Tell us what customers want to do and where they get stuck. A link or rough sketch helps us get started.',
+      pricing: designPricing('en'),
       guides: {
         heading: 'From prototype to development',
         links: [
+          { href: '/en/insights/ux-ui-design-costs-switzerland/', label: 'Compare Swiss UX/UI design prices' },
           { href: '/en/work/transpara/', label: 'Follow a shuttle request through a prototype' },
           { href: '/en/insights/web-app-development-costs/', label: 'Plan a web app budget' },
           { href: '/en/services/web-apps-customer-portals/', label: 'Build a customer portal' },
@@ -566,6 +580,7 @@ export const services = [
       projectName: "StyleIQ",
     },
     faqs: [
+      { question: "Can I book a UX audit on its own?", answer: "Yes. Send us a link and describe one task, such as completing a purchase. We review the steps, identify obstacles and recommend what to change first." },
       { question: "How do you price a prototype?", answer: "We start with one task, such as booking an appointment. The number of screens and the user tests you need determine the price. We quote development separately." },
       { question: "When is a clickable prototype useful?", answer: "Use one to review a new flow or discuss competing approaches before committing to development." },
       { question: "Can you improve an existing flow?", answer: "Yes. We start with a specific task, review the current experience and sketch the most important changes." },

@@ -74,3 +74,22 @@
   color: var(--line);
   font-size: .92rem;
 }
+
+.website-price-maintenance {
+  padding-top: .8rem;
+  border-top: 1px solid #ffffff40;
+}
+
+.website-price-maintenance strong {
+  display: block;
+  color: var(--mint);
+}
+
+#design-prices p + p {
+  margin-block-start: .75rem;
+}
+
+#design-prices .seo-comparison tbody th {
+  color: var(--forest);
+  background: var(--pale);
+}

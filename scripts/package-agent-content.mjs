@@ -37,7 +37,7 @@ function renderPage(page, locale, pages) {
   const sections = page.id === 'app-development' ? mobileServiceSections(locale)
     : page.id === 'web-apps' ? portalServiceSections(locale)
     : local.sections;
-  for (const section of [...sections, ...(local.landing?.guides ? [local.landing.guides] : [])]) {
+  for (const section of [...sections, local.landing?.pricing, local.landing?.guides].filter(Boolean)) {
     parts.push(`## ${section.heading}`, section.text);
     if (section.id && section.label) parts.push(link(section.label, getPage(section.id)[locale].path));
     for (const { name, url, text: summary } of section.references ?? []) {

@@ -49,7 +49,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
   const copy = labels[locale];
   const [offer, process, ...sections] = local.sections;
   const actions = contactActions(locale, base, copy.quote, { quote: true });
-  const { cards, benefits, steps, cta, next, projectName, demo, guides } = local.landing;
+  const { cards, benefits, steps, cta, next, projectName, demo, guides, pricing } = local.landing;
   const [project, ...moreProjects] = projectName ? sections : [];
   const projectLink = ({ id, label }, external = false) => {
     const entry = getPage(id)[locale];
@@ -62,6 +62,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         <h1 id="service-title">${escape(local.heading)}</h1>
         <p class="lead">${escape(local.intro)}</p>
         ${sections.some(section => section.websitePrice) ? websitePriceLink(locale) : ""}
+        ${pricing ? `<a class="website-price-link" href="#${escape(pricing.anchor)}">${escape(pricing.linkLabel)} ↓</a>` : ""}
         ${actions}
         ${demo ? projectLink(demo, true) : ""}
       </div>
@@ -120,6 +121,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         </li>`).join("")}
       </ul>` : ""}
     </section>` : sections.map(renderSection).join("")}
+    ${pricing ? renderSection(pricing) : ""}
     ${guides ? renderSection(guides) : ""}
     ${renderGuideTools(page, locale, base)}
     <section class="service-faq" aria-labelledby="service-questions">

@@ -1,3 +1,4 @@
+import { designGuideOffer, designNote } from './design-pricing.mjs';
 import { readFileSync } from 'node:fs';
 
 const articleCover = (slug) => ({
@@ -8,7 +9,7 @@ const portfolioCover = (slug, imageWidth, imageHeight) => ({
   image: `/assets/imgs/work/${slug}.webp`, imageWidth, imageHeight,
 });
 
-const editorial = (id, topics, translations, { cover = articleCover(id), dateModified } = {}) => ({
+const editorial = (id, topics, translations, { cover = articleCover(id), dateModified, supplement } = {}) => ({
   id, topics, dateModified, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
   ...Object.fromEntries(Object.entries(translations).map(([locale, [slug, category, description, imageAlt, { title = null, shareImage } = {}]]) => {
     const file = new URL(`../../content/articles/${locale}/${id}.md`, import.meta.url);
@@ -18,7 +19,8 @@ const editorial = (id, topics, translations, { cover = articleCover(id), dateMod
     const heading = header.slice(2).trim();
     const archive = locale === 'de' ? 'wissen' : 'en/insights';
     return [locale, {
-      ...cover, imageAlt, category, heading, description, intro: description, sections: [], bodyMarkdown,
+      ...cover, imageAlt, category, heading, description, intro: description, sections: [],
+      bodyMarkdown: supplement ? [bodyMarkdown, supplement(locale, id)].join('\n\n') : bodyMarkdown,
       title: title ?? `${heading} | ABUJA`, shareImage, path: `/${archive}/${slug}/`,
     }];
   })),
@@ -28,6 +30,10 @@ const editorial = (id, topics, translations, { cover = articleCover(id), dateMod
 const quoteComparison = 'webdesign-offerten-vergleichen';
 
 export const articles = [
+  editorial('ux-ui-design-cost', ['website-planning', 'software-budget', 'apps'], {
+    de: ['ux-ui-design-kosten-schweiz', 'UX/UI-Design', 'Vergleiche Schweizer Preise für UX-Audits, Website-Design und Designsysteme. Sieh, wie ABUJA bereits bezahltes Design bei der Umsetzung anrechnet.', 'Drei Ansichten der mobilen RECZ-Designstudie'],
+    en: ['ux-ui-design-costs-switzerland', 'UX/UI design', 'Compare Swiss prices for UX audits, website interfaces and design systems. See how ABUJA credits design fees when you go ahead with development.', 'Three screens from the RECZ mobile design study'],
+  }, { cover: portfolioCover('recz', 680, 453), dateModified: '2026-12-13', supplement: designGuideOffer }),
   editorial('online-store-cost', ['ecommerce', 'store-budget'], {
     de: ['onlineshop-kosten-schweiz', 'Shop-Budget', 'Vergleiche Schweizer Preise für Aufbau und Betrieb und berechne am Beispiel einer Rösterei, was ein Shop im ersten Jahr kostet.', 'Modeshop von House of R-Martin auf einem Laptop'],
     en: ['online-store-cost-switzerland', 'Shop budget', 'Compare Swiss prices for building and running an online store and work out the first year’s cost for a coffee roaster.', 'House of R-Martin fashion store on a laptop'],
@@ -35,7 +41,7 @@ export const articles = [
   editorial('app-development-cost', ['apps', 'software-budget'], {
     de: ['app-entwicklung-kosten-schweiz', 'App-Entwicklung', 'Was kosten iOS und Android? Vergleiche Schweizer Richtwerte, den Aufwand für gemeinsame Funktionen und die Gebühren der App-Stores.', 'StyleIQ mit Outfitvorschlägen auf einem Smartphone'],
     en: ['app-development-cost-switzerland', 'App development', 'Compare Swiss iOS and Android estimates, see how shared features affect the scope and budget for app store fees.', 'StyleIQ outfit suggestions on a smartphone'],
-  }, { cover: portfolioCover('styleiq', 680, 453), dateModified: '2026-12-12' }),
+  }, { cover: portfolioCover('styleiq', 680, 453), dateModified: '2026-12-13', supplement: designNote }),
   editorial('developer-zug', ['website-planning', 'software-planning'], {
     de: ['entwickler-zug-finden', 'Zusammenarbeit', 'Mit einem kurzen Auftrag für eine Sprachschule in Baar prüfst du Referenzen, Betreuung vor Ort und die Kosten für das erste Jahr.', 'Besprechungstisch mit Laptop und Layoutentwürfen'],
     en: ['choosing-a-developer-in-zug', 'Choosing a team', 'Use a short brief for a language school in Baar to check references, local support and first-year costs before hiring a developer.', 'Meeting table with a laptop and layout drafts'],
@@ -47,7 +53,7 @@ export const articles = [
   editorial('web-app-cost', ['software-budget', 'software-planning', 'apps'], {
     de: ['web-app-entwicklung-kosten', 'Web-Apps', 'Vergleiche Schweizer Einstiegspreise für Portale und Buchungssysteme. Kalkuliere den Betrieb und kläre, wer Buchungen ändern darf.', 'Startseite der TransPARA-Buchungsdemo mit einem Gleitschirm über Teneriffa'],
     en: ['web-app-development-costs', 'Web apps', 'Compare Swiss starting prices for customer portals and booking systems. Estimate running costs and decide who can change a booking.', 'TransPARA booking demo with a paraglider over Tenerife'],
-  }, { cover: portfolioCover('transpara-desktop', 1440, 850), dateModified: '2026-12-12' }),
+  }, { cover: portfolioCover('transpara-desktop', 1440, 850), dateModified: '2026-12-13', supplement: designNote }),
   editorial('monthly-store-costs', ['ecommerce', 'store-budget'], {
     de: ['onlineshop-monatliche-kosten', 'Laufende Kosten', 'Rechne Abo und Zahlungsgebühren für 100 Bestellungen durch und prüfe, bei welchem Umsatz sich ein Tarifwechsel lohnt.', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'],
     en: ['monthly-online-store-costs', 'Running costs', 'Calculate subscription and payment fees for 100 orders and see when the savings on card fees could pay for a different plan.', 'Calculator, notebook and laptop on a desk'],
@@ -94,7 +100,7 @@ export const articles = [
   editorial('website-cost', ['website-budget', 'website-planning'], {
     de: ['website-kosten-kmu-schweiz', 'Kosten & Budget', 'Vergleiche Schweizer Richtpreise für Websites und rechne am Beispiel einer Praxis aus, was Aufbau und Betrieb über fünf Jahre kosten.', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'],
     en: ['website-cost-swiss-sme', 'Costs & Budget', 'Compare Swiss website price ranges and use a sample practice website to work out what you would spend over five years.', 'Calculator, notebook and laptop on a desk'],
-  }, { dateModified: '2026-12-13' }),
+  }, { dateModified: '2026-12-13', supplement: designNote }),
   editorial('multilingual-website', ['website-planning', 'relaunch'], {
     de: ['mehrsprachige-website-schweiz', 'Internationalisierung', 'So planst du Sprachversionen, Seitenadressen, Übersetzungen und Kontaktformulare für eine mehrsprachige Website in der Schweiz.', 'Varianten eines Website-Layouts als Ausdrucke auf einem Tisch'],
     en: ['multilingual-website-switzerland', 'Internationalisation', 'Plan language versions, URLs, translations and contact forms for a multilingual business website in Switzerland.', 'Printed variations of a website layout on a table'],

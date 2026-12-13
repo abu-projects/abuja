@@ -150,7 +150,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base);
-  const renderSection = ({ heading, text, items, links, followUp, references, websitePrice }) => `<section${references ? ' class="service-references"' : isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : ""}>
+  const renderSection = ({ heading, text, items, links, followUp, references, websitePrice, anchor }) => `<section${references ? ' class="service-references"' : isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : anchor ? ` id="${escape(anchor)}"` : ""}>
     <h2>${escapeText(heading)}</h2>
     ${websitePrice ? renderWebsitePrice(locale, link(locales[locale].home + "#contact-form", l.ask, base, ' class="pill" data-contact data-quote')) : ""}
     ${text ? `<p>${escapeText(text)}</p>` : ""}

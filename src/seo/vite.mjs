@@ -11,6 +11,7 @@ import { renderHomeTeam } from "../ui/team.mjs";
 import { people } from "./about-content.mjs";
 import { serviceAssets } from "./service-layout.mjs";
 import { services } from "./services.mjs";
+import { websiteMaintenance } from "./website-pricing.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
@@ -69,6 +70,10 @@ export function seoSite() {
         return html.replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
           .replace("<!-- abuja:header -->", () => renderSiteHeader(locale, config.base, locales[opposite(locale)].home, true))
           .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
+          .replace("<!-- abuja:maintenance -->", () => {
+            const path = getPage("web-development")[locale].path;
+            return `<a href="${escape(href(path, config.base))}#website-price">${escape(websiteMaintenance[locale].rate)}</a>`;
+          })
           .replaceAll(/<!-- abuja:service-link ([a-z]+) -->/g, (_placeholder, card) => {
             const service = byCard.get(card);
             const { path, heading, homepageLink } = service[locale];
