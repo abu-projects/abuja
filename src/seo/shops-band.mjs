@@ -49,15 +49,13 @@ export function serviceSpec(page, local, base, locale) {
   return {
     label: de ? 'ONLINESHOPS' : 'ONLINE SHOPS',
     heading: local.heading + '.',
-    intro: de
-      ? 'Starte mit WeShop oder lass uns einen Shop entwickeln, der zu deinem Sortiment, deinen Preisen und deinem Bestellablauf passt.'
-      : 'Launch with WeShop or build a custom shop around your products, pricing and orders.',
+    intro: local.intro,
     quote: de ? 'Shop planen' : 'Plan my shop',
     workLink: demo.label,
     workUrl: getPage(demo.id)[locale].externalUrl,
     workId: demo.id,
     hero: storefront(local, base, de),
-    process: de ? 'Welcher Shop passt zu deinem Betrieb?' : 'Which shop fits your business?',
+    process: de ? 'Wie bauen wir deinen Shop auf?' : 'How do we build your store?',
     cards: landing.cards.map((name, i) => [page.offerIcons[i], name, offer.items[i]]),
     afterCards: `<details class="shop-operations">
       <summary>${escape(landing.benefitHeading)}</summary>

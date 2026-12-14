@@ -89,7 +89,7 @@
   margin-block-start: .75rem;
 }
 
-#design-prices .seo-comparison tbody th {
+:is(#development-prices, #design-prices) .seo-comparison tbody th {
   color: var(--forest);
   background: var(--pale);
 }

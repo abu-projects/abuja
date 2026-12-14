@@ -62,3 +62,33 @@ test('only website maintenance has an annual starting price', () => {
     }
   }
 });
+
+test('development prices match the bilingual guides and stay separate from design fees', () => {
+  const offers = [
+    ['ecommerce', ['online-store-cost', 'woocommerce-shopify-individueller-onlineshop'], ['2’990', '5’990']],
+    ['app-development', ['app-development-cost'], ['4’990']],
+    ['web-apps', ['web-app-cost'], ['5’990', '6’990']],
+  ];
+  for (const [id, guides, amounts] of offers) {
+    const page = getPage(id);
+    for (const locale of pageLocales(page)) {
+      for (const base of ['/', '/tanja/']) {
+        const render = entry => renderPage(template, entry, locale, base, base !== '/');
+        const output = render(page);
+        const block = output.match(/<section [^>]*id="development-prices">([\s\S]*?)<\/section>/)?.[1];
+        assert.ok(block, id);
+        assert.ok(output.includes('href="#development-prices"'));
+        assert.ok(output.includes(`href="${href(getPage(guides[0])[locale].path, base)}"`));
+        const table = block.match(/<table[^>]*>[\s\S]*?<\/table>/)[0];
+        assert.deepEqual([...table.matchAll(/<th scope="row">CHF ([^<]+)<\/th>/g)].map(m => m[1]), amounts);
+        if (id === 'ecommerce') assert.match(table, /WooCommerce.*WordPress.*WeShop/);
+        for (const guide of guides) {
+          const article = render(getPage(guide));
+          assert.ok(article.includes(table), guide);
+          assert.ok(article.includes(`href="${href(page[locale].path, base)}#development-prices"`));
+          if (id !== 'ecommerce') assert.ok(article.includes(id === 'web-apps' ? 'CHF 2’490' : 'CHF 1’990'));
+        }
+      }
+    }
+  }
+});

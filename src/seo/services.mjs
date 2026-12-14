@@ -1,3 +1,4 @@
+import { developmentPricing } from './development-pricing.mjs';
 import { designPricing } from './design-pricing.mjs';
 import { websiteMaintenance, websitePrice } from './website-pricing.mjs';
 
@@ -310,11 +311,12 @@ export const services = [
     enquiryTopic: 'Onlineshop',
     imageAlt: 'Die Leinenkollektion von House of R-Martin auf einem Laptop',
     imageCaption: 'House of R-Martin · Portfolio von Abu Designs',
-    description: 'Starte mit dem fertigen Shopsystem WeShop oder lass deinen Onlineshop individuell entwickeln. Vergleiche die Möglichkeiten und probiere die Demo aus.',
-    intro: 'Mit WeShop startest du mit einem fertigen Onlineshop samt Verwaltung. Wir passen ihn an deine Marke und dein Sortiment an. Brauchst du eigene Preisregeln oder Bestellwege? Wir erweitern den Shop oder entwickeln ihn von Grund auf für dich.',
+    description: 'Vergleiche WooCommerce auf WordPress mit einem individuell entwickelten Onlineshop. Sieh dir die Einstiegspreise an und teste die Shop-Demo.',
+    intro: 'Wir richten deinen Shop mit WooCommerce auf WordPress ein oder entwickeln einen individuellen Shop für dein Sortiment und deine Bestellabläufe.',
     landing: {
+      pricing: developmentPricing('ecommerce', 'de'),
       demo: { id: 'mode-shop', label: 'House of R-Martin auf Englisch öffnen' },
-      cards: ['WeShop einrichten', 'WeShop erweitern', 'Individuell entwickeln'],
+      cards: ['WooCommerce auf WordPress', 'Individueller Shop', 'Anbindungen'],
       benefitHeading: 'So arbeitet dein Team mit WeShop',
       benefits: [
         ['Sortiment pflegen', 'Importiere Produkte per CSV, ordne sie Kollektionen zu und verwalte den Bestand pro Grösse oder Farbe.'],
@@ -323,7 +325,7 @@ export const services = [
       ],
       steps: ['Sortiment prüfen', 'Shop einrichten', 'Testbestellung', 'Übergeben'],
       cta: 'Was möchtest du online verkaufen?',
-      next: 'Nenne uns ein typisches Produkt, die Anzahl deiner Artikel und wie du heute versendest. Wir prüfen, was WeShop bereits abdeckt und was wir ergänzen müssten.',
+      next: 'Nenne uns ein typisches Produkt, die Anzahl deiner Artikel und wie du heute versendest. Wir prüfen, ob WooCommerce oder ein individueller Shop besser passt.',
       projectName: 'House of R-Martin',
       guides: {
         heading: 'Shop auswählen und budgetieren',
@@ -350,8 +352,8 @@ export const services = [
         text: 'Gehe eine Bestellung vom ersten Klick bis zum Versand durch. Entscheidend ist, welche Schritte dein Team heute von Hand erledigt und welche davon der Shop übernehmen soll.',
         items: [
           'Für einen klassischen Verkauf mit Katalog, Produktvarianten, Warenkorb und Checkout. Wir passen Gestaltung und Navigation an und richten die vereinbarten Zahlungs- und Versandoptionen ein.',
-          'Wenn nur einzelne Schritte anders laufen, nutzen wir den bestehenden Shop weiter. Wir ergänzen zum Beispiel eine Anbindung an dein Lager oder eine besondere Produktoption.',
-          'Wenn etwa Händler eigene Konditionen haben und Aufträge intern freigeben lassen, entwickeln wir den Ablauf und die Verwaltung passend zu deinem Betrieb.',
+          'Wir gestalten den Shop für deine Produkte und entwickeln den Bestellablauf nach deinen Vorgaben. Je nach Bedarf nutzen wir WeShop als Basis.',
+          'Für beide Varianten prüfen wir, wie sich Kasse oder Lager anbinden lassen. Den Aufwand dafür weisen wir separat aus.',
         ],
       },
       {
@@ -374,11 +376,12 @@ export const services = [
     enquiryTopic: 'Online shop',
     imageAlt: 'The House of R-Martin linen collection on a laptop',
     imageCaption: 'House of R-Martin · Abu Designs portfolio',
-    description: 'Start with a ready-made WeShop storefront and admin area or commission a custom online shop. Compare the options and try the demo.',
-    intro: 'WeShop comes with a working storefront and admin area. We set it up for your brand and catalogue. Need your own pricing rules or ordering process? We can extend WeShop or build a custom shop from scratch.',
+    description: 'Compare WooCommerce on WordPress with a custom online store. See starting prices for both options and try the shop demo.',
+    intro: 'We set up WooCommerce on WordPress or build a custom online store around your products and the way you handle orders.',
     landing: {
+      pricing: developmentPricing('ecommerce', 'en'),
       demo: { id: 'mode-shop', label: 'Try the House of R-Martin demo' },
-      cards: ['Set up WeShop', 'Extend WeShop', 'Build a custom shop'],
+      cards: ['WooCommerce on WordPress', 'Custom online store', 'Integrations'],
       benefitHeading: 'How your team runs WeShop',
       benefits: [
         ['Manage the catalogue', 'Import products from a CSV file, arrange them in collections and track stock by size or colour.'],
@@ -387,7 +390,7 @@ export const services = [
       ],
       steps: ['Check the range', 'Set up the shop', 'Test an order', 'Hand over'],
       cta: 'What would you like to sell online?',
-      next: 'Tell us about one typical product, the size of your catalogue and how you ship today. We’ll check what WeShop already covers and what would need extra work.',
+      next: 'Tell us about one typical product, the size of your catalogue and how you ship today. We’ll help you decide between WooCommerce and a custom build.',
       projectName: 'House of R-Martin',
       guides: {
         heading: 'Choose a shop and plan your budget',
@@ -414,8 +417,8 @@ export const services = [
         text: 'Follow an order from first click to dispatch. Which steps does your team handle manually today, and which should the shop take care of?',
         items: [
           'For a catalogue with product variants, a shopping basket and checkout. We tailor the design and navigation and set up the agreed payment and shipping options.',
-          'Keep the existing shop and adapt individual steps. We can connect your stock system or add a product option specific to your range.',
-          'If dealers have individual prices and orders need internal approval, for example, we can build both the ordering process and the admin area around your business.',
+          'We design the storefront and develop an ordering process for your products. Where it fits, we use WeShop as a starting point.',
+          'For either store, we check how to connect your till or inventory system and quote for that work separately.',
         ],
       },
       {
@@ -440,7 +443,10 @@ export const services = [
     imageAlt: 'StyleIQ auf einem Smartphone mit Outfit-Vorschlägen',
     description: 'ABUJA entwickelt mobile Apps für iOS und Android für Schweizer KMU. Von UX und Prototyp über die Entwicklung bis zur Vorbereitung des Launchs.',
     intro: 'Mobile Apps für iOS und Android. Wir gestalten und entwickeln für Schweizer KMU, mit UX von Anfang an.',
-    landing: { cards: ['iOS', 'Android', 'iOS und Android', 'Noch offen'] },
+    landing: {
+      pricing: developmentPricing('app-development', 'de'),
+      cards: ['iOS', 'Android', 'iOS und Android', 'Noch offen'],
+    },
     faqs: [
       { question: 'Brauche ich iOS und Android von Anfang an?', answer: 'Nicht immer. Wir klären, welche Geräte deine Zielgruppe nutzt und ob der Start mit einer Plattform sinnvoll ist.' },
       { question: 'Was kostet es, eine App entwickeln zu lassen?', answer: 'Der Aufwand hängt von Funktionen, Plattformen und Schnittstellen ab. Für das erste Angebot grenzen wir gemeinsam die erste Version ein.' },
@@ -455,7 +461,10 @@ export const services = [
     imageAlt: 'StyleIQ on a smartphone with outfit suggestions',
     description: 'ABUJA designs and builds iOS and Android apps for Swiss SMEs, from UX and prototyping to development and launch preparation.',
     intro: 'Mobile apps for iOS and Android. We design and build for Swiss small businesses, with UX from the start.',
-    landing: { cards: ['iOS', 'Android', 'iOS and Android', 'Not sure yet'] },
+    landing: {
+      pricing: developmentPricing('app-development', 'en'),
+      cards: ['iOS', 'Android', 'iOS and Android', 'Not sure yet'],
+    },
     faqs: [
       { question: 'Do I need iOS and Android from day one?', answer: 'Not always. We look at the devices your audience uses and whether a single platform suits the first release.' },
       { question: 'What does it cost to have an app built?', answer: 'Effort depends on features, platforms and integrations. We agree what belongs in the first release before preparing a quote.' },
@@ -468,7 +477,10 @@ export const services = [
     title: 'Web-App-Entwicklung & Kundenportale in der Schweiz | ABUJA',
     homepageLink: 'Web-Apps & Kundenportale ansehen',
     enquiryTopic: 'Web-App & Kundenportal',
-    landing: { cards: ['Buchung', 'Kundenportal', 'Interner Ablauf', 'Noch offen'] },
+    landing: {
+      pricing: developmentPricing('web-apps', 'de'),
+      cards: ['Buchung', 'Kundenportal', 'Interner Ablauf', 'Noch offen'],
+    },
     description: 'ABUJA entwickelt Web-Apps und Kundenportale für Schweizer KMU: Buchungen, Dokumente und interne Abläufe direkt im Browser.',
     intro: 'Buchungen, Dokumente und interne Abläufe an einem Ort. Wir entwickeln Web-Apps und Kundenportale, die auf dem Handy und am Computer direkt im Browser funktionieren.',
     faqs: [
@@ -483,7 +495,10 @@ export const services = [
     title: 'Web App Development & Customer Portals in Switzerland | ABUJA',
     homepageLink: 'Explore web apps & customer portals',
     enquiryTopic: 'Web app & customer portal',
-    landing: { cards: ['Bookings', 'Customer portal', 'Internal workflow', 'Not sure yet'] },
+    landing: {
+      pricing: developmentPricing('web-apps', 'en'),
+      cards: ['Bookings', 'Customer portal', 'Internal workflow', 'Not sure yet'],
+    },
     description: 'ABUJA builds custom web apps and customer portals for Swiss SMEs. Run bookings, document access and internal workflows in the browser.',
     intro: 'Bookings, documents and day-to-day workflows in one place. We build web apps and customer portals that work in the browser on phones and computers.',
     faqs: [

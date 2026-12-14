@@ -1,3 +1,4 @@
+import { services } from './services.mjs';
 import { designGuideOffer, designNote } from './design-pricing.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -8,6 +9,17 @@ const articleCover = (slug) => ({
 const portfolioCover = (slug, imageWidth, imageHeight) => ({
   image: `/assets/imgs/work/${slug}.webp`, imageWidth, imageHeight,
 });
+
+function developmentOffer(serviceId, includeDesign = false) {
+  const service = services.find(item => item.id === serviceId);
+  return (locale, articleId) => {
+    const { path, landing: { pricing } } = service[locale];
+    const label = locale === 'de' ? 'Leistung und Umfang ansehen' : 'Explore the service and scope';
+    const sections = [`## ${pricing.heading}`, pricing.text, pricing.followUp, `[${label}](${path}#${pricing.anchor})`];
+    if (includeDesign) sections.push(designNote(locale, articleId));
+    return sections.join('\n\n');
+  };
+}
 
 const editorial = (id, topics, translations, { cover = articleCover(id), dateModified, supplement } = {}) => ({
   id, topics, dateModified, type: 'article', parent: 'articles', author: 'ABUJA Digitalstudio',
@@ -37,11 +49,11 @@ export const articles = [
   editorial('online-store-cost', ['ecommerce', 'store-budget'], {
     de: ['onlineshop-kosten-schweiz', 'Shop-Budget', 'Vergleiche Schweizer Preise für Aufbau und Betrieb und berechne am Beispiel einer Rösterei, was ein Shop im ersten Jahr kostet.', 'Modeshop von House of R-Martin auf einem Laptop'],
     en: ['online-store-cost-switzerland', 'Shop budget', 'Compare Swiss prices for building and running an online store and work out the first year’s cost for a coffee roaster.', 'House of R-Martin fashion store on a laptop'],
-  }, { cover: portfolioCover('r-martin', 680, 453), dateModified: '2026-12-12' }),
+  }, { cover: portfolioCover('r-martin', 680, 453), dateModified: '2026-12-14', supplement: developmentOffer('ecommerce') }),
   editorial('app-development-cost', ['apps', 'software-budget'], {
     de: ['app-entwicklung-kosten-schweiz', 'App-Entwicklung', 'Was kosten iOS und Android? Vergleiche Schweizer Richtwerte, den Aufwand für gemeinsame Funktionen und die Gebühren der App-Stores.', 'StyleIQ mit Outfitvorschlägen auf einem Smartphone'],
     en: ['app-development-cost-switzerland', 'App development', 'Compare Swiss iOS and Android estimates, see how shared features affect the scope and budget for app store fees.', 'StyleIQ outfit suggestions on a smartphone'],
-  }, { cover: portfolioCover('styleiq', 680, 453), dateModified: '2026-12-13', supplement: designNote }),
+  }, { cover: portfolioCover('styleiq', 680, 453), dateModified: '2026-12-14', supplement: developmentOffer('app-development', true) }),
   editorial('developer-zug', ['website-planning', 'software-planning'], {
     de: ['entwickler-zug-finden', 'Zusammenarbeit', 'Mit einem kurzen Auftrag für eine Sprachschule in Baar prüfst du Referenzen, Betreuung vor Ort und die Kosten für das erste Jahr.', 'Besprechungstisch mit Laptop und Layoutentwürfen'],
     en: ['choosing-a-developer-in-zug', 'Choosing a team', 'Use a short brief for a language school in Baar to check references, local support and first-year costs before hiring a developer.', 'Meeting table with a laptop and layout drafts'],
@@ -53,7 +65,7 @@ export const articles = [
   editorial('web-app-cost', ['software-budget', 'software-planning', 'apps'], {
     de: ['web-app-entwicklung-kosten', 'Web-Apps', 'Vergleiche Schweizer Einstiegspreise für Portale und Buchungssysteme. Kalkuliere den Betrieb und kläre, wer Buchungen ändern darf.', 'Startseite der TransPARA-Buchungsdemo mit einem Gleitschirm über Teneriffa'],
     en: ['web-app-development-costs', 'Web apps', 'Compare Swiss starting prices for customer portals and booking systems. Estimate running costs and decide who can change a booking.', 'TransPARA booking demo with a paraglider over Tenerife'],
-  }, { cover: portfolioCover('transpara-desktop', 1440, 850), dateModified: '2026-12-13', supplement: designNote }),
+  }, { cover: portfolioCover('transpara-desktop', 1440, 850), dateModified: '2026-12-14', supplement: developmentOffer('web-apps', true) }),
   editorial('monthly-store-costs', ['ecommerce', 'store-budget'], {
     de: ['onlineshop-monatliche-kosten', 'Laufende Kosten', 'Rechne Abo und Zahlungsgebühren für 100 Bestellungen durch und prüfe, bei welchem Umsatz sich ein Tarifwechsel lohnt.', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'],
     en: ['monthly-online-store-costs', 'Running costs', 'Calculate subscription and payment fees for 100 orders and see when the savings on card fees could pay for a different plan.', 'Calculator, notebook and laptop on a desk'],
@@ -92,7 +104,7 @@ export const articles = [
   editorial('woocommerce-shopify-individueller-onlineshop', ['ecommerce', 'platform-choice'], {
     de: ['woocommerce-shopify-individueller-onlineshop', 'E-Commerce-Plattformen', 'Vergleiche WooCommerce, Shopify, einen eigenen Onlineshop und einen Webshop mit App nach Kosten, Anpassbarkeit und Bestellablauf.', 'Packtisch für einen Onlineshop mit Laptop, Etikettendrucker und Kartons', { title: 'WooCommerce, Shopify oder eigener Shop? | ABUJA' }],
     en: ['woocommerce-shopify-or-custom-store', 'E-commerce platforms', 'Compare WooCommerce, Shopify, your own online store and a web store with an app by cost, flexibility and order workflow.', 'Online shop packing bench with a laptop, label printer and boxes', { title: 'WooCommerce, Shopify or a custom store? | ABUJA' }],
-  }, { dateModified: '2026-12-12' }),
+  }, { dateModified: '2026-12-14', supplement: developmentOffer('ecommerce') }),
   editorial('ladengeschaeft-online-verkaufen', ['ecommerce', 'platform-choice'], {
     de: ['ladengeschaeft-online-verkaufen', 'Online verkaufen', 'Wie du mit wenigen Produkten online startest und Bestellungen mit deinem Ladenalltag verbindest.', 'Smartphone auf einem kleinen Stativ neben einer Keramiktasse auf einem Ladentresen', { title: 'Vom Ladengeschäft zum Onlineshop | ABUJA' }],
     en: ['take-your-retail-shop-online', 'Selling online', 'Start selling a few products online and fit online orders into the way your shop already works.', 'Phone on a tabletop tripod next to a ceramic cup on a shop counter', { title: 'Taking your retail shop online | ABUJA' }],
