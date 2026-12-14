@@ -1,3 +1,4 @@
+import { prices } from '../src/seo/prices.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf
 const service = getPage('web-development');
 
 test('the website offer shows the same scope and first-year terms in the service and guides', () => {
-  assert.equal(websitePrice, 'CHF 1’990');
+  assert.equal(websitePrice, prices.website);
   for (const base of ['/', '/tanja/']) {
     for (const page of [service, getPage('website-cost'), getPage('webdesign-offerten-vergleichen')]) {
       for (const locale of pageLocales(page)) {
@@ -27,7 +28,7 @@ test('the website offer shows the same scope and first-year terms in the service
         assert.ok(offer.includes(websiteMaintenance[locale].scope));
         assert.doesNotMatch(offer, /CHF (149|25|990)\b/);
         if (page === service) {
-          assert.match(parts[0], /href="#website-price".*CHF 1’990/);
+          assert.ok(parts[0].split('href="#website-price"')[1].includes(prices.website));
           assert.equal(output.match(/id="website-price"/g)?.length, 1);
           assert.ok(offer.includes(`href="${href(locales[locale].home, base)}#contact-form"`));
           assert.match(offer, /data-contact/);
@@ -41,15 +42,15 @@ test('the website offer shows the same scope and first-year terms in the service
 });
 
 test('only website maintenance has an annual starting price', () => {
-  assert.equal(websiteMaintenancePrice, 'CHF 200');
+  assert.equal(websiteMaintenancePrice, prices.annualMaintenance);
   for (const locale of Object.keys(locales)) {
     const de = locale === 'de';
     const { rate, extra } = websiteMaintenance[locale];
-    assert.match(rate, de ? /ab CHF 200 pro Jahr/ : /from CHF 200 per year/);
+    assert.ok(rate.includes(de ? `ab ${prices.annualMaintenance} pro Jahr` : `from ${prices.annualMaintenance} per year`));
     assert.ok(renderPage(template, service, locale).includes(extra));
     for (const id of ['ecommerce', 'app-development', 'web-apps']) {
       const html = renderPage(template, getPage(id), locale);
-      assert.doesNotMatch(html, /CHF 200\b/);
+      assert.ok(!html.includes(prices.annualMaintenance));
       assert.match(html, de ? /Wartung[^]*Aufgaben/ : /maintenance[^]*tasks/);
     }
     const filename = de ? 'index.html' : 'en.html';
@@ -65,9 +66,9 @@ test('only website maintenance has an annual starting price', () => {
 
 test('development prices match the bilingual guides and stay separate from design fees', () => {
   const offers = [
-    ['ecommerce', ['online-store-cost', 'woocommerce-shopify-individueller-onlineshop'], ['2’990', '5’990']],
-    ['app-development', ['app-development-cost'], ['4’990']],
-    ['web-apps', ['web-app-cost'], ['5’990', '6’990']],
+    ['ecommerce', ['online-store-cost', 'woocommerce-shopify-individueller-onlineshop'], [prices.wooCommerce, prices.customShop]],
+    ['app-development', ['app-development-cost'], [prices.mobileApp]],
+    ['web-apps', ['web-app-cost'], [prices.webApp, prices.portal]],
   ];
   for (const [id, guides, amounts] of offers) {
     const page = getPage(id);
@@ -80,13 +81,13 @@ test('development prices match the bilingual guides and stay separate from desig
         assert.ok(output.includes('href="#development-prices"'));
         assert.ok(output.includes(`href="${href(getPage(guides[0])[locale].path, base)}"`));
         const table = block.match(/<table[^>]*>[\s\S]*?<\/table>/)[0];
-        assert.deepEqual([...table.matchAll(/<th scope="row">CHF ([^<]+)<\/th>/g)].map(m => m[1]), amounts);
+        assert.deepEqual([...table.matchAll(/<th scope="row">(CHF [^<]+)<\/th>/g)].map(m => m[1]), amounts);
         if (id === 'ecommerce') assert.match(table, /WooCommerce.*WordPress.*WeShop/);
         for (const guide of guides) {
           const article = render(getPage(guide));
           assert.ok(article.includes(table), guide);
           assert.ok(article.includes(`href="${href(page[locale].path, base)}#development-prices"`));
-          if (id !== 'ecommerce') assert.ok(article.includes(id === 'web-apps' ? 'CHF 2’490' : 'CHF 1’990'));
+          if (id !== 'ecommerce') assert.ok(article.includes(id === 'web-apps' ? prices.dashboardDesign : prices.mobileDesign));
         }
       }
     }

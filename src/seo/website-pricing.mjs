@@ -1,6 +1,7 @@
-// ABUJA's starting price is independent of the market rates in the guide calculators.
-export const websitePrice = 'CHF 1’990';
-export const websiteMaintenancePrice = 'CHF 200';
+import { prices } from './prices.mjs';
+
+export const websitePrice = prices.website;
+export const websiteMaintenancePrice = prices.annualMaintenance;
 
 export const websiteMaintenance = {
   de: {

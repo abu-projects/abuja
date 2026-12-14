@@ -1,3 +1,4 @@
+import { prices } from './prices.mjs';
 import { developmentPricing } from './development-pricing.mjs';
 import { designPricing } from './design-pricing.mjs';
 import { websiteMaintenance, websitePrice } from './website-pricing.mjs';
@@ -52,7 +53,7 @@ export const services = [
     faqs: [
       { question: "Könnt ihr auf einem bestehenden Logo aufbauen?", answer: "Ja. Wir sichten deine bestehenden Materialien und klären, welche Elemente du behalten und weiterentwickeln möchtest." },
       { question: "Muss ich schon eine Website haben?", answer: "Nein. Positionierung, Botschaften und visuelle Richtung können die Grundlage für eine neue Website bilden." },
-      { question: "Was kostet ein Markenauftritt?", answer: "Für Logo, Farben und Schriften kalkulieren wir die Gestaltung einmalig. Vorlagen, laufende Kampagnen und Werbebudget weisen wir bei Bedarf getrennt aus." },
+      { question: 'Was kostet ein Markenauftritt?', answer: `Wir erstellen eine individuelle Offerte. Für Logo, Farben und Schriften berechnen wir einen einmaligen Preis. Vorlagen, laufende Kampagnen und Werbebudget weisen wir bei Bedarf getrennt aus.` },
       { question: "Was braucht ihr zum Start?", answer: "Eine Übersicht über dein Angebot, typische Kundenfragen und vorhandene Texte oder Gestaltungsmaterialien genügen für das erste Gespräch." },
     ],
     sections: [
@@ -102,7 +103,7 @@ export const services = [
     faqs: [
       { question: "Can you work with an existing logo?", answer: "Yes. We review your materials and agree which elements to keep and develop further." },
       { question: "Do I need an existing website?", answer: "No. Positioning, messaging and visual direction can be the starting point for a new website." },
-      { question: "How do you price a branding project?", answer: "We quote a one-off fee for a logo, colour palette and typography. Templates, ongoing campaigns and ad spend are separate items if you need them." },
+      { question: 'How much does branding cost?', answer: `We quote each project individually. The one-off fee covers the logo, colour palette and typography. We list templates, ongoing campaigns and ad spend separately if you need them.` },
       { question: "What do you need to get started?", answer: "Bring an overview of your offer, common customer questions and any existing copy or design materials." },
     ],
     sections: [
@@ -339,7 +340,7 @@ export const services = [
       },
     },
     faqs: [
-      { question: "Was bestimmt den Preis eines Onlineshops?", answer: "Für eine erste Schätzung reichen die Zahl der Produkte, die Zahlungsarten und ein Beispiel für den Versand. Eine Anbindung an die Kasse und laufende Gebühren weisen wir separat aus." },
+      { question: 'Was kostet ein Onlineshop bei ABUJA?', answer: `Ein WooCommerce-Shop mit bestehendem Theme startet bei ${prices.wooCommerce}, ein individueller Onlineshop bei ${prices.customShop}. Für die Offerte brauchen wir die Produktanzahl, Zahlungsarten und ein Versandbeispiel. Kassenanbindung und laufende Gebühren weisen wir separat aus.` },
       { question: 'Wie viel kostet die Wartung meines Onlineshops?', answer: 'Wir kalkulieren die Wartung nach den vereinbarten Aufgaben. Dazu können Shop-Updates, Testbestellungen mit Zahlung und Versand oder die Prüfung der Lageranbindung gehören. Umfang und Häufigkeit bestimmen den Preis.' },
       { question: 'Was kann ich in der Demo ausprobieren?', answer: 'Du kannst Kollektionen und Produkte ansehen, eine Variante auswählen und den Warenkorb prüfen. Die interne Verwaltung ist dem Team vorbehalten. Für einen ersten Eindruck brauchst du keine Bestellung abzuschicken.' },
       { question: 'Welche Zahlungsarten und Versanddienste sind in der Schweiz möglich?', answer: 'Nenne uns deine bevorzugten Anbieter, Liefergebiete und die gewünschte Währung. Wir prüfen vor der Offerte, welche Anbindungen vorhanden sind, welche Verträge du brauchst und wo zusätzlicher Aufwand entsteht.' },
@@ -404,7 +405,7 @@ export const services = [
       },
     },
     faqs: [
-      { question: "What determines the price of an online shop?", answer: "For an initial estimate, tell us how many products you sell, how customers pay and how you ship an order. We list any till integration and recurring fees separately." },
+      { question: 'How much does an online shop cost at ABUJA?', answer: `A WooCommerce shop using an existing theme starts at ${prices.wooCommerce}. A custom shop starts at ${prices.customShop}. For a quote, tell us how many products you sell, how customers pay and how you ship an order. We list till integration and recurring fees separately.` },
       { question: 'How much does online shop maintenance cost?', answer: 'We quote based on the tasks you need and how often you need them. Examples include shop updates, test orders covering payment and shipping, and inventory sync checks.' },
       { question: 'What can I try in the demo?', answer: 'Browse collections, open products, select a variant and check the basket. The admin area is for staff. You can explore the shop without placing an order.' },
       { question: 'Which payment and shipping providers can I use in Switzerland?', answer: 'Tell us your preferred providers, delivery regions and currency. Before quoting, we check which connections are available, what contracts you need and what would take additional work.' },
@@ -449,7 +450,7 @@ export const services = [
     },
     faqs: [
       { question: 'Brauche ich iOS und Android von Anfang an?', answer: 'Nicht immer. Wir klären, welche Geräte deine Zielgruppe nutzt und ob der Start mit einer Plattform sinnvoll ist.' },
-      { question: 'Was kostet es, eine App entwickeln zu lassen?', answer: 'Der Aufwand hängt von Funktionen, Plattformen und Schnittstellen ab. Für das erste Angebot grenzen wir gemeinsam die erste Version ein.' },
+      { question: 'Was kostet es, eine App entwickeln zu lassen?', answer: `ABUJA entwickelt eine einfache App für iOS oder Android ab ${prices.mobileApp}. Eine zweite Plattform, Benutzerkonten oder ein eigenes Backend kalkulieren wir separat. App-Store-Gebühren kommen hinzu.` },
       { question: 'Was kostet die Wartung meiner mobilen App?', answer: 'Wir vereinbaren mit dir, welche Geräte und Betriebssysteme wir testen, welche Fehler wir beheben und ob wir Store-Updates übernehmen. Den Preis berechnen wir nach dem Aufwand für diese Aufgaben.' },
       { question: 'Brauche ich eine App oder ein Kundenportal?', answer: 'Für gelegentliche Buchungen oder einen Dokumentenabruf genügt oft ein Portal im Browser. Wenn dein Team unterwegs täglich die Kamera nutzt oder ohne Netz arbeiten muss, prüfen wir eine mobile App.' },
     ],
@@ -467,7 +468,7 @@ export const services = [
     },
     faqs: [
       { question: 'Do I need iOS and Android from day one?', answer: 'Not always. We look at the devices your audience uses and whether a single platform suits the first release.' },
-      { question: 'What does it cost to have an app built?', answer: 'Effort depends on features, platforms and integrations. We agree what belongs in the first release before preparing a quote.' },
+      { question: 'What does it cost to have an app built?', answer: `At ABUJA, a simple iOS or Android app starts at ${prices.mobileApp}. We quote separately for a second platform, user accounts or a custom backend. App store fees are additional.` },
       { question: 'How much does mobile app maintenance cost?', answer: 'We agree which devices and operating systems to test, which issues to fix and whether to handle app store updates. We quote based on the work those tasks require.' },
       { question: 'Do I need an app or a customer portal?', answer: 'A browser portal often works well for occasional bookings or downloading a document. If your team needs a camera every day in the field or works offline, we will look at a mobile app.' },
     ],
@@ -488,7 +489,7 @@ export const services = [
       { question: 'Wie plant ihr Login und Berechtigungen?', answer: 'Wir definieren vor der Entwicklung, wer welche Daten sehen und ändern darf. Diese Rollen testen wir mit typischen Aufgaben für Kunden und Mitarbeitende.' },
       { question: 'Kann ich vorhandene Systeme anbinden?', answer: 'Wir prüfen, ob dein Kalender, CRM oder ein anderes System eine geeignete Schnittstelle anbietet. Danach legen wir fest, welche Daten übertragen werden und was bei Fehlern passiert.' },
       { question: 'Wie kalkuliert ihr die Wartung einer Web-App?', answer: 'Für Kundenportale und Unternehmensanwendungen legen wir die Aufgaben gemeinsam fest, etwa Schnittstellen prüfen, Updates einspielen oder Fehler beheben. Der Preis richtet sich nach Aufwand und gewünschter Reaktionszeit.' },
-      { question: 'Was kostet ein Kundenportal?', answer: 'Die Kosten hängen vor allem von den Abläufen, Rollen und Schnittstellen ab. Für eine Offerte grenzen wir zuerst den wichtigsten Ablauf und den Betrieb der ersten Version ein.' },
+      { question: 'Was kosten eine Web-App und ein Kundenportal?', answer: `Eine Web-App mit einem einfachen Ablauf gibt es ab ${prices.webApp}. Ein Kundenportal mit Login und Auftragsstatus aus einer Datenquelle gibt es ab ${prices.portal}. Zusätzliche Rollen und Schnittstellen kalkulieren wir separat.` },
     ],
   }, {
     heading: 'Web app development for Swiss SMEs.',
@@ -506,7 +507,7 @@ export const services = [
       { question: 'How do you plan sign-in and permissions?', answer: 'We agree who can view and change which information before building, then test those roles against typical customer and staff tasks.' },
       { question: 'Can you connect our existing systems?', answer: 'We check whether your calendar, CRM or other tools offer a suitable integration. Then we agree what data moves and how failures are handled.' },
       { question: 'How do you price web app maintenance?', answer: 'For customer portals and enterprise web apps, we agree on tasks such as checking integrations, applying updates and fixing issues. We quote based on the work involved and the response time you need.' },
-      { question: 'How much does a customer portal cost?', answer: 'Cost depends on workflows, roles and integrations. We scope the main journey and first release operations before preparing a quote.' },
+      { question: 'How much does a web app or customer portal cost?', answer: `A web app with one simple workflow starts at ${prices.webApp}. A customer portal with sign-in and order tracking from one data source starts at ${prices.portal}. We quote separately for additional roles and integrations.` },
     ],
   }, { file: 'transpara-desktop.webp', width: 1440, height: 850 }),
   service('ux-ui-design', 'design', 'ux-ui-design', 'ux-ui-design', {
@@ -540,6 +541,7 @@ export const services = [
       projectName: "StyleIQ",
     },
     faqs: [
+      { question: 'Was kostet UX/UI-Design bei ABUJA?', answer: `Ein UX-Audit kostet ab ${prices.audit}. Das Design einer Landingpage beginnt bei ${prices.landingDesign}, das einer Website mit bis zu fünf Seiten bei ${prices.websiteDesign}. Für eine mobile App mit bis zu zehn Ansichten startet das Design bei ${prices.mobileDesign}, für ein Dashboard oder eine Web-App bei ${prices.dashboardDesign}. Die Entwicklung berechnen wir separat.` },
       { question: "Kann ich nur ein UX-Audit buchen?", answer: "Ja. Schick uns einen Link und beschreibe eine Aufgabe, etwa einen Einkauf. Wir prüfen den Ablauf, zeigen dir die Hürden und empfehlen, was du zuerst ändern solltest." },
       { question: "Was kostet ein Prototyp?", answer: "Wir schätzen zuerst einen konkreten Ablauf, etwa die Buchung eines Termins. Die Zahl der Ansichten und die gewünschten Nutzertests bestimmen den Preis. Die Entwicklung kalkulieren wir getrennt." },
       { question: "Wann lohnt sich ein klickbarer Prototyp?", answer: "Wenn du einen neuen Ablauf prüfen oder verschiedene Ansätze besprechen möchtest, bevor du ihn entwickelst." },
@@ -593,6 +595,7 @@ export const services = [
       projectName: "StyleIQ",
     },
     faqs: [
+      { question: 'How much does UX/UI design cost at ABUJA?', answer: `A UX audit starts at ${prices.audit}. Design starts at ${prices.landingDesign} for a landing page, ${prices.websiteDesign} for a website with up to five pages, ${prices.mobileDesign} for a mobile app with up to ten screens and ${prices.dashboardDesign} for a dashboard or web app. We quote development separately.` },
       { question: "Can I book a UX audit on its own?", answer: "Yes. Send us a link and describe one task, such as completing a purchase. We review the steps, identify obstacles and recommend what to change first." },
       { question: "How do you price a prototype?", answer: "We start with one task, such as booking an appointment. The number of screens and the user tests you need determine the price. We quote development separately." },
       { question: "When is a clickable prototype useful?", answer: "Use one to review a new flow or discuss competing approaches before committing to development." },

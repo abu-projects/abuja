@@ -1,3 +1,4 @@
+import { prices, rates, chf } from '../src/seo/prices.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,16 +21,16 @@ for (const locale of ['de', 'en']) {
       assert.ok(guide.includes(`href="${href(service[locale].path, base)}"`));
       const table = section.match(/<table .*?<\/table>/s)[0];
       assert.ok(guide.includes(table));
-      for (const price of ['490', '690', '1’290', '1’990', '2’490']) assert.ok(table.includes('CHF ' + price));
+      for (const price of [prices.audit, prices.landingDesign, prices.websiteDesign, prices.mobileDesign, prices.dashboardDesign]) assert.ok(table.includes(price));
       assert.match(table, locale === 'de' ? /Auf Anfrage/ : /On request/);
-      for (const text of [guide, section]) assert.match(text, /CHF 3’990.*CHF 1’290.*CHF 2’700/);
+      for (const text of [guide, section]) assert.match(text, new RegExp(`CHF 3’990.*${prices.websiteDesign}.*${chf(3990 - rates.websiteDesign)}`));
       assert.ok(guide.includes('https://usertests.ch/'));
       assert.ok(guide.includes('https://dlm-digital.ch/'));
       assert.doesNotMatch(section, /usertests\.ch|dlm-digital\.ch/);
-      for (const [id, price] of [['website-cost', '1’290'], ['app-development-cost', '1’990'], ['web-app-cost', '2’490']]) {
+      for (const [id, price] of [['website-cost', prices.websiteDesign], ['app-development-cost', prices.mobileDesign], ['web-app-cost', prices.dashboardDesign]]) {
         const body = render(getPage(id)).match(/<article\b[^>]*>(.*?)<\/article>/s)[1];
         assert.ok(body.includes(`href="${href(article[locale].path, base)}"`));
-        assert.ok(body.includes(`<strong>CHF ${price}</strong>`));
+        assert.ok(body.includes(`<strong>${price}</strong>`));
       }
     }
   });

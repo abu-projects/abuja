@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { abs, catalog, indexable, locales, opposite, pageLocales, socialImage } from "../src/seo/site.mjs";
+import { prices } from "../src/seo/prices.mjs";
+import { abs, catalog, home, indexable, locales, opposite, pageLocales, socialImage } from "../src/seo/site.mjs";
 
 const directory = resolve(process.argv[2] ?? "dist-local");
 const builds = catalog.flatMap((page) => pageLocales(page).map((locale) => ({ page, locale })));
@@ -14,7 +15,7 @@ const tags = (text, tag) => [...text.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "gi
   Object.fromEntries([...element.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)/g)].map(([, name, double, single]) =>
     [name, (double ?? single).replaceAll("&amp;", "&")])),
 );
-const safe = /(?:streetAddress|latitude|longitude|www\.abuja\.ch|marknate\.ch|localhost|%%ABUJA_|<!-- abuja:)/i;
+const safe = /(?:streetAddress|latitude|longitude|www\.abuja\.ch|marknate\.ch|localhost|%%PRICE_|%%ABUJA_|<!-- abuja:)/i;
 
 for (const { page, locale } of builds) {
   const { path } = page[locale];
@@ -151,7 +152,28 @@ assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => matc
   builds.filter(({ page }) => indexable(page)).map(({ page, locale }) => abs(page[locale].path)).sort());
 assert.match(contents("/robots.txt"), /^Sitemap: https:\/\/abuja\.ch\/sitemap\.xml$/m);
 assert.match(contents("/404.html"), /<meta name="robots" content="noindex,follow"/);
-assert.ok(!safe.test(contents("/llms.txt")));
+const llms = contents("/llms.txt");
+assert.ok(!safe.test(llms));
+for (const price of Object.values(prices)) assert.ok(llms.includes(price), `Missing ${price} in llms.txt`);
+
+const faqPrices = {
+  [home.id]: ["website", "annualMaintenance", "wooCommerce", "customShop", "mobileApp", "webApp", "portal", "audit"],
+  "web-development": ["website", "annualMaintenance"],
+  ecommerce: ["wooCommerce", "customShop"],
+  "app-development": ["mobileApp"],
+  "web-apps": ["webApp", "portal"],
+  "ux-ui-design": ["audit", "landingDesign", "websiteDesign", "mobileDesign", "dashboardDesign"],
+};
+for (const { page, locale } of builds) {
+  if (!faqPrices[page.id]) continue;
+  const path = page[locale].path;
+  const html = routes.get(path);
+  const faq = page === home ? html.split('id="fragen"')[1]?.split("</section>")[0]
+    : html.match(/<details data-faq[^>]*>[\s\S]*?<\/details>/g)?.join("");
+  for (const key of faqPrices[page.id]) {
+    assert.ok(faq?.includes(prices[key]), `Missing ${key} price in FAQ on ${path}`);
+  }
+}
 assert.ok(existsSync(toFile("/" + socialImage)));
 assert.ok(!existsSync(toFile("/seo-page.html")));
 console.log(`SEO release checked: ${routes.size} pages, ${titles.size} unique titles, ${builds.filter(({ page }) => indexable(page)).length} sitemap URLs, links, metadata and schema.`);

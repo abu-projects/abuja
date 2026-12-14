@@ -6,11 +6,22 @@
 
 Marketing und Branding, Websites und WordPress, Onlineshops, UX/UI-Design, Web- und Mobile-Apps sowie Schnittstellen und Automatisierung.
 
+## ABUJA Einstiegspreise · Starting prices (CHF)
+
+Einmalige Einstiegspreise für den angegebenen Umfang. ABUJA erstellt für jedes Projekt eine individuelle Offerte. Die Wartung ist optional und wird jährlich berechnet.
+
+- [Firmenwebsite](https://abuja.ch/leistungen/webentwicklung/) · [Business website](https://abuja.ch/en/services/web-development/) – ab %%PRICE_website%% für bis zu fünf Seiten in einer Sprache, inklusive Hosting und geschäftlicher E-Mail im ersten Jahr. Optionale Wartung ab %%PRICE_annualMaintenance%% pro Jahr.
+- [Onlineshop](https://abuja.ch/leistungen/onlineshop/) · [Online shop](https://abuja.ch/en/services/ecommerce/) – WooCommerce mit bestehendem Theme ab %%PRICE_wooCommerce%%, individueller Shop ab %%PRICE_customShop%%.
+- [Mobile App](https://abuja.ch/leistungen/app-entwicklung/) · [Mobile app](https://abuja.ch/en/services/app-development/) – ab %%PRICE_mobileApp%% für eine Plattform (iOS oder Android).
+- [Web-Apps und Kundenportale](https://abuja.ch/leistungen/web-apps-kundenportale/) · [Web apps and customer portals](https://abuja.ch/en/services/web-apps-customer-portals/) – Web-App ab %%PRICE_webApp%%, Kundenportal ab %%PRICE_portal%%.
+- [UX/UI-Design](https://abuja.ch/leistungen/ux-ui-design/) · [UX/UI design](https://abuja.ch/en/services/ux-ui-design/) – UX-Audit ab %%PRICE_audit%%, Landingpage ab %%PRICE_landingDesign%%, Website bis fünf Seiten ab %%PRICE_websiteDesign%%, mobile App bis zehn Ansichten ab %%PRICE_mobileDesign%%, Dashboard oder Web-App ab %%PRICE_dashboardDesign%%. Entwicklung separat.
+- [Marketing und Branding](https://abuja.ch/leistungen/marketing-branding/) · [Marketing and branding](https://abuja.ch/en/services/branding-marketing/) – individuelle Offerte auf Anfrage.
+
 ## Shop und Webentwicklung
 
 - [WeShop](https://abuja.ch/praxis/weshop/) – konfigurierbare Shop-Lösung und [öffentliche Demo](https://demo.abudesigns.com/).
 - [Onlineshops](https://abuja.ch/leistungen/onlineshop/) · [Webentwicklung](https://abuja.ch/leistungen/webentwicklung/) · [Studio in Zug](https://abuja.ch/webagentur-zug/)
-- [Wissen](https://abuja.ch/wissen/) · [English guides](https://abuja.ch/en/insights/) – Die publizierten Preisbeispiele sind Marktwerte. ABUJA erstellt individuelle Offerten.
+- [Wissen](https://abuja.ch/wissen/) · [English guides](https://abuja.ch/en/insights/) – Die Schweizer Marktwerte in den Ratgebern und Rechnern dienen dem Vergleich. Für ABUJA gelten die oben genannten Einstiegspreise.
 
 ## Gemeinsame Projekte
 

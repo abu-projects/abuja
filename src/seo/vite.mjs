@@ -11,6 +11,7 @@ import { renderHomeTeam } from "../ui/team.mjs";
 import { people } from "./about-content.mjs";
 import { serviceAssets } from "./service-layout.mjs";
 import { services } from "./services.mjs";
+import { fillPrices } from "./prices.mjs";
 import { websiteMaintenance } from "./website-pricing.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
@@ -26,7 +27,7 @@ const shopRedirects = new Map([
 ]);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
-  "llms.txt", whatsappIcon, shopMenu, logo, socialImage, "assets/fonts/varela-round/OFL.txt",
+  whatsappIcon, shopMenu, logo, socialImage, "assets/fonts/varela-round/OFL.txt",
   ...people.map(({ image }) => image),
   ...services.flatMap(serviceAssets),
   ...routes.flatMap(([, { page, locale }]) => {
@@ -38,6 +39,7 @@ const stableFiles = new Set([
 ]);
 const templateName = "seo-page.html";
 const robots = readFileSync(new URL("../../robots.txt", import.meta.url), "utf8");
+const renderLlms = () => fillPrices(readFileSync(new URL("../../llms.txt", import.meta.url), "utf8"));
 const fileNameFor = (path) => path.slice(1) + "index.html";
 
 export function seoSite() {
@@ -52,6 +54,10 @@ export function seoSite() {
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const path = new URL(request.url, "http://localhost").pathname;
+        if (path === "/llms.txt") {
+          response.setHeader("Content-Type", "text/plain; charset=utf-8");
+          return response.end(renderLlms());
+        }
         const redirect = shopRedirects.get(path) ?? shopRedirects.get(path + "/");
         if (redirect) {
           response.writeHead(301, { Location: href(redirect, config.base) });
@@ -76,7 +82,7 @@ export function seoSite() {
       handler(html, context) {
         if (!html.includes("<!-- abuja:homepage -->")) return html;
         const locale = context.filename.endsWith("/en.html") ? "en" : "de";
-        return html.replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
+        return fillPrices(html).replace("<!-- abuja:homepage -->", () => metadata(home, locale, staging))
           .replace("<!-- abuja:header -->", () => renderSiteHeader(locale, config.base, locales[opposite(locale)].home, true))
           .replace("<!-- abuja:footer -->", () => renderFooter(locale, config.base, true))
           .replace("<!-- abuja:maintenance -->", () => {
@@ -130,6 +136,7 @@ export function seoSite() {
         }
         this.emitFile({ type: "asset", fileName: "404.html", source: renderPage(template.source, notFound, "de", config.base, staging) });
         this.emitFile({ type: "asset", fileName: "robots.txt", source: staging ? robots.replace(/^Sitemap:.*\n?/m, "") : robots });
+        this.emitFile({ type: "asset", fileName: "llms.txt", source: renderLlms() });
         if (!staging) this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
         for (const fileName of stableFiles) {
           this.emitFile({ type: "asset", fileName, source: readFileSync(resolve(config.root, fileName)) });
