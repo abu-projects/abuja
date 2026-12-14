@@ -16,7 +16,7 @@ You may see lower starting prices. [Brandix](https://brandix.ch/onlineshops/) li
 
 ## How much will you spend in year one?
 
-A coffee roaster sells twelve coffees in two bag sizes and three grinds. That makes **72 combinations**. Ask whether the quote counts twelve products or 72 variants. Pick one coffee and ask for a demonstration of how to update its prices and stock levels. The [WeShop example](/en/work/weshop/) shows how a shop tracks inventory for each variant.
+A coffee roaster sells twelve coffees in two bag sizes and three grinds. That makes **72 combinations**. Ask whether the quote counts twelve products or 72 variants. Pick one coffee and ask for a demonstration of how to update its prices and stock levels. The [House of R-Martin example](/en/work/fashion-store/) shows how a shop tracks inventory for each variant.
 
 If the smallest package fits, the build plus twelve months of operation comes to **CHF 4,600 to 9,800**. Use your sales forecast to add [monthly payment fees](/en/insights/monthly-online-store-costs/). Budget for photography, translations, packaging and staff time wherever they are still missing.
 

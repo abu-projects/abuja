@@ -16,7 +16,7 @@ test('all service and project references work in production and under the previe
         assert.doesNotMatch(main, /undefined|\[object Object\]/);
         const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
         assert.equal(ids.length, new Set(ids).size, page.id);
-        for (const [,path] of main.matchAll(/href="(\/[^"#?]*)/g)) {
+        for (const [,path] of main.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)) {
           assert.ok(catalog.some(p => p[locale] && base + p[locale].path.slice(1) === path), page.id + ' → ' + path);
         }
         if (page.type === 'service') {
@@ -59,9 +59,9 @@ test('homepage calculator links stay inside the correct language and deployment 
       const output = plugin.transformIndexHtml.handler(source, { filename: '/' + file });
       assert.doesNotMatch(output, /shirt-size|data-sell|data-stock-controls/);
       assert.match(output, /class="shop-illustration"/);
-      const shop = renderPage(template, getPage('weshop'), locale, base, base !== '/');
+      const shop = renderPage(template, getPage('mode-shop'), locale, base, base !== '/');
       assert.ok(shop.includes('src="' + base + 'assets/imgs/work/weshop-menu.webp"'));
-      assert.ok(output.includes('href="' + getPage('weshop')[locale].externalUrl + '"'));
+      assert.ok(output.includes('href="' + getPage('mode-shop')[locale].externalUrl + '"'));
       const links = [...output.matchAll(/href="([^"]+#cost-calculator)"/g)].map(match => match[1]);
       assert.deepEqual(links, ['website-cost', 'online-store-cost'].map(id =>
         base + getPage(id)[locale].path.slice(1) + '#cost-calculator'));

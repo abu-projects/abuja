@@ -16,6 +16,7 @@
     "gsap": "^3.14.2"
   },
   "devDependencies": {
+    "lenis": "1.1.9",
     "vite": "^7.2.2"
   }
 }

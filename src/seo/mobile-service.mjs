@@ -1,14 +1,11 @@
 import { projectCards } from './mobile-service-projects.mjs';
 import { appSwitcher, shopAppPreview, previewAssets } from './mobile-service-preview.mjs';
-import { contactActions } from '../ui/contact-actions.mjs';
-import { solarIcon } from '../ui/solar-icons.mjs';
-import { renderGuideTools } from './guide-tools.mjs';
 import { escape, getPage, href } from './site.mjs';
 
 const art = [
   { id: 'styleiq', image: 'styleiq.webp', name: 'StyleIQ' },
-  { id: 'recz', image: 'recz.webp', name: 'RECZ' },
-  { id: 'naturprodukte', image: 'ageba.webp', name: 'Ageba Press' },
+  { id: 'recz-mobile', image: 'recz.webp', name: 'RECZ Mobile' },
+  { id: 'naturprodukte', image: 'ageba-app-en.webp', name: 'Ageba Press' },
 ];
 export const mobileServiceAssets = [...previewAssets, ...art.map(({ image }) => 'assets/imgs/work/' + image)];
 
@@ -28,7 +25,7 @@ const localeCopy = {
     project: 'Fallstudie ansehen',
     notes: [
       ['UX/UI-DESIGNSTUDIE', 'Outfits planen und entdecken.', 'Der Einstieg in eine Garderoben-App: Wie finden Nutzerinnen und Nutzer schnell zum ersten Outfit?'],
-      ['UX/UI · WEB UND MOBILE', 'Passende Orte leichter entdecken.', 'Eine Designstudie zur Suche und zu Empfehlungen auf kleineren Bildschirmen.'],
+      ['UX/UI · MOBILE', 'Passende Orte leichter entdecken.', 'Orte über Empfehlungen von Freunden entdecken.'],
       ['SHOP · NATURPRODUKTE', 'Naturprodukte auf dem Handy finden.', 'Wie Besucherinnen und Besucher direkt vom Produktfoto zum Sortiment kommen.'],
     ],
     guide: 'Was beeinflusst die App-Entwicklungskosten?',
@@ -53,7 +50,7 @@ const localeCopy = {
     project: 'View case study',
     notes: [
       ['UX/UI DESIGN STUDY', 'Plan and discover outfits.', 'An onboarding study for a wardrobe app: how do users get to their first look quickly?'],
-      ['UX/UI · WEB AND MOBILE', 'Find places that fit.', 'A study of search and recommendations on smaller screens.'],
+      ['UX/UI · MOBILE', 'Find places that fit.', 'Discover places recommended by people you trust.'],
       ['SHOP · NATURAL PRODUCTS', 'Discover natural products on a phone.', 'How visitors go from the product image to the collection.'],
     ],
     guide: 'What affects the cost of an app?',
@@ -81,43 +78,16 @@ export function mobileServiceSections(locale) {
   ];
 }
 
-export function renderMobileService(page, locale, base, breadcrumbs) {
-  const local = page[locale];
+export function serviceSpec(page, local, base, locale) {
   const t = localeCopy[locale];
-  const actions = contactActions(locale, base, t.quote, { quote: true });
-  return `<div class="mobile-service">
-    <section class="app-band app-hero" aria-labelledby="service-title"><div class="app-inner">
-      ${breadcrumbs}
-      ${appSwitcher(page.id, locale, base)}
-      <div class="app-hero-grid"><div>
-        <p class="app-kicker">${fmt(t.label)}</p>
-        <h1 id="service-title">${fmt(local.heading)}</h1>
-        <p class="lead">${fmt(local.intro)}</p>
-        ${actions}
-        <a class="app-hero-link" href="#app-projects">${fmt(t.workLink)} ↓</a>
-      </div>
-      ${shopAppPreview(locale, base)}</div>
-    </div></section>
-    <section class="app-band app-paper" aria-labelledby="app-process"><div class="app-inner">
-      <h2 id="app-process">${fmt(t.process)}</h2>
-      <ul class="app-cards" role="list">${t.cards.map(([icon, title, detail]) => `<li><div class="app-icon">${solarIcon(icon)}</div><h3>${fmt(title)}</h3><p>${fmt(detail)}</p></li>`).join('')}</ul>
-    </div></section>
-    <section class="app-band app-work" id="app-projects" aria-labelledby="app-work-title"><div class="app-inner">
-      <h2 id="app-work-title">${fmt(t.work)}</h2><p>${fmt(t.workIntro)}</p>
-      ${projectCards(art.map(({ id, name, image }, i) => ({
-        id, name, anchor: `app-case-${id}`, category: t.notes[i][0], description: t.notes[i][1], label: t.project,
-        visual: `<img src="${img(image, base)}" alt="" width="680" height="${id === 'naturprodukte' ? 213 : 453}" loading="lazy" decoding="async">`,
-      })), locale, base)}
-      ${actions}
-    </div></section>
-    <section class="app-band app-paper app-support" aria-labelledby="app-faq-title"><div class="app-inner">
-      <h2 id="app-faq-title">${fmt(t.faq)}</h2>
-      <div class="service-faq">${local.faqs.map(({question,answer})=>`<details data-faq><summary>${fmt(question)}</summary><p>${fmt(answer)}</p></details>`).join('')}</div>
-      <div class="app-guide"><h3>${fmt(t.guide)}</h3><a href="${route('app-development-cost',locale,base)}">${fmt(t.guideLink)} ↗</a> <a href="${route('web-apps',locale,base)}">${fmt(t.otherLink)} ↗</a></div>
-      ${renderGuideTools(page,locale,base)}
-    </div></section>
-    <section class="app-band app-enquiry" aria-labelledby="app-enquiry-title"><div class="app-inner">
-      <div><h2 id="app-enquiry-title">${fmt(t.cta)}</h2><p>${fmt(t.next)}</p></div>${actions}
-    </div></section>
-  </div>`;
+  return {
+    ...t, workAnchor: 'app-projects',
+    preview: shopAppPreview(locale, base),
+    switcher: appSwitcher(page.id, locale, base),
+    projectMarkup: projectCards(art.map(({ id, name, image }, i) => ({
+        id, name, showDemo: true, anchor: `app-case-${id}`, category: t.notes[i][0], description: t.notes[i][1], label: t.project,
+        visual: `<img src="${img(image, base)}" alt="" ${id === 'naturprodukte' ? 'width="853" height="1844"' : 'width="680" height="453"'} loading="lazy" decoding="async">`,
+      })), locale, base),
+    guide: `<div class="app-guide"><h3>${fmt(t.guide)}</h3><a href="${route('app-development-cost',locale,base)}">${fmt(t.guideLink)} ↗</a> <a href="${route('web-apps',locale,base)}">${fmt(t.otherLink)} ↗</a></div>`,
+  };
 }

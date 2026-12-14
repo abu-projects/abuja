@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ABUJA · Motion playground</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#d7e6dc;color:#effcf4;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;padding:.75rem 2vw;background:#06291e}
+strong{margin-inline-end:auto}select,button,a{color:inherit;background:#174737;border:1px solid #709685;border-radius:2rem;padding:.45rem .9rem;font:inherit}
+a{color:#95dbb2}iframe{width:100%;min-height:0;flex:1;border:none;margin:auto;background:white}
+</style>
+<header>
+<strong>ABUJA · Motion playground</strong>
+<a href="/reify.html">Motion library</a>
+<select aria-label="Scene" id="scene">
+<option value="/reify.html">Reify · Motion library</option>
+<option selected value="/en/services/app-development/">Mobile apps</option>
+<option value="/en/services/web-apps-customer-portals/">Web apps</option>
+<option value="/en/services/web-development/">Web development</option>
+<option value="/en.html">Home</option>
+<option value="/en/work/styleiq/">Case study</option>
+<option value="/en/about/">About</option>
+</select>
+<select aria-label="Viewport width" id="size"><option value="100%">Full width</option><option value="768px">Tablet · 768</option><option value="390px">Phone · 390</option><option value="320px">Phone · 320</option></select>
+<button type="button">Back to top</button>
+<a href="https://reify.framer.ai/" target="_blank" rel="noopener">Reify ↗</a>
+</header>
+<iframe title="Live Abuja page"></iframe>
+<script type="module">
+const frame = document.querySelector('iframe');
+const scene = document.querySelector('#scene');
+const size = document.querySelector('#size');
+scene.onchange = () => { frame.src = scene.value; };
+size.onchange = () => { frame.style.maxWidth = size.value; };
+document.querySelector('button').onclick = () => frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+if (location.hash === '#reify') scene.value = '/reify.html';
+scene.onchange();
+</script>
+</html>

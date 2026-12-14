@@ -1,0 +1,128 @@
+/* Progressive enhancement only. These hooks are removed when motion is disabled. */
+.motion-hero:is(.hero-grid,.app-hero-grid) {
+  display:block; text-align:center; min-height:0; padding-bottom:0;
+}
+.motion-hero > :first-child { margin-inline:auto; max-width:68rem; position:relative; z-index:2 }
+.motion-hero .lead, .app-hero .motion-hero .lead { margin-inline:auto; max-width:52ch }
+.motion-hero :is(.actions,.service-actions) { justify-content:center }
+.motion-hero h1 { margin-inline:auto; max-width:19ch }
+.app-hero:has(.motion-hero) .app-inner { text-align:center }
+.app-hero:has(.motion-hero) .seo-breadcrumbs { text-align:start }
+.motion-hero :is(.preview-track,.home-travel) { position:relative; margin-top:clamp(3rem,9svh,8rem); isolation:isolate }
+.motion-hero .motion-device {
+  position:sticky; margin:0 auto; width:min(100%,76rem); text-align:start; z-index:1;
+}
+.motion-hero .app-preview.motion-device { width:min(100%,93svh,66rem) }
+.portal-service .motion-hero .app-preview.motion-device { width:min(100%,142svh,78rem) }
+.motion-hero .app-hero-stage { aspect-ratio:auto; perspective:none }
+.motion-hero .app-deck { grid-template-rows:auto; transform-style:flat }
+.motion-hero .app-panel { width:30%; font-size:2.1cqw }
+.motion-hero .app-panel.assembling { overflow:visible }
+.motion-hero .bike-detail { border-radius:1.6em 1.6em 0 0 }
+.motion-hero .device-slides { aspect-ratio:auto; height:min(25vw,39svh); display:grid; place-items:center }
+.motion-hero .device-slide, .motion-hero .device-slide[hidden] {
+  display:flex !important; grid-area:1 / 1; position:relative; width:32%; animation:none; inset:auto;
+}
+.motion-hero .device-slide .hardware { filter:drop-shadow(0 1rem 1.2rem #0005) }
+.motion-hero .device-carousel-footer { margin-top:1.5rem; max-width:50rem; margin-inline:auto }
+.motion-labels { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; position:relative; z-index:-1; pointer-events:none }
+.motion-label { padding:1rem .2rem; font-weight:500; color:#c5f8dc; font-size:clamp(.84rem,1.4vw,1.2rem) }
+.motion-wave {
+  position:absolute; pointer-events:none; z-index:-1; top:-15svh; left:50%; width:100vw; height:56svh;
+  translate:-50%; overflow:clip; background:radial-gradient(ellipse,#60d99838,transparent 67%);
+}
+.motion-wave::before,.motion-wave::after {
+  content:""; position:absolute; width:130%; height:80%; border-radius:50%;
+  border-top:1px solid #95efbcaa; box-shadow:0 -1rem 3rem #7fffb530,inset 0 2rem 5rem #7fffb51f;
+  top:38%; left:-15%; rotate:-9deg;
+}
+.motion-wave::after { rotate:11deg; top:45%; border-color:#e1fff588 }
+.reading-travel { position:relative }
+.reading-travel .audience {
+  position:sticky; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100svh; padding-block:5rem 2rem; isolation:isolate;
+}
+.reading-travel .audience .reading-ring {
+  position:absolute; top:54%; left:50%; translate:-50% -50%; width:min(96%,78svh,48rem);
+  aspect-ratio:1; border-radius:50%; z-index:-1; pointer-events:none;
+  background:conic-gradient(transparent 42%,#70e9a488,#d0ffde,transparent);
+  mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 2px),transparent);
+}
+.reading-ring:last-child { rotate:180deg }
+.reading-travel .audience h2 { font-size:clamp(2rem,min(5vw,7svh),5rem); max-width:15ch }
+.reading-travel .audience p:not(.kicker) { max-width:min(78%,27rem); margin-top:1.6rem }
+.tech-section.toolkit-section.motion-tools { display:block; padding-top:0 }
+.tool-stage {
+  position:sticky; top:0; height:100svh; overflow:clip; isolation:isolate;
+  display:grid; place-items:center; background:radial-gradient(circle,#dcf6e7,white 64%);
+}
+.tool-inside { display:grid; place-items:center; width:min(85%,70svh,41rem); translate:0 min(5svh,2.6rem); aspect-ratio:1; position:relative }
+.tool-stage .toolkit-intro { text-align:center; width:70% }
+.motion-tools .tool-stage .toolkit-intro h2 { margin:1rem auto; max-width:12ch; font-size:clamp(1.55rem,min(4vw,5.7svh),3.4rem) }
+.motion-tools .tool-stage .toolkit-intro p:not(.kicker) { margin:1rem auto 0; max-width:30ch; line-height:1.45 }
+.tool-orbit { position:absolute; inset:0; border-radius:50%; border:1px solid #196e4030; pointer-events:none }
+.tool-slot { position:absolute; inset:0; transform:rotate(var(--angle)) }
+.tool-icon {
+  display:grid; place-items:center; width:14%; aspect-ratio:1; border-radius:50%; background:white;
+  border:1px solid #cee4d8; box-shadow:0 .5rem 1.4rem #08362214; position:absolute; top:0; left:50%;
+  translate:-50% -50%; rotate:calc(-1 * var(--angle));
+}
+.tool-icon .technology-logo { width:56%; height:56% }
+.tool-gate { position:absolute; inset:0 50% 0 0; background:var(--night); z-index:2 }
+.tool-gate.right { inset:0 0 0 50%; z-index:1 }
+.tool-beam { width:2px; height:100%; position:absolute; right:0; background:linear-gradient(transparent,#9affc6,transparent) }
+.right .tool-beam { left:0; right:auto }
+.tool-badge { position:absolute; right:0; top:50%; translate:50% -50% }
+.tool-mark {
+  position:relative; isolation:isolate; border:1px solid #8bd4ae; width:clamp(4rem,9vw,7rem); aspect-ratio:1;
+  background:#132c22; color:white; border-radius:50%; display:grid; place-items:center; font-size:3rem; font-weight:700;
+}
+.tool-light { position:absolute; inset:0; z-index:-1; background:#168456; border-radius:50%; box-shadow:0 0 3rem #80ffad }
+.motion-tools .toolkit-grid { margin-top:2rem }
+@media(max-width:809px){
+  .motion-hero .motion-device { width:100% }
+  .motion-hero .device-slides { height:66svh }
+  .motion-hero .device-slide, .motion-hero .device-slide[hidden] { width:min(92%,44svh) }
+  .motion-hero .app-deck { height:71svh }
+  .motion-hero .app-panel { width:min(62%,29svh); font-size:min(4.2cqw,2svh) }
+  .portal-service .motion-hero .app-panel { width:min(80%,44svh); font-size:min(5.3cqw,2.9svh) }
+  .motion-hero .motion-labels { display:none }
+  .motion-hero .device-carousel-footer { margin-top:.25rem }
+}
+@media(max-width:650px),(max-height:640px){
+  .motion-tools .tool-stage .toolkit-intro p:not(.kicker) { font-size:.85rem }
+  .tool-stage .toolkit-intro .kicker { display:none }
+  .motion-tools .tool-stage .toolkit-intro h2 { font-size:clamp(1.15rem,6vw,1.9rem); margin:0 auto }
+}
+.motion-hero :is(.preview-track,.home-travel)::after,.tool-travel::after,.reading-travel::after {
+  content:""; display:block; height:var(--run,0);
+}
+.footer-landscape::before,.footer-landscape::after { translate:0 var(--landscape-y,0) }
+
+.portfolio-reveal { position:relative; isolation:isolate }
+.portfolio-lines { position:absolute; inset:-1.5rem; pointer-events:none; overflow:clip; z-index:1 }
+.portfolio-lines > div { position:absolute; inset:0; display:grid; place-items:center }
+.portfolio-lines i { display:block; background:linear-gradient(transparent,#268457,transparent); width:2px; height:100% }
+.portfolio-lines .horizontal i { width:100%; height:2px; background:linear-gradient(90deg,transparent,#268457,transparent) }
+@media(max-width:480px),(max-height:540px) {
+  .tool-stage .toolkit-intro { width:67% }
+  .motion-tools .tool-stage .toolkit-intro p:not(.kicker) { font-size:.78rem; margin-top:.5rem; line-height:1.25 }
+}
+.motion-hero .app-panel.assembling::before {
+  content:""; position:absolute; inset:0; background:url("../../../assets/imgs/abuja-logo.svg") center / 58% auto no-repeat;
+  opacity:var(--mark); pointer-events:none;
+}
+@media(min-width:810px) {
+  .app-hero:has(.motion-hero) .app-inner {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1.2rem;
+  }
+  .app-hero:has(.motion-hero) :is(.seo-breadcrumbs,.app-switcher) { margin:0 }
+  .app-hero .motion-hero { grid-column:1 / -1 }
+  .app-hero .motion-hero h1 { font-size:clamp(3rem,min(6vw,10svh),5.8rem) }
+  .app-hero .motion-hero .preview-track { margin-top:6svh }
+}
+@media(max-height:520px) {
+  .tool-inside { width:min(78%,65svh) }
+  .motion-tools .tool-stage .toolkit-intro h2 { font-size:1.15rem }
+  .motion-tools .tool-stage .toolkit-intro p:not(.kicker) { font-size:.7rem }
+}

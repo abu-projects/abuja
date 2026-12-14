@@ -1,0 +1,672 @@
+{
+  "home": {
+    "wide": {
+      "height": "100vh",
+      "left": "0px",
+      "position": "absolute",
+      "right": "0px",
+      "top": "0px"
+    },
+    "tablet": {
+      "bottom": "0px",
+      "height": "unset"
+    },
+    "phone": {
+      "bottom": "0px",
+      "height": "unset"
+    }
+  },
+  "release-cards-stack": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "release-cards-details": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "circle-rotate-section": {
+    "wide": {
+      "bottom": "0px",
+      "left": "0px",
+      "position": "absolute",
+      "right": "0px",
+      "top": "1600px"
+    }
+  },
+  "about-first": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "about-00": {
+    "wide": {
+      "height": "400px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "about-01": {
+    "wide": {
+      "height": "400px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "about-02": {
+    "wide": {
+      "height": "400px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "about-03": {
+    "wide": {
+      "height": "400px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "about-04": {
+    "wide": {
+      "height": "400px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "about-last": {
+    "wide": {
+      "height": "400px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "1px"
+    }
+  },
+  "features-hero-background-00": {
+    "wide": {
+      "height": "180vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "features-cards-00": {
+    "wide": {
+      "height": "80vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "1584px"
+    }
+  },
+  "features-blank": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "budgeting-tools-background-01": {
+    "wide": {
+      "height": "180vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "200vh"
+    }
+  },
+  "3D Budgeting Tools": {
+    "wide": {
+      "height": "80vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "budgeting-line-01": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "budgeting-card-01": {
+    "wide": {
+      "height": "10vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "budgeting-line-02": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "budgeting-card-02": {
+    "wide": {
+      "height": "10vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "budgeting-line-03": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "100vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "budgeting-card-03": {
+    "wide": {
+      "height": "10vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "20vh"
+    },
+    "phone": {
+      "height": "100vh"
+    }
+  },
+  "Budgeting Scale Down": {
+    "wide": {
+      "height": "160vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "5vh"
+    }
+  },
+  "security-background-01": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "shield-00": {
+    "wide": {
+      "height": "60vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "shield-000": {
+    "wide": {
+      "height": "10vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "shield-fill": {
+    "wide": {
+      "height": "1vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "open-walls-00": {
+    "wide": {
+      "height": "1vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "1px"
+    }
+  },
+  "open-walls-01": {
+    "wide": {
+      "height": "200vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "300vh"
+    }
+  },
+  "trading-background": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "trading-chart-00": {
+    "wide": {
+      "gap": "0px",
+      "height": "100vh",
+      "justify-content": "flex-end",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "trading-chart-1": {
+    "wide": {
+      "height": "25vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "trading-chart-2": {
+    "wide": {
+      "height": "25vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "trading-chart-3": {
+    "wide": {
+      "height": "25vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "trading-outro": {
+    "wide": {
+      "height": "160vh",
+      "position": "relative",
+      "width": "1200px"
+    },
+    "tablet": {
+      "width": "100%"
+    },
+    "phone": {
+      "width": "100%"
+    }
+  },
+  "clients-background": {
+    "wide": {
+      "gap": "10px",
+      "height": "100vh",
+      "justify-content": "center",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "clients-background-lines": {
+    "wide": {
+      "bottom": "0px",
+      "height": "25vh",
+      "left": "0px",
+      "position": "absolute",
+      "right": "0px"
+    }
+  },
+  "lines-reveal": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "moving-lines": {
+    "wide": {
+      "gap": "10px",
+      "height": "100vh",
+      "justify-content": "center",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "clients-reveal": {
+    "wide": {
+      "bottom": "0px",
+      "height": "50vh",
+      "left": "0px",
+      "position": "absolute",
+      "right": "0px"
+    }
+  },
+  "clients-outro": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "testimonials-tickers": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "160vh"
+    }
+  },
+  "ticker-shadow": {
+    "wide": {
+      "height": "160vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "app-background": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "app-scroll-section-00": {
+    "wide": {
+      "height": "5vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "app-scroll-section-01": {
+    "wide": {
+      "height": "60vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "app-scroll-section-02": {
+    "wide": {
+      "height": "20vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "app-scroll-blur": {
+    "wide": {
+      "height": "40vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "app-scroll-download": {
+    "wide": {
+      "height": "5vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "footer-reveal-elements": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "1px"
+    },
+    "phone": {
+      "height": "1px"
+    }
+  },
+  "Hero": {
+    "wide": {
+      "gap": "48px",
+      "height": "100vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "Cards Section": {
+    "wide": {
+      "gap": "10px",
+      "height": "1600px",
+      "justify-content": "center",
+      "left": "0px",
+      "padding": "0px",
+      "position": "absolute",
+      "right": "0px",
+      "top": "690px"
+    },
+    "tablet": {
+      "top": "450px"
+    },
+    "phone": {
+      "top": "420px"
+    },
+    "desktop": {
+      "height": "1400px",
+      "top": "450px"
+    }
+  },
+  "About": {
+    "wide": {
+      "gap": "10px",
+      "height": "4400px",
+      "justify-content": "flex-start",
+      "padding": "1600px 0px 192px 0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "700vh",
+      "padding": "1900px 0px 192px 0px"
+    },
+    "phone": {
+      "height": "4800px",
+      "padding": "2000px 0px 96px 0px"
+    },
+    "desktop": {
+      "height": "4000px"
+    }
+  },
+  "Features Section": {
+    "wide": {
+      "gap": "0px",
+      "height": "360vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "280vh",
+      "padding": "0px 0px 192px 0px"
+    },
+    "phone": {
+      "height": "min-content"
+    }
+  },
+  "Budgeting Tools Section": {
+    "wide": {
+      "gap": "0px",
+      "height": "600vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "height": "960vh",
+      "padding": "0px 0px 192px 0px"
+    },
+    "phone": {
+      "height": "1005.0000000000001vh"
+    }
+  },
+  "Budgeting Last": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "Security Section": {
+    "wide": {
+      "gap": "0px",
+      "height": "422vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "padding": "0px 0px 192px 0px"
+    },
+    "phone": {
+      "height": "522vh"
+    }
+  },
+  "Security-Background-00": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "Trading Section": {
+    "wide": {
+      "gap": "0px",
+      "height": "360vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "padding": "0px 0px 192px 0px"
+    }
+  },
+  "Clients Section": {
+    "wide": {
+      "gap": "0px",
+      "height": "350vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "padding": "0px 0px 192px 0px"
+    }
+  },
+  "Testimonials Section": {
+    "wide": {
+      "gap": "0px",
+      "height": "260vh",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "tablet": {
+      "padding": "0px 0px 192px 0px"
+    },
+    "phone": {
+      "height": "480vh"
+    }
+  },
+  "Testimonials-Heading": {
+    "wide": {
+      "height": "50vh",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "height": "160vh"
+    }
+  },
+  "App Section": {
+    "wide": {
+      "gap": "48px",
+      "height": "325vh",
+      "justify-content": "flex-start",
+      "padding": "192px 0px 192px 0px",
+      "position": "relative",
+      "width": "100%"
+    },
+    "phone": {
+      "padding": "96px 0px 96px 0px"
+    }
+  },
+  "App Scroll Section 05": {
+    "wide": {
+      "height": "100vh",
+      "position": "relative",
+      "width": "100%"
+    }
+  },
+  "Footer": {
+    "wide": {
+      "gap": "0px",
+      "height": "2%",
+      "justify-content": "flex-start",
+      "padding": "0px",
+      "position": "relative",
+      "width": "100%"
+    }
+  }
+}

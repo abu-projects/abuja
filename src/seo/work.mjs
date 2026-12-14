@@ -103,11 +103,32 @@ export const work = [
     ['The order of actions', 'The screen inventory brings the mobile views together. Which action catches your eye first? The order of the imagery, introduction and sign-in options determines how much of the idea you see before you have to make a choice.'],
     ['What can a design review tell you?', 'Now look at the full screen and find the way in for an existing account. Is it easy to spot even if a different action caught your eye first? The study lets you review that choice without signing in.'],
   ]),
-  project('recz', 'recz', 680, 453, 'https://abu-projects.github.io/recz-search/', ['ux-ui-design','app-development','web-development'], [
-    'RECZ · Suche und Empfehlungen', 'Ein Suchprototyp von Abu Designs zeigt, wie sich spontane Ideen, konkrete Fragen und frühere Suchen verbinden lassen.',
-    'Drei Smartphones mit Startseite, Einführung und Anmeldung von RECZ', 'Suchoberfläche öffnen',
+  project('recz-mobile', 'recz', 680, 453, 'https://abu-projects.github.io/RECZ/', ['ux-ui-design','app-development','recz'], [
+    'RECZ Mobile · Empfehlungen von Freunden', 'Wie erklärt eine App beim ersten Öffnen, wessen Empfehlungen sie zeigt? Die mobilen Entwürfe von Abu Designs führen von der Begrüssung bis zur Anmeldung.',
+    'Drei RECZ-Ansichten mit Startbild, Einführung und Anmeldung', 'Mobile Ansichten öffnen',
     {
-      caseType: 'Suchprototyp · Web und Mobile',
+      caseType: 'UX/UI · Mobile App',
+      caseGoal: 'Vor der Anmeldung zeigen, woher die Tipps kommen.',
+      caseResult: 'Die Einführung verbindet Empfehlungen von Freunden mit konkreten Situationen im Alltag.',
+    },
+    ['Wer empfiehlt mir diesen Ort?', 'Schon auf dem Startbild stellt RECZ Menschen aus dem eigenen Umfeld in den Mittelpunkt. Die nächste Ansicht zeigt ein Restaurant und erklärt, wie Tageszeit und Stimmung die Auswahl beeinflussen.'],
+    ['Der Weg zur Anmeldung', 'Vergleiche die ersten drei Ansichten. Auf die kurze Einführung folgt die Anmeldung. An welcher Stelle würdest du entscheiden, ob du die App ausprobieren möchtest?'],
+  ], [
+    'RECZ Mobile · Recommendations from friends', 'How does an app explain whose recommendations you’ll see? This mobile design study by Abu Designs follows the first few screens from welcome to sign-in.',
+    'RECZ splash, welcome and sign-in screens on three phones', 'Explore the mobile screens',
+    {
+      caseType: 'UX/UI · Mobile app',
+      caseGoal: 'Show where suggestions come from before asking people to sign in.',
+      caseResult: 'The welcome screens connect recommendations from friends to everyday decisions.',
+    },
+    ['Who recommended this place?', 'RECZ opens with a promise to help you discover places through people you trust. The welcome screen pairs a restaurant photo with a short explanation of how the time of day and your mood shape the suggestions.'],
+    ['From welcome to sign-in', 'Compare the first three screens side by side. At what point do you know enough about the recommendations to decide whether to sign in?'],
+  ]),
+  project('recz', 'recz-search', 1440, 900, 'https://abu-projects.github.io/recz-search/', ['web-development','recz-mobile','ux-ui-design'], [
+    'RECZ · Suche und Empfehlungen', 'Ein Suchprototyp von Abu Designs zeigt, wie sich spontane Ideen, konkrete Fragen und frühere Suchen verbinden lassen.',
+    'RECZ Search im Browser mit Suchfeld, Vorschlägen und letzten Suchen', 'Suchoberfläche öffnen',
+    {
+      caseType: 'Suchprototyp · Web',
       caseGoal: 'Ein Ausflugsziel entdecken und später wiederfinden.',
       caseResult: 'Freie Suche, Vorschläge und gespeicherte Ideen teilen sich eine Oberfläche.',
     },
@@ -116,9 +137,9 @@ export const work = [
     ['Drei Einstiege im Vergleich', 'Probiere im Entwurf eine eigene Frage aus, wähle einen Vorschlag und suche anschliessend in den Beispielen der Seitenleiste. So lässt sich prüfen, ob man auf Anhieb erkennt, wo eine Suche beginnt und wo man sie fortsetzt.'],
   ], [
     'RECZ · Search and recommendations', 'An Abu Designs search prototype explores how prompts, specific questions and previous searches can share one interface.',
-    'Three phones showing the RECZ welcome, introduction and sign-in screens', 'Explore the search interface',
+    'RECZ Search in a browser with suggested prompts and recent searches', 'Explore the search interface',
     {
-      caseType: 'Search prototype · Web and mobile',
+      caseType: 'Search prototype · Web',
       caseGoal: 'Find somewhere to go and revisit the idea later.',
       caseResult: 'Search, suggested prompts and saved ideas share one interface.',
     },

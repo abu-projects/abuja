@@ -16,7 +16,7 @@ Auch ein tieferer Einstiegspreis kann plausibel sein. [Brandix](https://brandix.
 
 ## Was kostet der Shop im ersten Jahr?
 
-Eine Rösterei verkauft zwölf Kaffeesorten in zwei Packungsgrössen und drei Mahlgraden. Das sind schon **72 Kombinationen**. Frag vor der Offerte, ob der Anbieter zwölf Produkte oder 72 Varianten zählt. Lass dir an einer Sorte zeigen, wie du Preise und Lagerbestände ändern kannst. Am Beispiel von [WeShop](/praxis/weshop/) siehst du, wie ein Shop den Bestand pro Variante verwaltet.
+Eine Rösterei verkauft zwölf Kaffeesorten in zwei Packungsgrössen und drei Mahlgraden. Das sind schon **72 Kombinationen**. Frag vor der Offerte, ob der Anbieter zwölf Produkte oder 72 Varianten zählt. Lass dir an einer Sorte zeigen, wie du Preise und Lagerbestände ändern kannst. Am Beispiel von [House of R-Martin](/praxis/mode-shop/) siehst du, wie ein Shop den Bestand pro Variante verwaltet.
 
 Passt der Shop ins kleinste Beispiel, ergibt der Aufbau plus zwölf Monate Betrieb **CHF 4’600 bis 9’800**. Rechne danach die [monatlichen Zahlungsgebühren](/wissen/onlineshop-monatliche-kosten/) mit deinem erwarteten Umsatz dazu. Plane auch Fotos, Übersetzungen, Verpackung und Arbeitszeit ein, soweit diese Kosten noch fehlen.
 

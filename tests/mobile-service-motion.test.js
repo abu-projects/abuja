@@ -1,7 +1,8 @@
+import { deckTiming, deckPhases } from '../src/anim/reify/site.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { projectPose, previewPose } from '../src/seo/mobile-service-motion.js';
+import { projectPose } from '../src/seo/mobile-service-motion.js';
 import { getPage } from '../src/seo/site.mjs';
 import { renderPage } from '../src/seo/render.mjs';
 
@@ -26,7 +27,7 @@ test('project cards straighten before spreading, then stay put as the page scrol
 test('three linked project cards precede a direct enquiry and WhatsApp in either language and base', () => {
   const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
   const cases = {
-    'app-development': ['styleiq', 'recz', 'naturprodukte'],
+    'app-development': ['styleiq', 'recz-mobile', 'naturprodukte'],
     'web-apps': ['transpara', 'customer-portal', 'team-workflow'],
   };
   for (const base of ['/', '/tanja/']) {
@@ -36,7 +37,7 @@ test('three linked project cards precede a direct enquiry and WhatsApp in either
         const html = renderPage(template, page, locale, base, base !== '/');
         const section = html.match(/<section class="app-band app-work".*?<\/section>/s)?.[0];
         assert.ok(section);
-        const cards = [...section.matchAll(/<a class="app-project" href="([^"]+)" data-portfolio-click="([^"]+)" aria-labelledby="([^"]+)"/g)];
+        const cards = [...section.matchAll(/<a class="app-project-link" href="([^"]+)" data-portfolio-click="([^"]+)" aria-labelledby="([^"]+)"/g)];
         assert.deepEqual(cards.map(match => match[2]), ids);
         for (const [, url, id, labelledBy] of cards) {
           assert.equal(url, base + getPage(id)[locale].path.slice(1));
@@ -59,24 +60,6 @@ test('three linked project cards precede a direct enquiry and WhatsApp in either
   }
 });
 
-test('preview straightens before unfolding and reverses with scroll', () => {
-  const stack = previewPose(0, false);
-  const open = previewPose(1, false);
-  assert.ok(stack.rotateY < 0 && stack.fan > 0 && stack.spread < 40);
-  assert.equal(previewPose(.25, false).spread, stack.spread);
-  assert.equal(Math.abs(previewPose(.5, false).rotateY), 0);
-  assert.ok(open.spread > 100);
-  assert.equal(open.scale, 1);
-  assert.deepEqual(previewPose(-1, false), stack);
-  assert.deepEqual(previewPose(2, false), open);
-  for (const [step, progress] of [0, .5, 1].entries()) {
-    const { panels } = previewPose(progress, true);
-    assert.equal(panels[step].slide, 0);
-    assert.equal(panels[step].visibility, 1);
-    assert.equal(panels.filter(panel => panel.visibility === 1).length, 1);
-  }
-});
-
 test('both app heroes expose a localized service switcher and three concept screens', () => {
   const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
   const services = ['app-development', 'web-apps'];
@@ -94,6 +77,23 @@ test('both app heroes expose a localized service switcher and three concept scre
       assert.equal((html.match(/data-preview-step=/g) ?? []).length, 3);
       assert.ok(html.includes(locale === 'de' ? 'Konzept ·' : 'Concept ·'));
       if (id === 'app-development') assert.ok(html.includes('/tanja/assets/imgs/work/rail-model.webp'));
+    }
+  }
+});
+
+test('phones assemble after the title clears and before the three panels separate',()=>{
+  for(const [w,h] of [[320,600],[390,844],[810,1080],[1280,720],[1920,1080],[2560,1440]]){
+    for (const app of [true,false]){
+      const t=deckTiming(w,h,540,app);
+      assert.ok(t.assemble>=540);
+      if(app) assert.ok(Math.abs(t.spread-t.assemble)>=h*.6-1e-6);
+      assert.ok(Math.abs(t.details-t.spread-h*.5)<1e-6);
+      assert.ok(Math.abs(t.end-t.details-h*.5)<1e-6);
+      assert.deepEqual(deckPhases(-1,t),[0,0,0,0]);
+      assert.deepEqual(deckPhases(t.end+1,t),[1,1,1,1]);
+      assert.deepEqual(deckPhases(t.details,t),[1,1,1,0]);
+      assert.deepEqual(deckPhases(t.spread,t),[1,1,0,0]);
+      assert.deepEqual(deckPhases(t.assemble,t),[1,0,0,0]);
     }
   }
 });

@@ -9,6 +9,7 @@ import { renderAbout } from "./about-layout.mjs";
 import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
+import { projectLinks } from './project-links.mjs';
 import { renderService } from "./service-layout.mjs";
 import { renderWebsitePrice } from "./website-pricing.mjs";
 import { ancestors, catalog, escape, getPage, home, href, locales, opposite } from "./site.mjs";
@@ -153,17 +154,10 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base);
-  const renderSection = ({ heading, text, items, links, followUp, references, websitePrice, anchor }) => `<section${references ? ' class="service-references"' : isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : anchor ? ` id="${escape(anchor)}"` : ""}>
+  const renderSection = ({ heading, text, items, links, followUp, websitePrice, anchor }) => `<section${isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : anchor ? ` id="${escape(anchor)}"` : ""}>
     <h2>${escapeText(heading)}</h2>
     ${websitePrice ? renderWebsitePrice(locale, link(locales[locale].home + "#contact-form", l.ask, base, ' class="pill" data-contact data-quote')) : ""}
     ${text ? `<p>${escapeText(text)}</p>` : ""}
-    ${references ? `<ul class="service-reference-list" role="list">${references.map(({ id, name, text: summary, ...preview }) =>
-      `<li><a class="service-reference-card" href="${escape(href(getPage(id)[locale].path, base))}" data-portfolio-click="${escape(id)}" aria-labelledby="reference-${escape(id)}">
-        ${renderImage(preview, base, "service-reference-image", 'loading="lazy"')}
-        <h3 id="reference-${escape(id)}">${escapeText(name)}</h3>
-        <p>${escapeText(summary)}</p>
-        <span>${de ? "Fallstudie ansehen" : "View case study"} ↗</span>
-      </a></li>`).join("")}</ul>` : ""}
     ${items?.length ? `<ul>${items.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>` : ""}
     ${followUp ? renderArticleMarkdown(followUp, base) : ""}
     ${links?.length ? `<ul class="seo-section-links">${links.map((item) => `<li>${sectionLink(item)}</li>`).join("")}</ul>` : ""}
@@ -173,7 +167,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     `<details data-faq><summary>${escapeText(question)}</summary><p>${escapeText(answer)}</p></details>`,
   ).join("")}</section>` : "";
   const image = local.dashboard ? `<div class="case-dashboard" aria-hidden="true">${portalDashboard(locale, local.dashboard)}</div>`
-    : page.id === "weshop" ? shopVisual(locale, base)
+    : ["mode-shop", "naturprodukte"].includes(page.id) ? shopVisual(page.id, locale, base)
     : !isService && local.image ? renderImage(local, base, isArticle ? "seo-article-image" : "seo-project-image", 'fetchpriority="high"') : "";
   const articleBody = local.bodyMarkdown ? renderArticleMarkdown(local.bodyMarkdown, base) : sections.join("");
   const tools = isArticle ? renderGuideTools(page, locale, base) : "";
@@ -208,7 +202,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     ${page.author ? `<p>${l.by} ${link(getPage("about")[locale].path, page.author, base)}${updated}</p>` : ""}
     ${calculatorLink}
     ${isArticle || page.type === "project" ? "" : image}
-    ${local.externalUrl ? `<p>${link(local.externalUrl, local.externalLabel, base, ` data-portfolio-click="${page.id}"`)}</p>` : ""}
+    ${isProject ? projectLinks(page.id, locale).map(anchor => `<p>${anchor}</p>`).join("") : ""}
   </div>`;
   const content = `<a class="skip" href="#main">${l.skip}</a>
     ${renderSiteHeader(locale, base, switchTarget, false, page.id)}
@@ -223,7 +217,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
         </div>
         ${articleAside}
       </div>` : `<div class="seo-copy">${sections.join("")}${faqs}</div>`}`}
-      ${page.id === "weshop" ? orderExample(locale) : ""}
+      ${page.id === "mode-shop" ? orderExample(locale) : ""}
       ${page.type === "privacy" ? '<div data-cookie-settings></div>' : ""}
       ${children.length ? `<section aria-label="${isArchive ? l.allArticles : l.children}">${isArchive ? archiveCards(children, locale, base) : cards(children, locale, base)}</section>` : ""}
       ${related.length ? `<section><h2>${l.related}</h2>${cards(related, locale, base)}</section>` : ""}

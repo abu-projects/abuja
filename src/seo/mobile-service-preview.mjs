@@ -15,12 +15,12 @@ export function appSwitcher(current, locale, base) {
 
 // These illustrations describe a fictional journey. All meaningful steps also appear in the caption.
 export function appPreview(locale, screens, caption) {
-  return `<figure class="app-preview">
+  return `<div class="preview-track"><figure class="app-preview">
     <div class="app-hero-stage" aria-hidden="true"><div class="app-deck">${screens.map((screen, index) =>
       `<div class="app-panel" data-preview-step="${index}">${screen}</div>`
     ).join('')}</div></div>
     <figcaption>${locale === 'de' ? 'Konzept' : 'Concept'} · ${escape(caption)}</figcaption>
-  </figure>`;
+  </figure></div>`;
 }
 
 export function shopAppPreview(locale, base) {

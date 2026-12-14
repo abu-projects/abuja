@@ -1,0 +1,101 @@
+/* One reversible timeline: pick M, add the shirt, then reveal checkout. */
+.linen-scene {
+  --pick: clamp(0, (var(--progress, 1) - .08) * 5, 1);
+  --bag: clamp(0, (var(--progress, 1) - .32) * 4, 1);
+  --pay: clamp(0, (var(--progress, 1) - .68) * 4, 1);
+  position: relative;
+  aspect-ratio: 1.38;
+  perspective: 170cqw;
+  color: #202722;
+  font: 500 2.35cqw/1.25 Inter, Arial, sans-serif;
+  pointer-events: none;
+  user-select: none;
+}
+.linen-window, .linen-drawer {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2.4cqw;
+  background: #fffdf8;
+  box-shadow: 0 3cqw 6cqw #00130966, 0 0 0 1px #b9d9cd88;
+}
+.linen-window {
+  width: 91%;
+  height: 80%;
+  top: 9%;
+  left: 2%;
+  transform: rotateY(calc(-13deg + var(--bag) * 10deg)) rotateZ(calc(-2deg + var(--bag) * 2deg));
+}
+.linen-window .portal-chrome { height: 10%; gap: .8cqw; }
+.linen-window .portal-chrome i { width: 1cqw; height: 1cqw; }
+.linen-window .portal-chrome span { height: 1cqw; }
+.linen-nav {
+  display:flex;
+  align-items:center;
+  gap: 5%;
+  height: 16%;
+  padding: 0 4%;
+  font-size: .88em;
+}
+.linen-nav b { margin-right: auto; font: italic 1.6em Georgia, serif; }
+.linen-nav svg { width: 4cqw; }
+.linen-look {
+  display: grid;
+  grid-template-columns: 32% 68%;
+  align-items: center;
+  height: 74%;
+  background: #f5f0e7;
+}
+.linen-look > :first-child { padding-inline: 10%; }
+.linen-look small { color: #9d3028; letter-spacing: .1em; font-weight: 700; }
+.linen-look strong { display: block; margin-block: .4em; font: 2.4em/.97 Georgia, serif; }
+.linen-look span { display: inline-block; padding: .6em 1em; color: #fff; background: #a83429; }
+
+/* Use the lookbook and the shirt from the same portfolio photo. */
+.linen-photo, .linen-swatch { position: relative; height: 100%; overflow: hidden; }
+.linen-scene img { position: absolute; max-width: none; height: auto; }
+.linen-photo img { width: 282%; left: -94%; top: -63%; }
+.linen-swatch img { width: 920%; left: -322%; top: -145%; }
+.linen-drawer {
+  width: 39%;
+  top: 30%;
+  right: 1%;
+  padding: 3%;
+  display: grid;
+  gap: 2.7cqw;
+  transform: translateY(calc(6% - 12% * var(--bag))) scale(calc(.95 + .05 * var(--bag)));
+}
+.linen-switch { display:grid; font-size: 1.17em; }
+.linen-switch b { grid-area: 1/1; }
+.linen-switch b:first-child { opacity: calc(1 - var(--bag)); }
+.linen-switch b:last-child { opacity: var(--bag); }
+.linen-item, .linen-sizes { display: flex; align-items: center; gap: 1.4cqw; }
+.linen-item { line-height: 1.5; }
+.linen-swatch { width: 31%; height: auto; aspect-ratio: .84; border-radius: 1cqw; }
+.linen-sizes span { margin-right: auto; }
+.linen-sizes i {
+  display: grid;
+  place-items: center;
+  width: 5.5cqw;
+  aspect-ratio: 1;
+  border-radius: .9cqw;
+  border: 1px solid #cdd6d1;
+  font-style: normal;
+}
+.linen-sizes i:nth-of-type(2) { background: rgb(149 219 178 / var(--pick)); border-color: #54866f; }
+.linen-buy {
+  padding: .8em 0;
+  background: var(--app-dark);
+  color: white;
+  font-size: 1em;
+  border-radius: 1.2cqw;
+  text-align: center;
+  transform: scale(calc(1 - .07 * var(--bag) + .07 * var(--pay)));
+}
+.linen-buy b:first-child { opacity: calc(1 - var(--pay)); }
+.linen-buy b:last-child { opacity: var(--pay); }
+.shop-operations { margin-top: 1.5rem; }
+.shop-operations summary { cursor: pointer; padding-block: .75rem; font-weight: 700; }
+.shop-benefits { display:grid; gap:1rem; padding:0; list-style:none; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+@media (prefers-reduced-motion: reduce) {
+  .linen-scene { --pick: 1; --bag: 1; --pay: 1; }
+}

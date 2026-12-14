@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abuja · مكتبة حركات Reify</title>
+<link rel="stylesheet" href="/src/anim/reify/gallery.css">
+<body>
+<header id="bar">
+<a href="/motion.html" target="_top">Abuja ↗</a>
+<select aria-label="المشهد" id="pick"></select>
+<button id="prev" aria-label="السابق">→</button><button id="next" aria-label="التالي">←</button>
+<input type="range" min="0" max="1000" value="0" id="seek" aria-label="موضع الحركة">
+<output id="percent">0%</output>
+<button id="freeze">تجميد الوقت</button>
+<button id="info" aria-expanded="false">تفاصيل الحركات</button>
+<a id="original" href="https://reify.framer.ai/" target="_blank" rel="noopener">الأصل ↗</a>
+<button id="expand" aria-pressed="false">عرض كامل</button>
+</header>
+<main id="stage" dir="ltr"><div id="view"></div></main>
+<aside hidden id="drawer" data-lenis-prevent>
+<h2 id="title"></h2><p id="description"></p><p id="metrics"></p>
+<p id="proposal"></p>
+<label for="phase">اختار مرحلة الحركة</label>
+<select id="phase" dir="ltr"></select>
+<div id="points"><button data-point="0">البداية</button><button data-point=".5">المنتصف</button><button data-point="1">النهاية</button></div>
+<div id="items"></div>
+</aside>
+<script type="module" src="/src/anim/reify/gallery.js"></script>
+</body>
+</html>

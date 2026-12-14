@@ -29,7 +29,7 @@ export const zug = {
       {
         heading: 'Ein Bestand für Laden und Onlineshop',
         text: 'Stell dir vor, du verkaufst das letzte Hemd in Grösse M im Laden, während es online noch im Warenkorb liegt. An diesem Beispiel prüfen wir, wo dein Team den Bestand pflegt, was WeShop bereits abdeckt und wann eine Anbindung an die Kasse nötig ist.',
-        links: [{ href: '/praxis/weshop/', label: 'WeShop · Eine Bestellung Schritt für Schritt verfolgen' }],
+        links: [{ href: '/praxis/mode-shop/', label: 'House of R-Martin · Eine Bestellung Schritt für Schritt verfolgen' }],
       },
       {
         heading: 'Eine Buchung für mehrere Personen',
@@ -74,7 +74,7 @@ export const zug = {
       {
         heading: 'Shared stock online and in store',
         text: 'Imagine selling the last medium shirt in your shop while it’s still in someone’s online basket. We can use that example to check where staff update stock, what WeShop already handles and when you need to connect the till.',
-        links: [{ href: '/en/work/weshop/', label: 'WeShop · Follow an order step by step' }],
+        links: [{ href: '/en/work/fashion-store/', label: 'House of R-Martin · Follow an order step by step' }],
       },
       {
         heading: 'A booking for a group',

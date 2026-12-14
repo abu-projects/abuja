@@ -105,7 +105,7 @@ for (const locale of Object.keys(locales)) {
   assert.deepEqual(tags(references, "a").map(tag => tag.href), referenceCases.map(entry => entry.path),
     `Case study links on ${service.path}`);
   for (const entry of referenceCases) {
-    assert.ok(tags(contents(entry.path), "a").some(tag => tag.href === entry.externalUrl),
+    assert.ok(tags(contents(entry.path), "a").some(tag => tag.href === entry.externalUrl && tag.target === "_blank"),
       `External reference on ${entry.path}`);
   }
   assert.equal(tags(references, "h3").length, 4);
@@ -114,7 +114,7 @@ for (const locale of Object.keys(locales)) {
     "/assets/imgs/work/rail-screen.webp",
     "/assets/imgs/work/transpara-desktop.webp",
     "/assets/imgs/work/physio-screen.webp",
-    "/assets/imgs/work/recz.webp",
+    "/assets/imgs/work/recz-search.webp",
   ], `Project screenshots on ${service.path}`);
   assert.ok(tags(references, "img").every(({ alt, loading }) => alt && loading === "lazy"));
   for (const [index, id] of purchaseGuides.entries()) {

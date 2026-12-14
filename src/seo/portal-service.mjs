@@ -1,8 +1,6 @@
+import { solarIcon } from '../ui/solar-icons.mjs';
 import { projectCards } from './mobile-service-projects.mjs';
 import { appSwitcher, appPreview } from './mobile-service-preview.mjs';
-import { renderGuideTools } from './guide-tools.mjs';
-import { contactActions } from '../ui/contact-actions.mjs';
-import { solarIcon } from '../ui/solar-icons.mjs';
 import { escape as e, getPage, href } from './site.mjs';
 
 const copy = {
@@ -23,7 +21,14 @@ const copy = {
       ['KONZEPT · KUNDENBEREICH', 'Kundenportal', 'Status und Dokumente an einem Ort.', 'Kundinnen und Kunden sehen nur ihre eigenen Vorgänge. Die Bestätigung bleibt im Portal verfügbar, statt im E-Mail-Verlauf zu verschwinden.'],
       ['KONZEPT · TEAM-ANSICHT', 'Interner Ablauf', 'Anfragen bearbeiten und zuweisen.', 'Das Team sieht neue Anfragen, Zuständigkeiten und offene Schritte. Die Rollen bestimmen, wer zuteilen oder Änderungen freigeben darf.'],
     ],
-    dashboard: ['Übersicht', 'Meine Anfragen', 'Dokumente', 'Anfragen', 'Erledigt', 'Offen', 'Vorgang', 'Status', 'Termin bestätigen', 'Unterlagen prüfen', 'Zuständig', 'Team Service', 'Team Betrieb', 'Anfragen zuweisen'],
+    dashboard: {
+      customer: 'Kundenportal', overview: 'Übersicht', documents: 'Dokumente', next: 'Nächster Termin',
+      appointment: 'Erstberatung', time: '10:30 – 11:00 Uhr', month: 'Mai', requests: 'Meine Anfragen',
+      confirmation: 'Terminbestätigung', files: 'Unterlagen hochladen', done: 'Erledigt', open: 'Offen',
+      team: 'Teamübersicht', queue: 'Eingang', archive: 'Archiv', today: 'Heute fällig',
+      task: 'Aufgabe', owner: 'Zuständig', due: 'Frist', meeting: 'Termin bestätigen',
+      review: 'Unterlagen prüfen', reply: 'Anfrage beantworten', ops: 'Betrieb', support: 'Service',
+    },
     project: 'Fallstudie ansehen',
     concept: 'Konzept ansehen',
     faq: 'Häufige Fragen.',
@@ -51,7 +56,14 @@ const copy = {
       ['CONCEPT · CUSTOMER AREA', 'Customer portal', 'Status and documents in one place.', 'Customers see only their own requests. Confirmations remain available in the portal instead of getting buried in email.'],
       ['CONCEPT · TEAM VIEW', 'Internal workflow', 'Triage and assign requests.', 'Staff see new requests, ownership and outstanding steps. Roles determine who can assign work or approve changes.'],
     ],
-    dashboard: ['Overview', 'My requests', 'Documents', 'Requests', 'Complete', 'Open', 'Request', 'Status', 'Confirm appointment', 'Check documents', 'Assignee', 'Service team', 'Operations team', 'Assign requests'],
+    dashboard: {
+      customer: 'Customer portal', overview: 'Overview', documents: 'Documents', next: 'Next appointment',
+      appointment: 'Initial consultation', time: '10:30 – 11:00 AM', month: 'May', requests: 'My requests',
+      confirmation: 'Appointment confirmation', files: 'Upload documents', done: 'Complete', open: 'Open',
+      team: 'Team workspace', queue: 'Inbox', archive: 'Archive', today: 'Due today',
+      task: 'Task', owner: 'Assigned to', due: 'Due', meeting: 'Confirm appointment',
+      review: 'Check documents', reply: 'Respond to request', ops: 'Operations', support: 'Service',
+    },
     project: 'View case study',
     concept: 'Explore the concept',
     faq: 'Frequently asked questions.',
@@ -83,15 +95,37 @@ function bookingPreview(locale) {
     </div>`), de ? 'Von der Terminanfrage zur Bestätigung' : 'From appointment request to confirmation');
 }
 
+function customerOverview(t) {
+  return `<div class="portal-ui-visit">
+    <div class="portal-ui-date">${e(t.month)}<b>16</b></div>
+    <div>${e(t.next)}<strong>${e(t.appointment)}</strong>${e(t.time)}</div>
+    ${solarIcon('alt-arrow-right')}
+  </div>
+  <strong class="portal-ui-heading">${e(t.requests)}</strong>
+  <div class="portal-ui-row">${solarIcon('document-text')}${e(t.files)}<span class="portal-ui-status">${e(t.open)}</span></div>
+  <div class="portal-ui-row">${solarIcon('calendar')}${e(t.confirmation)}<span class="portal-ui-status is-done">${e(t.done)}</span></div>`;
+}
+
+function teamQueue(t) {
+  const tasks = [[t.meeting, 'LS', t.support, '09:30'], [t.review, 'MK', t.ops, '11:00'], [t.reply, 'LS', t.support, '14:00']];
+  return `<strong class="portal-ui-heading">${e(t.today)} <span>${tasks.length}</span></strong>
+    <div class="portal-ui-line portal-ui-labels"><span>${e(t.task)}</span><span>${e(t.owner)}</span><span>${e(t.due)}</span></div>
+    ${tasks.map(([task, initials, team, due]) => `<div class="portal-ui-line">
+      <span>${e(task)}</span><span><b class="portal-ui-avatar">${initials}</b>${e(team)}</span><span>${solarIcon('clock-circle')}${due}</span>
+    </div>`).join('')}`;
+}
+
 export function portalDashboard(locale, index) {
-  const t = copy[locale];
-  const [overview, requests, documents, metrics, complete, open, request, status, meeting, review, assignee, support, ops, queue] = t.dashboard;
+  const t = copy[locale].dashboard;
+  const internal = index === 2;
   return `<div class="portal-still"><div class="portal-ui portal-ui--${index}">
-    <div class="portal-ui-rail"><b>AB<span>·</span></b><span>${e(overview)}</span><span>${e(requests)}</span><span>${e(documents)}</span></div>
-    <div class="portal-ui-body"><strong>${e(index === 2 ? queue : overview)}</strong>
-      <div class="portal-ui-stats"><div><span>${e(metrics)}</span><b>08</b></div><div><span>${e(complete)}</span><b>05</b></div><div><span>${e(open)}</span><b>03</b></div></div>
-      <div class="portal-ui-table"><div><b>${e(request)}</b><b>${e(index === 2 ? assignee : status)}</b></div><div><span>${e(meeting)}</span><em>${e(index === 2 ? support : complete)}</em></div><div><span>${e(review)}</span><em>${e(index === 2 ? ops : open)}</em></div></div>
-    </div></div></div>`;
+    <div class="portal-ui-bar">
+      ${solarIcon(internal ? 'checklist' : 'shield-check')}<b>${e(internal ? t.team : t.customer)}</b>
+      <span>${e(internal ? t.queue : t.overview)}</span>${e(internal ? t.archive : t.documents)}
+      <b class="portal-ui-avatar">${internal ? 'LS' : 'NR'}</b>
+    </div>
+    <div class="portal-ui-body">${internal ? teamQueue(t) : customerOverview(t)}</div>
+  </div></div>`;
 }
 
 export function portalServiceSections(locale) {
@@ -110,35 +144,18 @@ export function portalServiceSections(locale) {
   ];
 }
 
-export function renderPortalService(page, locale, base, breadcrumbs) {
+export function serviceSpec(page, local, base, locale) {
   const t = copy[locale];
-  const local = page[locale];
-  const actions = contactActions(locale, base, t.cta, { quote: true });
-  return `<div class="mobile-service portal-service">
-    <section class="app-band app-hero" aria-labelledby="service-title"><div class="app-inner">
-      ${breadcrumbs}
-      ${appSwitcher(page.id, locale, base)}
-      <div class="app-hero-grid"><div><p class="app-kicker">${e(t.kicker)}</p><h1 id="service-title">${e(local.heading)}</h1>
-      <p class="lead">${e(local.intro)}</p>${actions}<a class="app-hero-link" href="#portal-work">${e(t.jump)} ↓</a></div>
-      ${bookingPreview(locale)}</div>
-    </div></section>
-    <section class="app-band app-paper" aria-labelledby="portal-process"><div class="app-inner">
-      <h2 id="portal-process">${e(t.process)}</h2><ul class="app-cards" role="list">${t.cards.map(([icon, title, body]) => `<li><div class="app-icon">${solarIcon(icon)}</div><h3>${e(title)}</h3><p>${e(body)}</p></li>`).join('')}</ul>
-    </div></section>
-    <section class="app-band app-work" id="portal-work" aria-labelledby="portal-work-title"><div class="app-inner">
-      <h2 id="portal-work-title">${e(t.story)}</h2><p>${e(t.intro)}</p>
-      ${projectCards(t.chapters.map(([category, name, description], i) => ({
+  return {
+    label: t.kicker, quote: t.cta, workLink: t.jump, process: t.process, cards: t.cards,
+    work: t.story, workIntro: t.intro, workAnchor: 'portal-work', faq: t.faq,
+    cta: t.end, next: t.next, preview: bookingPreview(locale),
+    switcher: appSwitcher(page.id, locale, base),
+    projectMarkup: projectCards(t.chapters.map(([category, name, description], i) => ({
         id: projectIds[i], name, anchor: `portal-case-${i + 1}`, category, description,
         label: i ? t.concept : t.project,
         visual: i ? portalDashboard(locale, i) : portalImage(base, 'loading="lazy" decoding="async"'),
-      })), locale, base)}
-      ${actions}
-    </div></section>
-    <section class="app-band app-paper app-support" aria-labelledby="portal-faq"><div class="app-inner"><h2 id="portal-faq">${e(t.faq)}</h2>
-      <div class="service-faq">${local.faqs.map(({question,answer})=>`<details data-faq><summary>${e(question)}</summary><p>${e(answer)}</p></details>`).join('')}</div>
-      <div class="app-guide"><h3>${e(t.guide)}</h3><a href="${route('web-app-cost',locale,base)}">${e(t.cost)} ↗</a><a href="${route('app-development',locale,base)}">${e(t.mobile)} ↗</a><a href="${route('web-development',locale,base)}">${e(t.website)} ↗</a></div>
-      ${renderGuideTools(page,locale,base)}
-    </div></section>
-    <section class="app-band app-enquiry" aria-labelledby="portal-enquiry"><div class="app-inner"><div><h2 id="portal-enquiry">${e(t.end)}</h2><p>${e(t.next)}</p></div>${actions}</div></section>
-  </div>`;
+      })), locale, base),
+    guide: `<div class="app-guide"><h3>${e(t.guide)}</h3><a href="${route('web-app-cost',locale,base)}">${e(t.cost)} ↗</a><a href="${route('app-development',locale,base)}">${e(t.mobile)} ↗</a><a href="${route('web-development',locale,base)}">${e(t.website)} ↗</a></div>`,
+  };
 }

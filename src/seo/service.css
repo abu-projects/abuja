@@ -48,29 +48,6 @@
   font-size: .85rem;
 }
 
-.service-hero,
-.service-project {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(1.5rem, 4.5vw, 4.5rem);
-}
-
-.service-intro .lead {
-  max-width: 43ch;
-  margin-block-start: 1rem;
-  font-size: clamp(1rem, 1.45vw, 1.18rem);
-  text-wrap: pretty;
-}
-
-.service-hero--text {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.service-hero--text .lead {
-  max-width: 64ch;
-}
-
 .service-text-section {
   max-width: 76ch;
 }
@@ -84,10 +61,6 @@
   gap: .65rem;
 }
 
-.service-intro .service-actions {
-  margin-block-start: 1.5rem;
-}
-
 .service-actions .pill {
   min-height: 3.2rem;
   border-radius: .45rem;
@@ -95,88 +68,11 @@
   text-align: center;
 }
 
-.service-figure {
-  min-width: 0;
-}
-
-.service-figure > .service-image {
-  width: 100%;
-  height: auto;
-  border-radius: .65rem;
-}
-
-.service-figure .device-pair {
-  border-radius: .65rem;
-  background: #f0eee6;
-}
-
-.service-figure .device-pair .macbook {
-  width: 91%;
-  top: 3%;
-  left: 1%;
-}
-
-.service-figure .device-pair .iphone {
-  right: 4%;
-  bottom: 5%;
-}
-
-.service-figure figcaption {
-  margin-block-start: .65rem;
-  color: var(--body);
-  font-size: .82rem;
-}
-
-.service-section-intro {
-  max-width: 76ch;
-  margin-block-end: 1.25rem;
-}
-
-.service-grid,
 .service-steps {
   display: grid;
   padding: 0;
   list-style: none;
   gap: 1rem;
-}
-
-.service-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.service-offers > li,
-.service-projects > li {
-  padding: clamp(1.1rem, 2.25vw, 1.7rem);
-  border-radius: .65rem;
-  background: var(--service-card);
-}
-
-.service-offers .solar-icon {
-  display: block;
-  width: 1.7rem;
-  height: 1.7rem;
-  margin-block-end: .8rem;
-  color: var(--forest);
-}
-
-.service-benefits > li {
-  display: flex;
-  align-items: flex-start;
-  gap: .7rem;
-}
-
-.service-benefit-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.65rem;
-  aspect-ratio: 1;
-  border-radius: .5rem;
-  background: var(--service-accent);
-  color: var(--forest);
-}
-
-.service-steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-block-start: 1.75rem;
 }
@@ -206,99 +102,6 @@
   color: var(--forest);
   font-size: .81rem;
   font-weight: 700;
-}
-
-.service-project {
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-}
-
-.service-project h3 {
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-}
-
-.service-project-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-  border-radius: .6rem;
-}
-
-.service-project > .service-project-image {
-  aspect-ratio: 3 / 2;
-}
-
-.service-projects {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  margin-block-start: 1.25rem;
-}
-
-.service-projects > li:only-child {
-  grid-column: 1 / -1;
-}
-
-.seo-main--service .service-project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .3em;
-  min-height: 2.75rem;
-  margin-block-start: .35rem;
-  color: var(--forest);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.seo-main--service .service-project-link:hover {
-  text-decoration: underline;
-}
-
-.service-reference-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: clamp(.75rem, 2vw, 1.25rem);
-  list-style: none;
-  margin-block: 1rem 0;
-  padding: 0;
-}
-
-.seo-main .service-reference-list .service-reference-card {
-  display: flex;
-  flex-direction: column;
-  gap: .65rem;
-  height: 100%;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  background: var(--pale);
-  border: 1px solid var(--line);
-  border-radius: .85rem;
-  color: var(--forest);
-  text-decoration: none;
-}
-
-.service-reference-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  object-position: left top;
-  border: 1px solid var(--line);
-  border-radius: .45rem;
-}
-
-.service-reference-card p { color: var(--body); }
-
-.service-reference-card span {
-  margin-top: auto;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.service-reference-card:is(:hover, :focus-visible) { border-color: var(--forest); }
-
-.service-reference-card:focus-visible {
-  outline: 2px solid var(--forest);
-  outline-offset: 3px;
 }
 
 .service-faq details {
@@ -376,34 +179,18 @@
   margin-block-start: .45rem;
 }
 
-.service-intro .service-project-link {
-  margin-block-start: .65rem;
-}
-
 .seo-main--service :is(summary, a:not(.pill)):focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
 }
 
 @media (max-width: 60rem) {
-  .service-benefits > li {
-    flex-direction: column;
-  }
-
   .service-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .service-steps li:nth-child(even)::after {
     display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .service-hero,
-  .service-project,
-  .service-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -417,7 +204,6 @@
   }
 }
 
-.service-project-actions,
 .case-summary {
   display: grid;
   gap: 1.2rem;
@@ -426,18 +212,6 @@
   color: var(--forest);
   background: var(--pale);
 }
-.service-project-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.service-project-actions > strong {
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  line-height: 1.2;
-  max-width: 25ch;
-  text-wrap: balance;
-}
 .case-summary {
   margin: 0;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -445,13 +219,12 @@
 .case-summary dt { font-size: .85rem; font-weight: 600; color: var(--green); }
 .case-summary dd { margin: .45rem 0 0; max-width: 41ch; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.4; }
 .case-dashboard { padding: 6%; border-radius: 1rem; background: var(--forest); }
-.case-dashboard .portal-ui { font-size: clamp(.55rem, 1.2vw, 1rem); }
 .case-enquiry { background: var(--forest); color: white; }
 .case-enquiry h2 { color: white; text-wrap: balance; }
 .case-enquiry .service-actions .pill:first-child { background: var(--mint); color: var(--forest); }
 .case-enquiry .service-actions .pill:first-child:hover { background: white; }
 .case-enquiry .service-actions .pill:focus-visible { outline-color: white; }
 @media (max-width: 38rem) {
-  :is(.service-project-actions, .case-enquiry) .service-actions { width: 100%; }
-  :is(.service-project-actions, .case-enquiry) .pill { flex: 1 1 100%; }
+  .case-enquiry .service-actions { width: 100%; }
+  .case-enquiry .pill { flex: 1 1 100%; }
 }

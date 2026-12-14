@@ -1,3 +1,4 @@
+import { mountScenes } from './scenes.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -20,7 +21,16 @@ export function mountMotion() {
   const buttons = [...document.querySelectorAll('[data-service-index]')];
   const count = document.querySelector('.service-count');
   let serviceTrigger;
+  let arrival;
+  const preview = document.querySelector('.service-device-preview');
   function activate(index) {
+    if (state.service !== index && preview && innerWidth > 900) {
+      arrival?.cancel();
+      arrival = preview.animate([
+        { opacity:.45, transform:'translateY(24px) scale(.95)' },
+        { opacity:1, transform:'none' },
+      ],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+    }
     state.service = index;
     cards.forEach((card, i) => {
       card.classList.toggle('is-active', i === index);
@@ -31,16 +41,17 @@ export function mountMotion() {
     state.dirty = true;
     document.dispatchEvent(new CustomEvent('marknate:service', { detail: { index, card: cards[index].dataset.service } }));
   }
+  const stopScenes = mountScenes();
   const ctx = gsap.context(() => {
     gsap.to(state, {
       assembly: 1, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: .7 },
       onUpdate: () => { state.dirty = true; },
     });
-    gsap.from('.audience-word', {
-      opacity: .55, stagger: .12, ease: 'none',
-      scrollTrigger: { trigger: '.audience', start: 'top 80%', end: 'bottom 65%', scrub: true },
+    const reading = gsap.timeline({
+      scrollTrigger: { trigger: '.reading-travel', start: 'top 20%', end: 'bottom 105%', scrub: true },
     });
+    reading.from('.audience-word', { opacity: .55, stagger: .15, ease: 'none' });
     gsap.to('.steps', {
       '--step-progress': 1, ease: 'none',
       scrollTrigger: { trigger: '.steps', start: 'top 75%', end: 'bottom 65%', scrub: true },
@@ -50,7 +61,7 @@ export function mountMotion() {
       serviceTrigger = ScrollTrigger.create({
         trigger: '.service-section', start: 'top 84px',
         end: () => `+=${innerHeight * 3.2}`, pin: true, scrub: true,
-        invalidateOnRefresh: true, anticipatePin: 1,
+        invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1,
         onUpdate: (self) => {
           state.serviceProgress = self.progress;
           const index = Math.min(cards.length - 1, Math.floor(self.progress * cards.length));
@@ -101,6 +112,8 @@ export function mountMotion() {
   return {
     state,
     destroy() {
+      arrival?.cancel();
+      stopScenes();
       mm.revert();
       ctx.revert();
       buttons.forEach((button, i) => button.removeEventListener('click', handlers[i]));

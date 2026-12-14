@@ -449,6 +449,9 @@
 .shop-views > div { display:flex; align-items:center; }
 .shop-views img:first-child { width:87%; height:auto; border-radius:1rem; }
 .shop-views img + img { width:24%; margin-left:-11%; height:auto; border:1px solid var(--line); border-radius:.6rem; box-shadow:0 8px 24px #073f2e1c; }
+.shop-views--app > div { gap:2%; }
+.shop-views--app img:first-child { width:74%; border:1px solid var(--line); }
+.shop-views--app img + img { margin-left:0; width:24%; border:2px solid #15251d; border-radius:10% / 5%; }
 .shop-views figcaption { margin-top:.8rem; font-size:.9rem; text-align:center; }
 
 .seo-actions .pill { padding-block:.7rem; }

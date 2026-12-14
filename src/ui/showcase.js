@@ -86,7 +86,7 @@ export function mountShowcases() {
     function schedule() {
       clearTimeout(timer);
       if (pause) pause.hidden = reduced.matches || navigator.connection?.saveData === true;
-      if (autoplay && visible && !userPaused && !pointerOver && !root.contains(document.activeElement) && !document.hidden && !reduced.matches && !navigator.connection?.saveData) {
+      if (autoplay && !root.hasAttribute('data-spread') && visible && !userPaused && !pointerOver && !root.contains(document.activeElement) && !document.hidden && !reduced.matches && !navigator.connection?.saveData) {
         timer = setTimeout(() => select(index + 1, false), 6500);
       }
     }
@@ -109,6 +109,7 @@ export function mountShowcases() {
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select(index + (dx < 0 ? 1 : -1));
     }, { signal, passive: true });
     root.addEventListener('pointercancel', () => { touchStart = undefined; }, { signal });
+    root.addEventListener('spreadchange', schedule, { signal });
     document.addEventListener('visibilitychange', schedule, { signal });
     reduced.addEventListener('change', schedule, { signal });
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .15 });
@@ -122,6 +123,7 @@ export function mountShowcases() {
     return { select };
   }
 
+  for (const slide of viewport.children) slide.dataset.title = images[slide.dataset.project].name;
   carousel(hero, [...viewport.children], hero.querySelector('.device-carousel-footer'), {
     autoplay: true,
     onChange(slide) { hero.querySelector('.showcase-project').textContent = images[slide.dataset.project].name; },

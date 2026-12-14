@@ -1,0 +1,32 @@
+.alpine-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  filter: drop-shadow(0 3cqw 2.8cqw #00170f70);
+  pointer-events: none;
+}
+/* The card is already part of the finished photograph. */
+.alpine-mark { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .alpine-preview {
+    --place: clamp(0, calc((var(--progress, 1) - .06) / .72), 1);
+    --reveal: clamp(0, calc((var(--progress, 1) - .15) / .8), 1);
+  }
+  .alpine-products {
+    transform-origin: 600px 580px;
+    transform: scale(calc(.91 + .09 * var(--reveal)));
+    filter: blur(calc(5px * (1 - var(--reveal))));
+    opacity: calc(.48 + .52 * var(--reveal));
+  }
+  .alpine-mark {
+    display: block;
+    transform-origin: 596px 588px;
+    transform: translateY(calc(-168px * (1 - var(--place))))
+      rotate(calc(-4deg * (1 - var(--place))))
+      scale(calc(2.28 - 1.28 * var(--place)));
+    filter: drop-shadow(0 18px 15px rgb(0 12 5 / calc(.5 * (1 - var(--place)))));
+    opacity: clamp(0, calc((1 - var(--reveal)) * 8), 1);
+  }
+}

@@ -1,0 +1,75 @@
+[data-page-topic="web-development"] .app-support .website-price p { color: inherit; }
+[data-page-topic="web-development"] .app-support .website-price .website-price-renewal { color: var(--line); }
+
+.website-preview {
+  position: relative;
+  aspect-ratio: 1.34;
+  perspective: 160cqw;
+  pointer-events: none;
+}
+
+.website-browser,
+.website-phone {
+  position: absolute;
+  overflow: hidden;
+  background: #f9f9f7;
+  box-shadow: 0 .3cqw .6cqw #00191055, 0 3cqw 6cqw #00191070;
+}
+
+.website-browser {
+  top: 8%;
+  left: 1%;
+  width: 91%;
+  border: .24cqw solid #bbcec5;
+  border-radius: 1.95cqw;
+}
+.website-browser img { width: 100%; height: auto; }
+.website-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .8cqw;
+  height: 5cqw;
+  padding-inline: 2cqw;
+  background: linear-gradient(#fafbfb, #e0e4e3);
+}
+.website-toolbar i { width: 1.15cqw; aspect-ratio: 1; border-radius: 50%; background: #ef7167; }
+.website-toolbar i:nth-child(2) { background: #eeb350; }
+.website-toolbar i:nth-child(3) { background: #53b879; }
+.website-toolbar::after {
+  content: "";
+  width: 55%;
+  height: 2.5cqw;
+  margin-left: 12%;
+  border-radius: .7cqw;
+  background: white;
+}
+
+.website-phone {
+  right: 1%;
+  bottom: 5%;
+  width: 25%;
+  aspect-ratio: .48;
+  border: .9cqw solid #101815;
+  outline: .25cqw solid #c8d4cd;
+  border-radius: 3.8cqw;
+}
+/* The phone capture has a blank gutter on its right edge. */
+.website-phone img { width: 119%; max-width: none; height: auto; }
+
+/* The browser unfolds first, then the compact layout rises into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .website-preview {
+    --unfold: clamp(0, calc(var(--progress, 1) * 2), 1);
+    --compact: clamp(0, calc((var(--progress, 1) - .4) * 2), 1);
+  }
+  .website-browser {
+    transform: translate(calc(4% - 4% * var(--unfold)), calc(12% - 12% * var(--unfold)))
+      rotateY(calc(-14deg + 14deg * var(--unfold))) rotateZ(calc(3deg - 3deg * var(--unfold)));
+    max-height: calc(50% + 15% * var(--unfold));
+  }
+  .website-phone {
+    opacity: clamp(0, calc(var(--compact) * 2), 1);
+    transform: translate3d(calc(-35% + 35% * var(--compact)), calc(20% - 20% * var(--compact)), 0)
+      rotateZ(calc(8deg - 8deg * var(--compact))) scale(calc(.8 + .2 * var(--compact)));
+  }
+}

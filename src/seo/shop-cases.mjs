@@ -1,23 +1,34 @@
-const fashion = { image: '/assets/imgs/work/r-martin.webp', imageWidth: 680, imageHeight: 453 };
-const shopDemo = { ...fashion, externalUrl: 'https://demo.abudesigns.com/' };
-const naturalProducts = { image: '/assets/imgs/work/ageba.webp', imageWidth: 680, imageHeight: 213 };
+const fashion = { externalUrl: 'https://demo.abudesigns.com/', image: '/assets/imgs/work/r-martin.webp', imageWidth: 680, imageHeight: 453 };
+const naturalProducts = { image: '/assets/imgs/work/ageba-web-en.webp', imageWidth: 1536, imageHeight: 1024 };
 
 export const shopCases = [
   {
-    id: 'weshop', type: 'project', related: ['ecommerce', 'app-development'],
+    id: 'mode-shop', type: 'project', related: ['ecommerce', 'ux-ui-design', 'naturprodukte'],
     de: {
-      ...shopDemo,
-      path: '/praxis/weshop/',
-      title: 'WeShop-Demo · Vom Produkt zur Bestellung | ABUJA',
-      heading: 'WeShop · Ein konfigurierbarer Onlineshop',
-      description: 'Entdecke die öffentliche Shop-Demo und erfahre, wie das Team im Hintergrund Varianten, Lagerbestände, Bestellungen und Rücksendungen verwaltet.',
-      intro: 'Mit WeShop verwaltest du Sortiment, Bestellungen und Retouren an einem Ort. Probiere die englische Shop-Demo von Abu Designs aus und sieh dir hier an, wie dein Team eine Bestellung bearbeitet.',
-      caseType: 'Shop-Demo · WeShop',
-      caseGoal: 'Eine Produktvariante auswählen und die Menge ändern.',
-      caseResult: 'In der öffentlichen Demo lässt sich der Einkauf bis zum Warenkorb testen.',
-      imageAlt: 'House of R-Martin auf einem Laptop mit der Leinenkollektion im Onlineshop',
-      externalLabel: 'WeShop-Demo auf Englisch öffnen',
+      ...fashion,
+      path: '/praxis/mode-shop/',
+      externalLabel: 'House of R-Martin auf Englisch öffnen',
+      title: 'House of R-Martin · Produktseiten für Mode | ABUJA',
+      heading: 'House of R-Martin · Vom Lookbook zum Versand',
+      description: 'Wie der Entwurf für einen Modeshop die Kollektion, eine Grössentabelle und die Verfügbarkeit einzelner Varianten miteinander verbindet.',
+      intro: 'Eine Kollektion vermittelt einen Stil. Vor dem Kauf eines Hemds zählt eine viel konkretere Frage. Passt mir das Modell und ist es in meiner Grösse verfügbar? Bei House of R-Martin zeigt der Shop die verfügbaren Grössen. Im Hintergrund verwaltet das Team mit WeShop den Bestand und den Versand.',
+      caseType: 'Modeshop · WeShop',
+      caseGoal: 'Ein Hemd aus dem Lookbook in der passenden Grösse finden.',
+      caseResult: 'Die Produktseite zeigt Passform und Verfügbarkeit bei der Grössenwahl.',
+      imageAlt: 'Startseite von House of R-Martin mit dem Lookbook einer Leinenkollektion',
       sections: [
+        {
+          heading: 'Über die Kollektion einsteigen',
+          text: 'Ein Bild im Lookbook zeigt ein ganzes Outfit. Vielleicht interessiert dich aber nur das Hemd. Im Entwurf gibt es zwei Einstiege. Du kannst die Kombinationen der Leinenkollektion auf der Startseite ansehen oder über die Produktkategorie gezielt nach Hemden suchen.',
+        },
+        {
+          heading: 'Eine Grösse wählen',
+          text: 'Beim Hemd stehen Produktbilder, Grössenauswahl und Grössentabelle zusammen. Ausverkaufte Grössen bleiben sichtbar, lassen sich aber nicht auswählen. So ist erkennbar, welche Grössen zum Sortiment gehören und welche gerade verfügbar sind.',
+        },
+        {
+          heading: 'Die letzten Fragen vor dem Kauf',
+          text: 'Kann ich das Hemd zu Hause waschen? Was passiert, wenn es doch nicht passt? Aufklappbare Bereiche erklären Material, Pflege, Versand und Rückgabe direkt beim Produkt. Auf dem Handy bleibt die Schaltfläche für den Warenkorb erreichbar, auch wenn du gerade die Pflegehinweise liest.',
+        },
         {
           heading: 'Ein Produkt auswählen',
           text: 'Stell dir vor, du möchtest zwei Hemden in derselben Grösse kaufen. Ein Blick auf den Bestand aller Hemden hilft dir dabei wenig. Öffne in der Demo eine Kollektion, wähle eine verfügbare Variante und ändere im Warenkorb die Menge. Dafür musst du keine Bestellung abschicken.',
@@ -37,18 +48,30 @@ export const shopCases = [
       ],
     },
     en: {
-      ...shopDemo,
-      path: '/en/work/weshop/',
-      title: 'WeShop demo · From product to order | ABUJA',
-      heading: 'WeShop · A configurable online shop',
-      description: 'Explore the public storefront and see how the team behind it handles product variants, stock, orders and returns.',
-      intro: 'Manage your catalogue, orders and returns in WeShop. Try the customer view in the public demo by Abu Designs, then see how your team handles an order below.',
-      caseType: 'Storefront demo · WeShop',
-      caseGoal: 'Choose a product variant and adjust the quantity.',
-      caseResult: 'The public demo takes shoppers from a collection to their basket.',
-      imageAlt: 'House of R-Martin storefront displaying its linen collection on a laptop',
-      externalLabel: 'Open the WeShop demo',
+      ...fashion,
+      path: '/en/work/fashion-store/',
+      externalLabel: 'Open the House of R-Martin demo',
+      title: 'House of R-Martin · Fashion product pages | ABUJA',
+      heading: 'House of R-Martin · From lookbook to dispatch',
+      description: 'See how a fashion shop design brings together collection photography, a size guide and availability for individual variants.',
+      intro: 'A collection sets the style. Someone about to buy a shirt has a more specific question. Will it fit, and is my size available? House of R-Martin shows which sizes are available. Behind the scenes, the team uses WeShop to manage stock and dispatch.',
+      caseType: 'Fashion store · WeShop',
+      caseGoal: 'Find a shirt from the lookbook in the right size.',
+      caseResult: 'Shoppers can check fit and availability as they select a size.',
+      imageAlt: 'House of R-Martin homepage with the linen collection lookbook',
       sections: [
+        {
+          heading: 'Browse the collection',
+          text: 'A lookbook photograph shows an entire outfit. You might only want the shirt. The design gives you two ways in. Browse combinations from the linen collection on the homepage or head straight to the shirt category.',
+        },
+        {
+          heading: 'Choose a size',
+          text: 'The shirt page brings product images, the size selector and the size guide together. Sold-out sizes stay visible but cannot be selected. Shoppers can distinguish the full size range from the options available today.',
+        },
+        {
+          heading: 'Check the details before buying',
+          text: 'Can I wash this shirt at home? What if it turns out to be the wrong size? Expandable sections on the product page cover fabric, care, shipping and returns. On a phone, the add-to-bag button stays within reach while you scroll through the care instructions.',
+        },
         {
           heading: 'Choose a product',
           text: 'Suppose you want two shirts in the same size. The total number of shirts in stock tells you little about whether you can buy that pair. In the demo, open a collection, choose an available variant and change the quantity in your basket. You can stop there without placing an order.',
@@ -69,73 +92,18 @@ export const shopCases = [
     },
   },
   {
-    id: 'mode-shop', type: 'project', related: ['ecommerce', 'ux-ui-design', 'weshop'],
-    de: {
-      ...fashion,
-      path: '/praxis/mode-shop/',
-      title: 'House of R-Martin · Produktseiten für Mode | ABUJA',
-      heading: 'House of R-Martin · Vom Lookbook zur passenden Grösse',
-      description: 'Wie der Entwurf für einen Modeshop die Kollektion, eine Grössentabelle und die Verfügbarkeit einzelner Varianten miteinander verbindet.',
-      intro: 'Eine Kollektion vermittelt einen Stil. Vor dem Kauf eines Hemds zählt eine viel konkretere Frage. Passt mir das Modell und ist es in meiner Grösse verfügbar? Der Entwurf aus dem Portfolio von Abu Designs verbindet beide Schritte.',
-      caseType: 'Designentwurf · Modeshop',
-      caseGoal: 'Ein Hemd aus dem Lookbook in der passenden Grösse finden.',
-      caseResult: 'Die Produktseite zeigt Passform und Verfügbarkeit bei der Grössenwahl.',
-      imageAlt: 'Startseite von House of R-Martin mit dem Lookbook einer Leinenkollektion',
-      sections: [
-        {
-          heading: 'Über die Kollektion einsteigen',
-          text: 'Ein Bild im Lookbook zeigt ein ganzes Outfit. Vielleicht interessiert dich aber nur das Hemd. Im Entwurf gibt es zwei Einstiege. Du kannst die Kombinationen der Leinenkollektion auf der Startseite ansehen oder über die Produktkategorie gezielt nach Hemden suchen.',
-        },
-        {
-          heading: 'Eine Grösse wählen',
-          text: 'Beim Hemd stehen Produktbilder, Grössenauswahl und Grössentabelle zusammen. Ausverkaufte Grössen bleiben sichtbar, lassen sich aber nicht auswählen. So ist erkennbar, welche Grössen zum Sortiment gehören und welche gerade verfügbar sind.',
-        },
-        {
-          heading: 'Die letzten Fragen vor dem Kauf',
-          text: 'Kann ich das Hemd zu Hause waschen? Was passiert, wenn es doch nicht passt? Aufklappbare Bereiche erklären Material, Pflege, Versand und Rückgabe direkt beim Produkt. Auf dem Handy bleibt die Schaltfläche für den Warenkorb erreichbar, auch wenn du gerade die Pflegehinweise liest.',
-        },
-      ],
-    },
-    en: {
-      ...fashion,
-      path: '/en/work/fashion-store/',
-      title: 'House of R-Martin · Fashion product pages | ABUJA',
-      heading: 'House of R-Martin · From lookbook to size selection',
-      description: 'See how a fashion shop design brings together collection photography, a size guide and availability for individual variants.',
-      intro: 'A collection sets the style. Someone about to buy a shirt has a more specific question. Will it fit, and is my size available? This design from the Abu Designs portfolio connects the two decisions.',
-      caseType: 'Design concept · Fashion store',
-      caseGoal: 'Find a shirt from the lookbook in the right size.',
-      caseResult: 'Shoppers can check fit and availability as they select a size.',
-      imageAlt: 'House of R-Martin homepage with the linen collection lookbook',
-      sections: [
-        {
-          heading: 'Browse the collection',
-          text: 'A lookbook photograph shows an entire outfit. You might only want the shirt. The design gives you two ways in. Browse combinations from the linen collection on the homepage or head straight to the shirt category.',
-        },
-        {
-          heading: 'Choose a size',
-          text: 'The shirt page brings product images, the size selector and the size guide together. Sold-out sizes stay visible but cannot be selected. Shoppers can distinguish the full size range from the options available today.',
-        },
-        {
-          heading: 'Check the details before buying',
-          text: 'Can I wash this shirt at home? What if it turns out to be the wrong size? Expandable sections on the product page cover fabric, care, shipping and returns. On a phone, the add-to-bag button stays within reach while you scroll through the care instructions.',
-        },
-      ],
-    },
-  },
-  {
-    id: 'naturprodukte', type: 'project', related: ['ecommerce', 'app-development', 'weshop'],
+    id: 'naturprodukte', type: 'project', related: ['ecommerce', 'app-development', 'mode-shop'],
     de: {
       ...naturalProducts,
       path: '/praxis/naturprodukte/',
       title: 'Ageba Press · Onlineshop für Naturprodukte | ABUJA',
       heading: 'Ageba Press · Naturprodukte aus Matrouh',
       description: 'Vom Produktkatalog bis zur Rechnung im Kundenkonto. Ein Onlineshop für Naturprodukte zeigt, wie Verkauf und Versand zusammenspielen.',
-      intro: 'Ageba Press verkauft Naturprodukte aus Matrouh, darunter Olivenöl. Bei diesem Shop aus dem Portfolio von Abu Designs reicht der Ablauf vom Erfassen des Sortiments bis zur Rechnung im Kundenkonto.',
+      intro: 'Ageba Press verkauft Naturprodukte aus Matrouh, darunter Olivenöl. Im Webshop und in der App führen Bilder direkt zu den Produktkategorien. Die Ansichten zeigen das arabische Original in englischer Übersetzung.',
       caseType: 'Onlineshop · Naturprodukte',
       caseGoal: 'Eine Bestellung vom Lager bis zur Rechnung verfolgen.',
       caseResult: 'Das Team erfasst den Versand, die Kundschaft findet die Rechnung im Konto.',
-      imageAlt: 'Olivenöl von Ageba Press vor einem Olivenhain mit arabischer Beschriftung',
+      imageAlt: 'Englische Ansicht des Ageba Press Onlineshops mit Olivenöl und Produktkategorien',
       sections: [
         {
           heading: 'Vom Produktfoto zum Sortiment',
@@ -161,11 +129,11 @@ export const shopCases = [
       title: 'Ageba Press · Natural products online shop | ABUJA',
       heading: 'Ageba Press · Natural products from Matrouh',
       description: 'Follow a natural products shop from catalogue management to dispatch and the invoice in a customer’s account.',
-      intro: 'Ageba Press sells natural products from Matrouh, including olive oil. This shop from the Abu Designs portfolio connects the work of maintaining a catalogue with the order details customers see after checkout.',
+      intro: 'Ageba Press sells natural products from Matrouh, including olive oil. Customers can browse by category on the website and in the app. These previews translate the original Arabic screens into English.',
       caseType: 'Online shop · Natural products',
       caseGoal: 'Follow an order from stock check to invoice.',
       caseResult: 'Staff record dispatch and customers can retrieve the invoice in their account.',
-      imageAlt: 'Ageba Press olive oil in front of an olive grove with Arabic lettering',
+      imageAlt: 'Ageba Press web shop with olive oil and product categories in English',
       sections: [
         {
           heading: 'From a photo to the collection',

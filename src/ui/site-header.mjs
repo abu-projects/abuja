@@ -3,7 +3,7 @@ import { whatsappLink } from './contact-actions.mjs';
 import { solarIcon } from './solar-icons.mjs';
 
 const serviceLinks = [
-  ['web-development', 'monitor', 'Webentwicklung', 'Web development'],
+  ['web-development', 'monitor', 'Websites', 'Websites'],
   ['ecommerce', 'layers', 'Onlineshops', 'Online shops'],
   ['app-development', 'phone', 'Mobile Apps', 'Mobile apps'],
   ['web-apps', 'code', 'Web-Apps & Kundenportale', 'Web apps & customer portals'],

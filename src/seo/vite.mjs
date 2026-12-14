@@ -20,6 +20,10 @@ import { escape, getPage, home, href, locales, logo, opposite, pageLocales, site
 
 const routes = pages.flatMap((page) => pageLocales(page).map((locale) => [page[locale].path, { page, locale }]));
 const byPath = new Map(routes);
+const shopRedirects = new Map([
+  ["/praxis/weshop/", getPage("mode-shop").de.path],
+  ["/en/work/weshop/", getPage("mode-shop").en.path],
+]);
 const byCard = new Map(services.map((service) => [service.card, service]));
 const stableFiles = new Set([
   "llms.txt", whatsappIcon, shopMenu, logo, socialImage, "assets/fonts/varela-round/OFL.txt",
@@ -48,6 +52,11 @@ export function seoSite() {
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const path = new URL(request.url, "http://localhost").pathname;
+        const redirect = shopRedirects.get(path) ?? shopRedirects.get(path + "/");
+        if (redirect) {
+          response.writeHead(301, { Location: href(redirect, config.base) });
+          return response.end();
+        }
         const route = byPath.get(path) ?? byPath.get(path + "/");
         if (!route && path !== "/404.html") return next();
         try {
@@ -107,6 +116,13 @@ export function seoSite() {
         const template = bundle[templateName];
         if (!template || typeof template.source !== "string") this.error("Missing SEO page template.");
         delete bundle[templateName];
+        for (const [oldPath, destination] of shopRedirects) {
+          const url = escape(href(destination, config.base));
+          this.emitFile({
+            type: "asset", fileName: fileNameFor(oldPath),
+            source: `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${url}"><title>House of R-Martin</title><a href="${url}">House of R-Martin</a>`,
+          });
+        }
         for (const [path, { page, locale }] of routes) {
           this.emitFile({
             type: "asset", fileName: fileNameFor(path), source: renderPage(template.source, page, locale, config.base, staging),

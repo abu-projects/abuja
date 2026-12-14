@@ -2,7 +2,7 @@ import { designPricing } from './design-pricing.mjs';
 import { websiteMaintenance, websitePrice } from './website-pricing.mjs';
 
 const project = (heading, text, id, label) => ({ heading, text, id, label });
-const recz = { image: '/assets/imgs/work/recz.webp', imageWidth: 680, imageHeight: 453 };
+const recz = { image: '/assets/imgs/work/recz-search.webp', imageWidth: 1440, imageHeight: 900 };
 
 function service(id, card, deSlug, enSlug, de, en, image, offerIcons, device) {
   const shared = image && { image: `/assets/imgs/work/${image.file}`, imageWidth: image.width, imageHeight: image.height };
@@ -122,12 +122,12 @@ export const services = [
     ],
   }, { file: 'branding-concept.webp', width: 1200, height: 800 }, ['compass', 'pen', 'chat-round-line']),
   service('web-development', 'web', 'webentwicklung', 'web-development', {
-    heading: 'Webdesign für KMU in der Schweiz',
+    heading: 'Websites für Schweizer KMU.',
     title: 'Website erstellen lassen in der Schweiz · Webdesign für KMU | ABUJA',
     homepageLink: 'Webdesign für KMU ansehen',
     enquiryTopic: 'Neue Website',
     description: `Firmenwebsite für Schweizer KMU ab ${websitePrice}. Bis zu fünf Seiten in einer Sprache, mit Kontaktformular, Hosting und Geschäfts-E-Mail im ersten Jahr.`,
-    intro: 'Soll deine Kundschaft eine Offerte anfragen, freie Termine finden oder ein Produkt konfigurieren? Unser Studio in Steinhausen bei Zug gestaltet und entwickelt Websites für Schweizer KMU, vom kompakten Firmenauftritt bis zur individuellen Webanwendung.',
+    intro: 'Wir gestalten und entwickeln Websites, auf denen deine Kundschaft schnell das passende Angebot findet und dich direkt kontaktieren kann.',
     landing: {
       cards: ['WordPress', 'Individuelle Webentwicklung', 'Statische Websites'],
       benefits: [
@@ -205,20 +205,20 @@ export const services = [
             text: 'Praxiswebsite mit klaren Einstiegen für Physiotherapie, Beckenboden und Yoga. Die Kontaktdaten sind am Handy schnell erreichbar.',
           },
           {
-            id: 'recz', name: 'RECZ',
-            ...recz, imageAlt: 'Drei Smartphones mit Startseite, Einführung und Anmeldung von RECZ',
+            id: 'recz', name: 'RECZ Search',
+            ...recz, imageAlt: 'RECZ Search im Browser mit Suchfeld, Vorschlägen und letzten Suchen',
             text: 'Eine englischsprachige Suchoberfläche aus dem Portfolio von Abu Designs.',
           },
         ],
       },
     ],
   }, {
-    heading: 'Web Design for Small Businesses in Switzerland',
+    heading: 'Websites for Swiss small businesses.',
     title: 'Web design & custom development for Swiss SMEs | ABUJA',
     homepageLink: 'Explore small-business web design',
     enquiryTopic: 'New website',
     description: `Business websites for Swiss SMEs from ${websitePrice}. Up to five pages in one language, with a contact form and a year of hosting and business email.`,
-    intro: 'Should customers be able to request a quote, check available dates or configure a product? Our studio in Steinhausen near Zug designs and builds websites for Swiss businesses, from a single landing page to a custom web application.',
+    intro: 'We design and build websites that explain your services and make it easy for customers to get in touch.',
     landing: {
       cards: ['WordPress', 'Custom web development', 'Static websites'],
       benefits: [
@@ -295,8 +295,8 @@ export const services = [
             text: 'A clinic website with clear paths to physiotherapy, pelvic health and yoga. Contact details are easy to find on a phone.',
           },
           {
-            id: 'recz', name: 'RECZ',
-            ...recz, imageAlt: 'Three phones showing the RECZ welcome, introduction and sign-in screens',
+            id: 'recz', name: 'RECZ Search',
+            ...recz, imageAlt: 'RECZ Search in a browser with suggested prompts and recent searches',
             text: 'An English-language search interface from the Abu Designs portfolio.',
           },
         ],
@@ -313,7 +313,7 @@ export const services = [
     description: 'Starte mit dem fertigen Shopsystem WeShop oder lass deinen Onlineshop individuell entwickeln. Vergleiche die Möglichkeiten und probiere die Demo aus.',
     intro: 'Mit WeShop startest du mit einem fertigen Onlineshop samt Verwaltung. Wir passen ihn an deine Marke und dein Sortiment an. Brauchst du eigene Preisregeln oder Bestellwege? Wir erweitern den Shop oder entwickeln ihn von Grund auf für dich.',
     landing: {
-      demo: { id: 'weshop', label: 'WeShop-Demo auf Englisch öffnen' },
+      demo: { id: 'mode-shop', label: 'House of R-Martin auf Englisch öffnen' },
       cards: ['WeShop einrichten', 'WeShop erweitern', 'Individuell entwickeln'],
       benefitHeading: 'So arbeitet dein Team mit WeShop',
       benefits: [
@@ -364,9 +364,8 @@ export const services = [
           'Dein Team übt die Produktpflege und bearbeitet eine Bestellung. Wir klären, wer Updates und Betrieb übernimmt.',
         ],
       },
-      project('Shops aus dem Portfolio von Abu Designs', 'Im Entwurf für die Modemarke führt der Weg vom Lookbook zur Grössenauswahl. Ausverkaufte Grössen bleiben sichtbar, lassen sich aber nicht in den Warenkorb legen.', 'mode-shop', 'Produktseite für Mode entdecken'),
-      project('WeShop · Shop-Demo', 'Verfolge den Weg einer Bestellung von der gewählten Grösse bis zur Sendungsnummer und erfahre, welche Funktionen das Team im Hintergrund nutzt.', 'weshop', 'WeShop und die Verwaltung kennenlernen'),
-      project('Ageba Press · Naturprodukte', 'Wie ein Shop für Naturprodukte aus Matrouh den Katalog, den Versand und die Rechnung im Kundenkonto verbindet.', 'naturprodukte', 'Ablauf bei Ageba Press ansehen'),
+      project('House of R-Martin', 'Vom Leinenhemd im Lookbook bis zum Versand. Im Shop wählst du die Grösse, das Team prüft den Bestand und bearbeitet die Bestellung in WeShop.', 'mode-shop', 'Shop und Bestellablauf ansehen'),
+      project('Ageba Press · Webshop und App', 'Olivenöl, Datteln und Naturseifen aus Matrouh. Entdecke das Sortiment im Webshop und in der mobilen App.', 'naturprodukte', 'Webshop und App ansehen'),
     ],
   }, {
     heading: 'Online shops for Swiss businesses',
@@ -378,7 +377,7 @@ export const services = [
     description: 'Start with a ready-made WeShop storefront and admin area or commission a custom online shop. Compare the options and try the demo.',
     intro: 'WeShop comes with a working storefront and admin area. We set it up for your brand and catalogue. Need your own pricing rules or ordering process? We can extend WeShop or build a custom shop from scratch.',
     landing: {
-      demo: { id: 'weshop', label: 'Try the WeShop demo' },
+      demo: { id: 'mode-shop', label: 'Try the House of R-Martin demo' },
       cards: ['Set up WeShop', 'Extend WeShop', 'Build a custom shop'],
       benefitHeading: 'How your team runs WeShop',
       benefits: [
@@ -429,9 +428,8 @@ export const services = [
           'Your team practises updating a product and handling an order. We agree who looks after updates and ongoing operations.',
         ],
       },
-      project('Shops from the Abu Designs portfolio', 'The fashion shop design takes shoppers from a lookbook to selecting a size. Sold-out sizes stay visible but cannot be added to the basket.', 'mode-shop', 'Explore the fashion product page'),
-      project('WeShop · Demo shop', 'Follow an order from size selection to tracking number and see which controls the team uses behind the scenes.', 'weshop', 'Explore WeShop and its admin features'),
-      project('Ageba Press · Natural products', 'See how a natural products shop from Matrouh connects its catalogue and shipping process to invoices in customer accounts.', 'naturprodukte', 'Explore the Ageba Press workflow'),
+      project('House of R-Martin', 'Choose a linen shirt from the lookbook and select a size. See how the team uses WeShop to manage stock, dispatch and returns.', 'mode-shop', 'Explore the store and order process'),
+      project('Ageba Press · Website and app', 'Olive oil, dates and natural soaps from Matrouh. See how customers browse the same product range on the website and in the mobile app.', 'naturprodukte', 'Explore the website and app'),
     ],
   }, { file: 'r-martin.webp', width: 680, height: 453 }, ['rocket', 'layers', 'laptop']),
   service('app-development', 'app', 'app-entwicklung', 'app-development', {
