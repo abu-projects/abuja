@@ -11,7 +11,7 @@ const labels = {
     details: 'Google Analytics misst Seitenaufrufe und Interaktionen.',
     accept: 'Ja',
     reject: 'Nein',
-    customize: 'Einstellungen',
+    question: 'Analyse-Cookies?',
     save: 'Auswahl speichern',
     close: 'Schliessen',
     privacy: 'Datenschutzerklärung',
@@ -27,7 +27,7 @@ const labels = {
     details: 'Google Analytics measures page views and interactions.',
     accept: 'Yes',
     reject: 'No',
-    customize: 'Customize',
+    question: 'Analytics cookies?',
     save: 'Save choices',
     close: 'Close',
     privacy: 'Privacy policy',
@@ -88,11 +88,11 @@ export function mountConsent({ language, enabled, onChange, privacyHref }) {
   banner.hidden = true;
   banner.setAttribute('aria-labelledby', 'cookie-banner-title');
   banner.innerHTML = `
-    <h2 id="cookie-banner-title">Google Analytics?</h2>
+    <h2 id="cookie-banner-title">${copy.question}</h2>
     <div class="cookie-actions">
       <button type="button" data-choice="accept">${copy.accept}</button>
       <button type="button" data-choice="reject">${copy.reject}</button>
-      <button type="button" data-choice="settings" aria-label="${copy.customize}" title="${copy.customize}">
+      <button type="button" data-choice="settings" aria-label="${copy.title}" title="${copy.title}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
         </svg>
