@@ -80,6 +80,10 @@ test('the header and enquiry sections use the WhatsApp logo and Tanja’s direct
           ? plugin.transformIndexHtml.handler(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), { filename: '/' + file })
           : renderPage(template, page, locale, base, base !== '/');
         const name = page[locale].path;
+        const menu = html.match(/<button class="menu-toggle"[^>]*>[\s\S]*?<\/button>/)?.[0];
+        assert.ok(menu?.includes('aria-label="' + (locale === 'de' ? 'Menü' : 'Menu') + '"'), name);
+        assert.match(menu, /aria-controls="mobile-nav" aria-expanded="false"/);
+        assert.match(menu, /data-solar-icon="hamburger-menu"[\s\S]*data-solar-icon="close"/);
         assert.doesNotMatch(html, /calendly|data-consultation|chat-round-call|Gespräch buchen|Book a call/i, name);
         const contacts = [...html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
         const hasPrice = page.type === 'service' && (page[locale].landing.pricing || page.id === 'web-development');

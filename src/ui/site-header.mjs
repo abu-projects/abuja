@@ -57,7 +57,10 @@ export function renderSiteHeader(locale, base, languagePath, onHome = false, pag
           <a class="pill small" ${contact}>${text.contact}</a>
           ${whatsappLink(locale, base, 'header')}
           ${languagePath ? `<a class="lang" lang="${other}" hreflang="${locales[other].lang}" aria-label="${text.languageCode} · ${text.language}" href="${escape(href(languagePath, base))}" data-language-switch="${locales[other].lang}">${text.languageCode}</a>` : ""}
-          <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">${text.menu}</button>
+          <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="${text.menu}">
+            ${solarIcon('hamburger-menu')}
+            ${solarIcon('close')}
+          </button>
         </div>
       </div>
       <nav id="mobile-nav" class="wrap mobile-nav" aria-label="${text.mobile}">
