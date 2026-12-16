@@ -73,7 +73,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         `<li><div class="app-icon">${solarIcon(icon)}</div><h3>${e(title)}</h3><p>${e(detail)}</p></li>`).join('')}</ul>
       ${t.afterCards ?? ''}
     </div></section>
-    ${page.id === 'web-development' ? websiteCheck(locale) : ''}
+    ${['web-development', 'ux-ui-design'].includes(page.id) ? websiteCheck(locale) : ''}
     <section class="app-band app-work" id="${anchor}" aria-labelledby="app-work-title"><div class="app-inner">
       <h2 id="app-work-title">${e(t.work)}</h2>
       ${t.workIntro ? `<p>${e(t.workIntro)}</p>` : ''}

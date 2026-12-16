@@ -91,3 +91,13 @@ test('app trials and RECZ demos keep visitors on the original page in both langu
     }
   }
 });
+
+test('Website Check is available on design and development pages in both languages', () => {
+  for (const id of ['web-development', 'ux-ui-design']) {
+    for (const locale of ['de', 'en']) {
+      const html = renderPage(template, getPage(id), locale, '/', false);
+      assert.equal(html.match(/id="website-check"/g)?.length, 1);
+      assert.ok(html.includes('href="https://check.abuja.ch/' + (locale === 'en' ? 'en' : '') + '"'));
+    }
+  }
+});
