@@ -1,3 +1,4 @@
+import { websiteCheck } from '../ui/website-check.mjs';
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderContactDialog, renderContactForm } from "../ui/contact.mjs";
@@ -101,6 +102,7 @@ export function seoSite() {
               <a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${escape(homepageLink ?? `${label} · ${heading}`)}" data-service-click="${service.id}">${escape(homepageLink ?? label)} ${solarIcon('alt-arrow-right')}</a>`;
           })
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
+          .replace("<!-- abuja:website-check -->", () => websiteCheck(locale))
           .replace("<!-- abuja:shop -->", () => shopPreview(locale, config.base))
           .replaceAll(/<!-- abuja:case ([a-z-]+) -->/g, (_, id) => {
             const entry = getPage(id)[locale];

@@ -1,3 +1,4 @@
+import { websiteCheck } from '../ui/website-check.mjs';
 import { newTab, projectLinks } from './project-links.mjs';
 import { portalAssets, serviceSpec as portals } from './portal-service.mjs';
 import { mobileServiceAssets, serviceSpec as mobile } from './mobile-service.mjs';
@@ -72,6 +73,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         `<li><div class="app-icon">${solarIcon(icon)}</div><h3>${e(title)}</h3><p>${e(detail)}</p></li>`).join('')}</ul>
       ${t.afterCards ?? ''}
     </div></section>
+    ${page.id === 'web-development' ? websiteCheck(locale) : ''}
     <section class="app-band app-work" id="${anchor}" aria-labelledby="app-work-title"><div class="app-inner">
       <h2 id="app-work-title">${e(t.work)}</h2>
       ${t.workIntro ? `<p>${e(t.workIntro)}</p>` : ''}

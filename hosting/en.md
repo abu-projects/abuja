@@ -10,6 +10,8 @@ Abuja brings strategy, design and development together for small businesses in S
 - [Apps and customer portals](https://abuja.ch/en.html#service-app). Custom web apps, iOS and Android apps, and customer portals.
 - [Design and prototypes](https://abuja.ch/en.html#service-design). User journeys, interface design and clickable prototypes.
 
+[Free website check](https://check.abuja.ch/en) for mobile quote requests and appointment bookings.
+
 ## Selected work
 
 - [RAIL Cycles](https://abuja.ch/en.html#rail). A bilingual website for handcrafted steel bicycle frames from central Switzerland. It introduces four models and the workshop where they are built. [Project website](https://railcycles.ch/)

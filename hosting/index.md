@@ -10,6 +10,8 @@ Abuja verbindet Strategie, Design und Entwicklung für KMU in der Schweiz. Das S
 - [Apps & Kundenportale](https://abuja.ch/#service-app). Individuelle Web-Apps, mobile Apps für iOS und Android und Kundenportale.
 - [Design & Prototyp](https://abuja.ch/#service-design). Nutzerführung, Oberflächendesign und klickbare Prototypen.
 
+[Kostenloser Website-Check](https://check.abuja.ch/) für Offertanfragen und Terminbuchungen auf dem Handy.
+
 ## Projekte
 
 - [RAIL Cycles](https://abuja.ch/#rail). Eine zweisprachige Website für handgefertigte Stahlvelorahmen aus der Zentralschweiz. Sie stellt vier Modelle und die Werkstatt vor. [Projektwebsite](https://railcycles.ch/)
