@@ -13,10 +13,14 @@ export function whatsappLink(locale, base, variant = 'action') {
   return `<a class="pill ${person ? 'contact-whatsapp' : 'seo-whatsapp'}" href="${whatsapp}">${icon}<span>${person ? name : label}</span></a>`;
 }
 
-export function contactActions(locale, base, label, { quote = false } = {}) {
+export function contactActions(locale, base, label, { quote = false, direct = false } = {}) {
   const target = href(locales[locale].home + '#contact-form', base);
-  return `<div class="seo-actions${quote ? ' service-actions' : ''}">
+  return `<div class="seo-actions${quote ? ' service-actions' : ''}${direct ? ' direct-actions' : ''}">
     <a href="${escape(target)}" class="pill" data-contact${quote ? ' data-quote' : ''}>${escape(label)}</a>
-    ${whatsappLink(locale, base, quote ? 'quote' : 'action')}
+    ${whatsappLink(locale, base, quote && !direct ? 'quote' : 'action')}
   </div>`;
+}
+
+export function serviceActions(locale, base) {
+  return contactActions(locale, base, locale === 'de' ? 'Anfrage starten' : 'Start an enquiry', { quote: true, direct: true });
 }

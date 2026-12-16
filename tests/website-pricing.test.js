@@ -19,7 +19,7 @@ test('the website offer shows the same scope and first-year terms in the service
         const de = locale === 'de';
         const parts = output.split('<div class="website-price">');
         assert.equal(parts.length, 2, page.id);
-        const offer = parts[1].split(/<\/div>\s*<\/div>/)[0];
+        const offer = parts[1].split("</section>")[0];
         assert.ok(offer.includes(websitePrice));
         assert.match(offer, de ? /5 Seiten in einer Sprache/ : /5 pages in one language/);
         assert.match(offer, de ? /Hosting und geschäftliche E-Mail.*ersten Jahr/ : /Hosting and business email.*first year/);

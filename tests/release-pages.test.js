@@ -82,7 +82,17 @@ test('the header and enquiry sections use the WhatsApp logo and Tanja’s direct
         const name = page[locale].path;
         assert.doesNotMatch(html, /calendly|data-consultation|chat-round-call|Gespräch buchen|Book a call/i, name);
         const contacts = [...html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-        const count = ['legal', 'privacy'].includes(page.type) ? 1 : page.type === 'service' ? 4 : page.type === 'home' ? 3 : 2;
+        const hasPrice = page.type === 'service' && (page[locale].landing.pricing || page.id === 'web-development');
+        const count = { legal: 1, privacy: 1, service: hasPrice ? 5 : 4, home: 9 }[page.type] ?? 2;
+        if (page.type === 'home' || page.type === 'service') {
+          const pairs = [...html.matchAll(/<div class="seo-actions service-actions direct-actions">([\s\S]*?)<\/div>/g)];
+          assert.equal(pairs.length, page.type === 'home' ? 6 : hasPrice ? 2 : 1, name);
+          for (const [, pair] of pairs) {
+            assert.ok(pair.includes('data-contact data-quote>' + (locale === 'de' ? 'Anfrage starten' : 'Start an enquiry')));
+            assert.match(pair, /seo-whatsapp.*<span>WhatsApp<\/span>/);
+          }
+          if (page.type === 'home') assert.equal(html.match(/class="service-rate">[^<]+<\/p>\s*<div class="seo-actions service-actions direct-actions">/g)?.length, 6);
+        }
         assert.equal(contacts.length, count, name);
         for (const [, number, content] of contacts) {
           assert.equal(number, '41788129500');
@@ -107,7 +117,7 @@ test('every project is a bilingual case study with a relevant enquiry and every 
         const cases = projects.filter(p => main.includes('href="' + base + p[locale].path.slice(1) + '"'));
         assert.ok(cases.length, service.id);
         cases.forEach(p => linked.add(p.id));
-        assert.equal((main.match(/class="seo-actions service-actions"/g) ?? []).length, 3, service.id);
+        assert.equal((main.match(/class="seo-actions service-actions"/g) ?? []).length, 2, service.id);
       }
       for (const page of projects) {
         assert.ok(linked.has(page.id), page.id);

@@ -4,6 +4,7 @@ const exampleTotal = 3990;
 
 export function designPricing(locale) {
   const de = locale === 'de';
+  const shortLabel = de ? `UX-Audit ab ${chf(rates.audit)}` : `UX audit from ${chf(rates.audit)}`;
   const rows = [
     [rates.audit, de ? 'UX-Audit für eine bestehende Website oder App' : 'UX audit of an existing website or app'],
     [rates.landingDesign, de ? 'Design einer Landingpage' : 'Landing page design'],
@@ -30,7 +31,8 @@ export function designPricing(locale) {
     text: de ? 'Die Einstiegspreise gelten für Analyse oder Design. Die Entwicklung kalkulieren wir separat.'
       : 'These starting prices cover the audit or design work. Development is quoted separately.',
     followUp: [table, credit, example].join('\n\n'),
-    linkLabel: de ? `UX-Audit ab ${chf(rates.audit)} · Alle Designpreise` : `UX audit from ${chf(rates.audit)} · All design prices`,
+    shortLabel,
+    linkLabel: `${shortLabel} · ${de ? 'Alle Designpreise' : 'All design prices'}`,
   };
 }
 

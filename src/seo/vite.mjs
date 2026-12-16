@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { renderContactDialog, renderContactForm } from "../ui/contact.mjs";
 import { renderToolkit } from "../ui/toolkit.js";
 import { renderProcess } from "../ui/process.js";
-import { whatsappIcon, whatsappLink } from "../ui/contact-actions.mjs";
+import { serviceActions, whatsappIcon, whatsappLink } from "../ui/contact-actions.mjs";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
 import { shopPreview, shopMenu } from "../ui/shop-preview.mjs";
@@ -11,7 +11,7 @@ import { renderHomeTeam } from "../ui/team.mjs";
 import { people } from "./about-content.mjs";
 import { serviceAssets } from "./service-layout.mjs";
 import { services } from "./services.mjs";
-import { fillPrices } from "./prices.mjs";
+import { fillPrices, prices } from "./prices.mjs";
 import { websiteMaintenance } from "./website-pricing.mjs";
 import { pages } from "./content.mjs";
 import { renderFooter } from "./footer.mjs";
@@ -91,9 +91,14 @@ export function seoSite() {
           })
           .replaceAll(/<!-- abuja:service-link ([a-z]+) -->/g, (_placeholder, card) => {
             const service = byCard.get(card);
-            const { path, heading, homepageLink } = service[locale];
+            const { path, heading, homepageLink, landing } = service[locale];
             const label = locale === "de" ? "Mehr erfahren" : "Learn more";
-            return `<a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${escape(homepageLink ?? `${label} · ${heading}`)}" data-service-click="${service.id}">${escape(homepageLink ?? label)} ${solarIcon('alt-arrow-right')}</a>`;
+            const price = landing.pricing?.shortLabel ?? landing.pricing?.linkLabel ?? (card === "web"
+              ? (locale === "de" ? `Firmenwebsite ab ${prices.website}` : `Business website from ${prices.website}`)
+              : (locale === "de" ? "Preis auf Anfrage" : "Price on request"));
+            return `<p class="service-rate">${escape(price)}</p>
+              ${serviceActions(locale, config.base)}
+              <a class="inline-link service-details-link" href="${escape(href(path, config.base))}" aria-label="${escape(homepageLink ?? `${label} · ${heading}`)}" data-service-click="${service.id}">${escape(homepageLink ?? label)} ${solarIcon('alt-arrow-right')}</a>`;
           })
           .replace("<!-- abuja:recent-articles -->", () => renderRecentArticles(locale, config.base))
           .replace("<!-- abuja:shop -->", () => shopPreview(locale, config.base))

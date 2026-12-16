@@ -462,3 +462,36 @@
 @media (max-width: 360px) {
   .seo-actions .pill { flex:1 1 100%; }
 }
+
+.services .service-rate {
+  margin-block: 1rem .75rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.direct-actions.service-actions { gap: .625rem; }
+.direct-actions.service-actions .pill {
+  border-radius: 2rem;
+  min-height: 3.3rem;
+  padding-inline: .85rem;
+  font-size: .9rem;
+}
+.direct-actions.service-actions .pill:first-child {
+  background: #b9f1d1;
+  color: #101b17;
+  border-color: transparent;
+}
+.direct-actions.service-actions .pill.seo-whatsapp {
+  background: white;
+  color: var(--forest);
+  border-color: transparent;
+}
+.direct-actions.service-actions .pill:hover { background: var(--pale); }
+@media (max-width: 360px) {
+  .direct-actions.service-actions { gap: .4rem; }
+  .direct-actions.service-actions .pill {
+    flex: 0 1 auto;
+    padding-inline: .5rem;
+    font-size: .85rem;
+  }
+}

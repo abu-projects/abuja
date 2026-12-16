@@ -7,7 +7,7 @@ import { serviceSpec as design } from './ux-band.mjs';
 import { serviceSpec as branding } from './branding-band.mjs';
 import { renderGuideTools } from './guide-tools.mjs';
 import { solarIcon } from '../ui/solar-icons.mjs';
-import { contactActions } from '../ui/contact-actions.mjs';
+import { contactActions, serviceActions } from '../ui/contact-actions.mjs';
 import { escape as e, getPage, href } from './site.mjs';
 
 const services = {
@@ -62,7 +62,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
         <p class="lead">${e(t.intro ?? local.intro)}</p>
         ${t.heroExtra ?? ''}
         ${pricing ? `<a class="website-price-link" href="#${e(pricing.anchor)}">${e(pricing.linkLabel)} ↓</a>` : ''}
-        ${actions}
+        ${serviceActions(locale, base)}
         <a class="app-hero-link" href="${e(workUrl)}"${t.workId ? ` data-portfolio-click="${e(t.workId)}" ${newTab}` : ''}>${e(t.workLink)} ${t.workUrl ? '↗' : '↓'}</a>
       </div>${preview}</div>
     </div></section>
@@ -80,7 +80,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
     </div></section>
     <div class="app-band app-paper app-support"><div class="app-inner">
       ${t.afterWork ?? ''}
-      ${pricing ? renderSection(pricing) : ''}
+      ${pricing ? renderSection({ ...pricing, priceActions: serviceActions(locale, base) }) : ''}
       <section aria-labelledby="app-faq-title">
         <h2 id="app-faq-title">${e(faq)}</h2>
         <div class="service-faq">${local.faqs.map(({ question, answer }) =>

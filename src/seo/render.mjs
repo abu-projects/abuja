@@ -1,6 +1,6 @@
 import { portalDashboard } from "./portal-service.mjs";
 import { orderExample, shopVisual } from "../ui/shop-preview.mjs";
-import { contactActions } from "../ui/contact-actions.mjs";
+import { contactActions, serviceActions } from "../ui/contact-actions.mjs";
 import { renderContactDialog } from "../ui/contact.mjs";
 import { renderSiteHeader } from "../ui/site-header.mjs";
 import { solarIcon } from "../ui/solar-icons.mjs";
@@ -154,12 +154,13 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
   const sectionLink = ({ href: target, label }) => link(target, label, base);
-  const renderSection = ({ heading, text, items, links, followUp, websitePrice, anchor }) => `<section${isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : anchor ? ` id="${escape(anchor)}"` : ""}>
+  const renderSection = ({ heading, text, items, links, followUp, websitePrice, anchor, priceActions = "" }) => `<section${isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : anchor ? ` id="${escape(anchor)}"` : ""}>
     <h2>${escapeText(heading)}</h2>
-    ${websitePrice ? renderWebsitePrice(locale, link(locales[locale].home + "#contact-form", l.ask, base, ' class="pill" data-contact data-quote')) : ""}
+    ${websitePrice ? renderWebsitePrice(locale, serviceActions(locale, base)) : ""}
     ${text ? `<p>${escapeText(text)}</p>` : ""}
     ${items?.length ? `<ul>${items.map((item) => `<li>${escapeText(item)}</li>`).join("")}</ul>` : ""}
     ${followUp ? renderArticleMarkdown(followUp, base) : ""}
+    ${priceActions}
     ${links?.length ? `<ul class="seo-section-links">${links.map((item) => `<li>${sectionLink(item)}</li>`).join("")}</ul>` : ""}
   </section>`;
   const sections = isService ? [] : local.sections.map(renderSection);

@@ -9,8 +9,8 @@ const labels = {
     necessary: 'Speichert deine Auswahl. Die Navigation und der Kontakt funktionieren auch ohne Webanalyse.',
     analytics: 'Webanalyse',
     details: 'Google Analytics misst Seitenaufrufe und Interaktionen.',
-    accept: 'Alle akzeptieren',
-    reject: 'Nur notwendige',
+    accept: 'Ja',
+    reject: 'Nein',
     customize: 'Einstellungen',
     save: 'Auswahl speichern',
     close: 'Schliessen',
@@ -25,8 +25,8 @@ const labels = {
     necessary: 'Stores your choice. You can browse and contact us with analytics switched off.',
     analytics: 'Analytics',
     details: 'Google Analytics measures page views and interactions.',
-    accept: 'Accept all',
-    reject: 'Essential only',
+    accept: 'Yes',
+    reject: 'No',
     customize: 'Customize',
     save: 'Save choices',
     close: 'Close',
@@ -88,12 +88,15 @@ export function mountConsent({ language, enabled, onChange, privacyHref }) {
   banner.hidden = true;
   banner.setAttribute('aria-labelledby', 'cookie-banner-title');
   banner.innerHTML = `
-    <h2 id="cookie-banner-title">${copy.title}</h2>
-    <p>${copy.summary}</p>
+    <h2 id="cookie-banner-title">Google Analytics?</h2>
     <div class="cookie-actions">
       <button type="button" data-choice="accept">${copy.accept}</button>
       <button type="button" data-choice="reject">${copy.reject}</button>
-      <button type="button" data-choice="settings">${copy.customize}</button>
+      <button type="button" data-choice="settings" aria-label="${copy.customize}" title="${copy.customize}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
+        </svg>
+      </button>
     </div>`;
   banner.querySelector('[data-choice="accept"]').addEventListener('click', () => save(true));
   banner.querySelector('[data-choice="reject"]').addEventListener('click', () => save(false));
