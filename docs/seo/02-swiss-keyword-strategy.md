@@ -39,8 +39,10 @@ All audiences and language variants below target Switzerland unless the row spec
 | /en/services/branding-marketing/ | branding agency Switzerland | brand positioning for Swiss SMEs | Commercial, founders/communications, en | Web design, project hub | Discuss your brand | Pending | 2 |
 | /leistungen/softwareentwicklung/ | individuelle Softwareentwicklung Schweiz | Kundenportal entwickeln lassen, Buchungssystem entwickeln lassen | Commercial, operations/product leads, de-CH | TransPARA, automation, apps | Software-Projekt anfragen | Pending | 2 |
 | /en/services/software-development/ | software development Switzerland | custom booking system, customer portal development | Commercial, operations/product leads, en | TransPARA, automation, apps | Discuss your software | Pending | 2 |
-| /leistungen/automatisierung/ | Geschäftsprozesse automatisieren Schweiz | API Integration Schweiz, Prozessautomatisierung KMU | Commercial, operations leads, de-CH | Software, onlineshop, TransPARA | Ablauf besprechen | Pending | 2 |
-| /en/services/automation/ | process automation Switzerland | API integration Swiss SMEs, workflow automation | Commercial, operations leads, en | Software, e-commerce, TransPARA | Discuss your workflows | Pending | 2 |
+| /leistungen/prozessautomatisierung/ | Prozessautomatisierung KMU Schweiz | Geschäftsprozesse automatisieren, CRM Integration Schweiz | Commercial, operations leads, de-CH | RAIL Cycles, Kosten | Ablauf besprechen | Pending | 1 |
+| /en/services/workflow-automation/ | workflow automation Switzerland | CRM integration Swiss SMEs, process automation | Commercial, operations leads, en | RAIL Cycles, costs | Discuss your workflow | Pending | 1 |
+| /wissen/prozessautomatisierung-kmu-kosten/ | Prozessautomatisierung KMU Kosten | Offerten nachfassen automatisieren, Automatisierung Beispiele | Informational, de-CH | Automation, Individualsoftware | Angebote vergleichen | Pending | 1 |
+| /en/insights/workflow-automation-costs-switzerland/ | workflow automation costs Switzerland | SME automation examples, quote follow-up automation | Informational, en | Automation, custom software | Compare offers | Pending | 1 |
 | /projekte/ and /en/projects/ | ABUJA Referenzen / ABUJA case studies | Webdesign Projektbeispiele / website case studies | Brand validation, prospective buyers, de-CH/en | Case studies, services | Projekt anfragen / Start an enquiry | Pending | 1 |
 | /projekte/rail-cycles/ and /en/projects/rail-cycles/ | RAIL Cycles Website / RAIL Cycles case study | zweisprachige Velowerkstatt Website / bilingual website | Project validation, SME buyers, de-CH/en, Central Switzerland | Web design, web development, project hub | Projekt anfragen / Start an enquiry | Pending | 1 |
 | /projekte/transpara/ and /en/projects/transpara/ | TransPARA Buchungsdemo / TransPARA booking demo | Shuttlebuchung Projekt / shuttle website case study | Project validation, product teams, de-CH/en | Software, UX/UI, project hub | Projekt anfragen / Start an enquiry | Pending | 1 |
@@ -72,8 +74,6 @@ These titles and descriptions match the bilingual page catalog at implementation
 | /en/services/branding-marketing/ | Branding and Marketing for Swiss SMEs \| ABUJA | ABUJA helps Swiss businesses clarify their positioning and brand message, then put it to work across websites and landing pages. |
 | /leistungen/softwareentwicklung/ | Individuelle Softwareentwicklung in der Schweiz \| ABUJA | ABUJA entwickelt individuelle Kundenportale, Buchungssysteme und Webanwendungen für Schweizer KMU. |
 | /en/services/software-development/ | Custom Software Development in Switzerland \| ABUJA | ABUJA develops customer portals, booking systems and tailored web applications for Swiss businesses. |
-| /leistungen/automatisierung/ | Prozessautomatisierung und Schnittstellen Schweiz \| ABUJA | ABUJA verbindet bestehende Systeme und automatisiert Datenübergaben für Schweizer KMU, etwa bei Bestellungen, Terminen und Anfragen. |
-| /en/services/automation/ | Process Automation and API Integration Switzerland \| ABUJA | ABUJA connects existing systems and automates data handoffs for Swiss SMEs, including orders, appointments and enquiries. |
 | /projekte/ | Website- und Software-Referenzen \| ABUJA | Projektbeispiele von ABUJA Digitalstudio, von der zweisprachigen Website für RAIL Cycles bis zur Buchungsdemo TransPARA. |
 | /en/projects/ | Website and Software Case Studies \| ABUJA | Explore ABUJA Digitalstudio project examples, from the bilingual RAIL Cycles website to the TransPARA booking demo. |
 | /projekte/rail-cycles/ | RAIL Cycles – Zweisprachige Website für Velobau \| ABUJA | Vier handgefertigte Velomodelle, eine Werkstatt und kurze Kontaktwege. Die zweisprachige Website für RAIL Cycles in der Zentralschweiz. |
@@ -103,3 +103,11 @@ These titles and descriptions match the bilingual page catalog at implementation
 ## Regional expansion
 
 Research Steinhausen, Zug and Central Switzerland first, then Zürich, Luzern, Bern, Basel, Winterthur, St. Gallen, Aarau, Schaffhausen and Solothurn. Include Lausanne, Geneva/Genf, Lugano, Fribourg and Neuchâtel when reviewing qualified demand and language coverage. Keep the national service URLs until there is distinct local demand and a legitimate regional contribution such as an authorised case study, a tailored process or a genuine event. Maintain English on stable existing routes. Commission and review complete fr-CH and it-CH pages before adding them to navigation, hreflang or the sitemap. Swiss coverage does not imply staffed offices beyond the studio’s base.
+
+## Automation research update, 24 December 2026
+
+Swiss provider pages show three distinct needs. [Alpentis](https://alpentis.ch/preise/) separates implementation and ongoing support, [amai](https://amai.ch/en/services/workflow-automation) uses English workflow terminology for Swiss SMEs and [NECTA](https://necta.ch/de/loesungen/offerten-automatisieren/) targets a specific quote process. This is qualitative evidence of vocabulary and intent. Search volume, difficulty and ranking remain unverified.
+
+Keep the general integration enquiry on the service page. Use the cost article to answer the narrower decision with a CHF calculation and an exception test. ABUJA pricing comes from the workflow offer in src/seo/automation.mjs. Review the worked example if the offer changes. The workshop is fictional. The cover is generated with ImageGen.
+
+After indexing, filter Search Console to Switzerland and compare each page by query and language over two consecutive 28-day windows. Track impressions, clicks, CTR and service enquiries separately. Inspect shared queries before changing either title.

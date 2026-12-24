@@ -18,6 +18,7 @@ if (typeof dialog?.showModal === "function" && form) {
       event.preventDefault();
       if (dialog.open) return;
       trigger = link;
+      if (link.dataset.topic) form.elements.interest.value = link.dataset.topic;
       if (inline) dialog.append(form);
       dialog.showModal();
       document.documentElement.classList.add("modal-open");

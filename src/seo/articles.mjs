@@ -42,6 +42,10 @@ const editorial = (id, topics, translations, { cover = articleCover(id), dateMod
 const quoteComparison = 'webdesign-offerten-vergleichen';
 
 export const articles = [
+  editorial('automation-costs', ['software-planning', 'software-budget'], {
+    de: ['prozessautomatisierung-kmu-kosten', 'Prozessautomatisierung', 'Was kostet Prozessautomatisierung? Rechne am Beispiel einer Schweizer Velowerkstatt aus, ab wie vielen Anfragen sich die Investition lohnt.', 'Reparaturzettel und Smartphone auf der Werkbank neben einem Kettenblatt', { title: 'Prozessautomatisierung für KMU in der Schweiz – Kosten | ABUJA' }],
+    en: ['workflow-automation-costs-switzerland', 'Workflow automation', 'What does workflow automation cost in Switzerland? Use a bike workshop example to calculate how many enquiries would cover your first year.', 'Repair tickets and a phone beside a chainring on a workbench', { title: 'Workflow automation costs for Swiss SMEs | ABUJA' }],
+  }, { dateModified: '2026-12-24' }),
   editorial('ux-ui-design-cost', ['website-planning', 'software-budget', 'apps'], {
     de: ['ux-ui-design-kosten-schweiz', 'UX/UI-Design', 'Vergleiche Schweizer Preise für UX-Audits, Website-Design und Designsysteme. Sieh, wie ABUJA bereits bezahltes Design bei der Umsetzung anrechnet.', 'Drei Ansichten der mobilen RECZ-Designstudie'],
     en: ['ux-ui-design-costs-switzerland', 'UX/UI design', 'Compare Swiss prices for UX audits, website interfaces and design systems. See how ABUJA credits design fees when you go ahead with development.', 'Three screens from the RECZ mobile design study'],

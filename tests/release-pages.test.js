@@ -5,6 +5,7 @@ import { catalog, pageLocales, getPage, locales } from '../src/seo/site.mjs';
 import { seoSite } from '../src/seo/vite.mjs';
 import { renderPage } from '../src/seo/render.mjs';
 
+const serviceCount = catalog.filter(page => page.type === 'service').length;
 const template = readFileSync(new URL('../seo-page.html', import.meta.url), 'utf8');
 
 test('all service and project references work in production and under the preview prefix', () => {
@@ -87,15 +88,15 @@ test('the header and enquiry sections use the WhatsApp logo and Tanja’s direct
         assert.doesNotMatch(html, /calendly|data-consultation|chat-round-call|Gespräch buchen|Book a call/i, name);
         const contacts = [...html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
         const hasPrice = page.type === 'service' && (page[locale].landing.pricing || page.id === 'web-development');
-        const count = { legal: 1, privacy: 1, service: hasPrice ? 5 : 4, home: 9 }[page.type] ?? 2;
+        const count = { legal: 1, privacy: 1, service: hasPrice || page[locale].offers ? 5 : 4, home: serviceCount + 3 }[page.type] ?? 2;
         if (page.type === 'home' || page.type === 'service') {
           const pairs = [...html.matchAll(/<div class="seo-actions service-actions direct-actions">([\s\S]*?)<\/div>/g)];
-          assert.equal(pairs.length, page.type === 'home' ? 6 : hasPrice ? 2 : 1, name);
+          assert.equal(pairs.length, page.type === 'home' ? serviceCount : hasPrice ? 2 : 1, name);
           for (const [, pair] of pairs) {
             assert.ok(pair.includes('data-contact data-quote>' + (locale === 'de' ? 'Anfrage starten' : 'Start an enquiry')));
             assert.match(pair, /seo-whatsapp.*<span>WhatsApp<\/span>/);
           }
-          if (page.type === 'home') assert.equal(html.match(/class="service-rate">[^<]+<\/p>\s*<div class="seo-actions service-actions direct-actions">/g)?.length, 6);
+          if (page.type === 'home') assert.equal(html.match(/class="service-rate">[^<]+<\/p>\s*<div class="seo-actions service-actions direct-actions">/g)?.length, serviceCount);
         }
         assert.equal(contacts.length, count, name);
         for (const [, number, content] of contacts) {
@@ -121,7 +122,7 @@ test('every project is a bilingual case study with a relevant enquiry and every 
         const cases = projects.filter(p => main.includes('href="' + base + p[locale].path.slice(1) + '"'));
         assert.ok(cases.length, service.id);
         cases.forEach(p => linked.add(p.id));
-        assert.equal((main.match(/class="seo-actions service-actions"/g) ?? []).length, 2, service.id);
+        assert.equal((main.match(/class="seo-actions service-actions"/g) ?? []).length, 1 + (service[locale].offers?.length ?? 1), service.id);
       }
       for (const page of projects) {
         assert.ok(linked.has(page.id), page.id);
@@ -135,6 +136,53 @@ test('every project is a bilingual case study with a relevant enquiry and every 
         const form = renderPage(template, page, locale, base);
         assert.ok(form.includes('<option selected>' + (locale === 'de' ? 'Ähnliches Projekt' : 'Similar project') + ' · '));
       }
+    }
+  }
+});
+
+test('automation and CRM have separate scoped enquiry buttons in both languages', () => {
+  const page = getPage('workflow-automation');
+  for (const locale of ['de','en']) {
+    const html = renderPage(template, page, locale, '/');
+    assert.equal(page[locale].path, locale==='de' ? '/leistungen/prozessautomatisierung/' : '/en/services/workflow-automation/');
+    const offers = html.split('class="workflow-offers">')[1].split('</article>');
+    assert.match(offers[0].replaceAll('&nbsp;', ' '), /CHF 1(,|’|&#39;)000.*CHF 200/);
+    assert.doesNotMatch(offers[1], /CHF/);
+    page[locale].offers.forEach(([topic,,,cta],i)=>{
+      assert.ok(offers[i].includes(`data-topic="${topic}" data-contact data-quote>${cta}</a>`));
+      assert.ok(html.includes(`>${topic}</option>`));
+    });
+  }
+});
+
+test('automation scene, guide and offers are connected in each locale and build', () => {
+  const service = getPage('workflow-automation');
+  const guide = getPage('automation-costs');
+  for (const locale of Object.keys(locales)) {
+    for (const base of ['/', '/tanja/']) {
+      const render = page => renderPage(template, page, locale, base, base !== '/');
+      const html = render(service);
+      const article = render(guide);
+      assert.match(html, /data-service-motion="workflow-automation"/);
+      assert.equal(html.match(/class="workflow-icon"/g)?.length, 3);
+      assert.ok(html.includes('href="' + base + guide[locale].path.slice(1) + '"'));
+      assert.ok(article.includes('href="' + base + service[locale].path.slice(1) + '#offers"'));
+      assert.ok(render(getPage('articles')).includes('href="' + base + guide[locale].path.slice(1) + '"'));
+      assert.ok(article.includes(guide[locale].image));
+      assert.match(article, /CHF 3[’,]400/);
+      assert.equal(service[locale].sections.length, service[locale].offers.length);
+    }
+  }
+});
+
+test('legacy automation URLs redirect to the corresponding service', () => {
+  const rules = readFileSync(new URL('../hosting/.htaccess', import.meta.url), 'utf8')
+    .split('\n').filter(line => line.startsWith('RewriteRule ')).map(line => line.split(' '));
+  for (const [locale, path] of Object.entries({ de: 'leistungen/automatisierung', en: 'en/services/automation' })) {
+    for (const suffix of ['', '/', '/index.html', '/index.md']) {
+      const rule = rules.find(([, pattern]) => new RegExp(pattern).test(path + suffix));
+      assert.equal(rule[2], 'https://abuja.ch' + getPage('workflow-automation')[locale].path);
+      assert.equal(rule[3], '[R=301,END]');
     }
   }
 });

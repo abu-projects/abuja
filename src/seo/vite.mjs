@@ -94,7 +94,7 @@ export function seoSite() {
             const service = byCard.get(card);
             const { path, heading, homepageLink, landing } = service[locale];
             const label = locale === "de" ? "Mehr erfahren" : "Learn more";
-            const price = landing.pricing?.shortLabel ?? landing.pricing?.linkLabel ?? (card === "web"
+            const price = landing.rate ?? landing.pricing?.shortLabel ?? landing.pricing?.linkLabel ?? (card === "web"
               ? (locale === "de" ? `Firmenwebsite ab ${prices.website}` : `Business website from ${prices.website}`)
               : (locale === "de" ? "Preis auf Anfrage" : "Price on request"));
             return `<p class="service-rate">${escape(price)}</p>

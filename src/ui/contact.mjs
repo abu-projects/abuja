@@ -5,7 +5,7 @@ const copy = {
   de: {
     heading: "Projektanfrage", intro: "Erzähl uns kurz von deinem Vorhaben.", name: "Dein Name",
     email: "E-Mail", company: "Firma (optional)", interest: "Worum geht es?",
-    choose: "Bitte auswählen (optional)", topics: ["Neue Website", "Onlineshop", "App", "Marketing & Branding", "Ich weiss es noch nicht"],
+    choose: "Bitte auswählen (optional)", topics: ["Neue Website", "Onlineshop", "App", "Marketing & Branding", "Prozessautomatisierung", "Individuelles CRM", "Ich weiss es noch nicht"],
     message: "Deine Nachricht", placeholder: "Was möchtest du erreichen?",
     consent: "Ich akzeptiere die", privacy: "Datenschutzerklärung",
     delivery: "Deine Anfrage geht direkt an ABUJA.", send: "Anfrage senden",
@@ -15,7 +15,7 @@ const copy = {
   en: {
     heading: "Project enquiry", intro: "Tell us a little about what you have in mind.", name: "Your name",
     email: "Email", company: "Company (optional)", interest: "What do you have in mind?",
-    choose: "Choose an option (optional)", topics: ["New website", "Online shop", "App", "Marketing & branding", "I am not sure yet"],
+    choose: "Choose an option (optional)", topics: ["New website", "Online shop", "App", "Marketing & branding", "Workflow Automation", "Custom CRM", "I am not sure yet"],
     message: "Your message", placeholder: "What would you like to achieve?",
     consent: "I agree to the", privacy: "Privacy Policy",
     delivery: "Your enquiry goes directly to ABUJA.", send: "Send enquiry",

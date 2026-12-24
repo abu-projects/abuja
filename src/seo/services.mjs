@@ -1,3 +1,4 @@
+import { automation } from './automation.mjs';
 import { prices } from './prices.mjs';
 import { developmentPricing } from './development-pricing.mjs';
 import { designPricing } from './design-pricing.mjs';
@@ -22,6 +23,7 @@ const referenceImages = {
 };
 
 export const services = [
+  automation,
   service('branding-marketing', 'brand', 'marketing-branding', 'branding-marketing', {
     heading: 'Marketing & Branding',
     imageAlt: 'Broschüre, Trinkflasche, Karte und Verpackung mit einer alpinen Bildmarke',

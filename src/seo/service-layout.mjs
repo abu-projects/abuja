@@ -5,6 +5,7 @@ import { mobileServiceAssets, serviceSpec as mobile } from './mobile-service.mjs
 import { websiteAssets, serviceSpec as websites } from './websites-band.mjs';
 import { serviceSpec as shops } from './shops-band.mjs';
 import { serviceSpec as design } from './ux-band.mjs';
+import { serviceSpec as automation } from './automation-band.mjs';
 import { serviceSpec as branding } from './branding-band.mjs';
 import { renderGuideTools } from './guide-tools.mjs';
 import { solarIcon } from '../ui/solar-icons.mjs';
@@ -12,6 +13,7 @@ import { contactActions, serviceActions } from '../ui/contact-actions.mjs';
 import { escape as e, getPage, href } from './site.mjs';
 
 const services = {
+  'workflow-automation': { spec: automation, className: 'automation-service' },
   'app-development': { spec: mobile, assets: mobileServiceAssets },
   'web-apps': { spec: portals, assets: portalAssets, className: 'portal-service' },
   'web-development': { spec: websites, assets: websiteAssets },
@@ -78,7 +80,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
       <h2 id="app-work-title">${e(t.work)}</h2>
       ${t.workIntro ? `<p>${e(t.workIntro)}</p>` : ''}
       ${t.projectMarkup ?? `<section class="service-references">${caseRows(t.projects, locale, base)}</section>`}
-      ${actions}
+      ${t.workActions ?? actions}
     </div></section>
     <div class="app-band app-paper app-support"><div class="app-inner">
       ${t.afterWork ?? ''}
@@ -92,7 +94,7 @@ export function renderService(page, locale, base, breadcrumbs, renderSection) {
       ${renderGuideTools(page, locale, base)}
     </div></div>
     <section class="app-band app-enquiry" aria-labelledby="app-enquiry-title"><div class="app-inner">
-      <div><h2 id="app-enquiry-title">${e(t.cta)}</h2><p>${e(t.next)}</p></div>${actions}
+      <div><h2 id="app-enquiry-title">${e(t.cta)}</h2><p>${e(t.next)}</p></div>${t.closingActions ?? actions}
     </div></section>
   </div>`;
 }

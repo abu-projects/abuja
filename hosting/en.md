@@ -9,6 +9,7 @@ Abuja brings strategy, design and development together for small businesses in S
 - [Online shops](https://abuja.ch/en/services/ecommerce/). Configurable WeShop stores, custom builds and mobile apps. [Try WeShop](https://demo.abudesigns.com/)
 - [Apps and customer portals](https://abuja.ch/en.html#service-app). Custom web apps, iOS and Android apps, and customer portals.
 - [Design and prototypes](https://abuja.ch/en.html#service-design). User journeys, interface design and clickable prototypes.
+- [Workflow automation](https://abuja.ch/en/services/workflow-automation/). Connect forms, email and task lists. [Estimate automation costs](https://abuja.ch/en/insights/workflow-automation-costs-switzerland/)
 
 [Free website check](https://check.abuja.ch/en) for mobile quote requests and appointment bookings.
 

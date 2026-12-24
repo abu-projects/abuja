@@ -9,6 +9,7 @@ Abuja verbindet Strategie, Design und Entwicklung für KMU in der Schweiz. Das S
 - [Onlineshops](https://abuja.ch/leistungen/onlineshop/). Anpassbare WeShop-Lösung, individuelle Entwicklung und mobile Apps. [WeShop ausprobieren](https://demo.abudesigns.com/)
 - [Apps & Kundenportale](https://abuja.ch/#service-app). Individuelle Web-Apps, mobile Apps für iOS und Android und Kundenportale.
 - [Design & Prototyp](https://abuja.ch/#service-design). Nutzerführung, Oberflächendesign und klickbare Prototypen.
+- [Prozessautomatisierung](https://abuja.ch/leistungen/prozessautomatisierung/). Formular, E-Mail und Aufgabenliste verbinden. [Kosten für KMU berechnen](https://abuja.ch/wissen/prozessautomatisierung-kmu-kosten/)
 
 [Kostenloser Website-Check](https://check.abuja.ch/) für Offertanfragen und Terminbuchungen auf dem Handy.
 

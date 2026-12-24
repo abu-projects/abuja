@@ -7,6 +7,7 @@ const serviceLinks = [
   ['ecommerce', 'layers', 'Onlineshops', 'Online shops'],
   ['app-development', 'phone', 'Mobile Apps', 'Mobile apps'],
   ['web-apps', 'code', 'Web-Apps & Kundenportale', 'Web apps & customer portals'],
+  ['workflow-automation', 'checklist', 'Prozessautomatisierung & Integrationen', 'Workflow Automation & Integrations'],
   ['ux-ui-design', 'pen', 'UX/UI-Design', 'UX/UI design'],
   ['branding-marketing', 'target', 'Marketing & Branding', 'Marketing & branding'],
 ];
