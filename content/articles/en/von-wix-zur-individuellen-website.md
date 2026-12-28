@@ -36,7 +36,7 @@ We design the website around your brand and build the features your business nee
 
 ## Three examples of our work
 
-- [TransPARA](https://marknate-ch.github.io/transpara/v3/): A website and booking demo for a shuttle service.
+- [TransPARA](https://abuja-ch.github.io/transpara/v3/): A website and booking demo for a shuttle service.
 - [Physio, Beckenboden & Yoga](https://physio-beckenboden-yoga.de/): A practice website where people can see Evi's services and find out how to get in touch.
 - [RAIL Cycles](https://railcycles.ch/): A bilingual website showcasing hand-built steel bicycles and the workshop behind them.
 

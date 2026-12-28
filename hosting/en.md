@@ -17,7 +17,7 @@ Abuja brings strategy, design and development together for small businesses in S
 
 - [RAIL Cycles](https://abuja.ch/en.html#rail). A bilingual website for handcrafted steel bicycle frames from central Switzerland. It introduces four models and the workshop where they are built. [Project website](https://railcycles.ch/)
 - [Physio, Beckenboden & Yoga](https://abuja.ch/en.html#physio). A website for Evi Winkler’s practice in Sankt Wolfgang. Patients can explore services and find contact details on mobile. [Project website](https://physio-beckenboden-yoga.de/)
-- [TransPARA](https://abuja.ch/en.html#shuttle). A Tenerife shuttle booking website with date selection, individual seats and exclusive rides. [Demo using sample data](https://marknate-ch.github.io/transpara/v3/)
+- [TransPARA](https://abuja.ch/en.html#shuttle). A Tenerife shuttle booking website with date selection, individual seats and exclusive rides. [Demo using sample data](https://abuja-ch.github.io/transpara/v3/)
 
 ## Team and process
 

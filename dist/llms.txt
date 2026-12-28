@@ -10,7 +10,7 @@ Marketing und Branding, Websites und WordPress, Onlineshops, UX/UI-Design, Web- 
 
 - [RAIL Cycles](https://railcycles.ch/) – handgefertigte Velos aus der Zentralschweiz.
 - [Physio, Beckenboden & Yoga](https://physio-beckenboden-yoga.de/) – die Praxis von Eva Maria Winkler in Sankt Wolfgang.
-- [TransPARA Projektvorschau](https://marknate-ch.github.io/transpara/v3/#booking) – Shuttle für Gleitschirmpiloten auf Teneriffa. Die öffentliche Demo verwendet Beispieldaten.
+- [TransPARA Projektvorschau](https://abuja-ch.github.io/transpara/v3/#booking) – Shuttle für Gleitschirmpiloten auf Teneriffa. Die öffentliche Demo verwendet Beispieldaten.
 
 ## Kontakt
 

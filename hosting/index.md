@@ -17,7 +17,7 @@ Abuja verbindet Strategie, Design und Entwicklung für KMU in der Schweiz. Das S
 
 - [RAIL Cycles](https://abuja.ch/#rail). Eine zweisprachige Website für handgefertigte Stahlvelorahmen aus der Zentralschweiz. Sie stellt vier Modelle und die Werkstatt vor. [Projektwebsite](https://railcycles.ch/)
 - [Physio, Beckenboden & Yoga](https://abuja.ch/#physio). Eine Praxiswebsite für Evi Winkler in Sankt Wolfgang. Besucherinnen und Besucher finden Leistungen und Kontaktmöglichkeiten auch auf dem Smartphone. [Projektwebsite](https://physio-beckenboden-yoga.de/)
-- [TransPARA](https://abuja.ch/#shuttle). Eine Website für Shuttle-Buchungen auf Teneriffa mit Datumsauswahl, einzelnen Sitzplätzen und exklusiven Fahrten. [Demo mit Beispieldaten](https://marknate-ch.github.io/transpara/v3/)
+- [TransPARA](https://abuja.ch/#shuttle). Eine Website für Shuttle-Buchungen auf Teneriffa mit Datumsauswahl, einzelnen Sitzplätzen und exklusiven Fahrten. [Demo mit Beispieldaten](https://abuja-ch.github.io/transpara/v3/)
 
 ## Team und Zusammenarbeit
 

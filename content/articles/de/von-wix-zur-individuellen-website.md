@@ -36,7 +36,7 @@ Wir gestalten die Website passend zu deiner Marke und entwickeln die Funktionen,
 
 ## Drei Beispiele aus unserer Arbeit
 
-- [TransPARA](https://marknate-ch.github.io/transpara/v3/): Website und Buchungsdemo für einen Shuttle-Service.
+- [TransPARA](https://abuja-ch.github.io/transpara/v3/): Website und Buchungsdemo für einen Shuttle-Service.
 - [Physio, Beckenboden & Yoga](https://physio-beckenboden-yoga.de/): Eine Praxiswebsite, auf der Interessierte Evis Angebot und die Kontaktmöglichkeiten finden.
 - [RAIL Cycles](https://railcycles.ch/): Eine zweisprachige Website für handgebaute Stahlvelos, die Modelle und Werkstatt sichtbar macht.
 
