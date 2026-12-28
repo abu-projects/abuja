@@ -2,6 +2,8 @@
 
 **CHF 4,000 to 8,000** is [Brackmedia’s estimate](https://brackmedia.ch/webshop-erstellen-lassen-kosten/) for a small store with a standard theme and up to about 50 products. If the shop needs to look up negotiated prices for each business customer in your inventory system, budget for a different kind of project.
 
+**First-year budget.** Add setup, product import, twelve months of running costs and payment fees. Suppose a coffee roaster maintains its own catalogue. At CHF 5,000 for setup including the import and CHF 100 a month to run the shop, year one costs CHF 6,200 before payment fees. At the same rate, year two costs CHF 1,200 plus payment fees and any changes.
+
 ## Typical costs by scope
 
 These ranges come from the same Swiss provider’s guide. Monthly figures cover hosting, licences, paid extensions and basic maintenance. Payment fees and marketing are extra.
@@ -27,4 +29,4 @@ If the smallest package fits, the build plus twelve months of operation comes to
 3. List your existing systems and specify where staff update stock.
 4. Ask for separate figures for data import, training, support and VAT.
 
-If you’re weighing up a [ready-made or custom store](/en/insights/ready-made-vs-custom-store/), ask for both options against the same brief. ABUJA builds [professional online stores at competitive prices](/en/services/ecommerce/). We quote for your own catalogue and ordering process. The prices above come from other providers.
+If you’re weighing up a [ready-made or custom store](/en/insights/ready-made-vs-custom-store/), ask for both options against the same brief. For [an online store quote from ABUJA](/en/services/ecommerce/), send us your product count, one example with variants and the payment methods you want to offer. The prices above come from other providers.

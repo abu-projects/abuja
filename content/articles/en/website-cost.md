@@ -2,6 +2,8 @@
 
 **CHF 5,000 to 15,000** is the agency price range for a typical SME website in [Beyondweb’s 2026 comparison of 36 Swiss agencies](https://www.beyondweb.ch/blog/was-kostet-eine-webseite-in-der-schweiz/). These figures describe the Swiss market. ABUJA quotes each project individually.
 
+**Compare two quotes over five years.** Add the build price, five annual bills and 60 monthly payments. Check whether maintenance already covers hosting, backups and licences. A separate booking tool at CHF 25 a month adds CHF 1,500 over five years.
+
 ## What does your website need to do?
 
 A physiotherapy practice wants patients to book appointments online. If the practice already has an online calendar, a link might be enough. Showing live availability across several locations and updating the practice management software takes a custom integration. Patients see the same “Book an appointment” button in both cases. For the second case, compare the [cost of developing a web app](/en/insights/web-app-development-costs/).
@@ -37,4 +39,4 @@ If you are replacing a site, use the [website relaunch checklist](/en/insights/w
 
 ## How much does ABUJA charge?
 
-ABUJA offers professional web design and development at highly competitive prices. Send us your current website or tell us what customers should be able to do online. We’ll help you decide what you need at launch and what can wait, so you can [get a quote for your website](/en/services/web-development/) based on the work involved.
+Send us your current website or tell us what customers should be able to do online. We’ll help you decide what you need at launch and what can wait, so you can [get a quote for your website](/en/services/web-development/) based on the work involved.

@@ -27,9 +27,12 @@ const fields = {
   ...Object.fromEntries(Object.keys(guideSelectors).map(name => [name, []])),
   page_view: [],
   service_view: ['service_name'],
-  service_click: ['service_name'],
+  service_click: ['service_name', 'project_name'],
   case_study_view: ['project_name'],
-  portfolio_click: ['project_name'],
+  portfolio_click: ['project_name', 'target_type'],
+  case_study_click: ['project_name', 'target_type'],
+  case_demo_click: ['project_name', 'target_type'],
+  app_beta_click: ['project_name', 'target_type'],
   contact_form_start: ['form_id'],
   quote_click: ['cta_location'],
   contact_form_error: ['form_id', 'error_type'],
@@ -100,6 +103,7 @@ export function pageContext(canonical, referrer, language, type) {
 }
 
 function validField(key, value) {
+  if (key === 'target_type') return ['case', 'demo', 'beta', 'website'].includes(value);
   if (key === 'target_language') return ['de-CH', 'en'].includes(value);
   if (key === 'error_type') return errorTypes.has(value);
   if (key === 'contact_method') return contactMethods.has(value);

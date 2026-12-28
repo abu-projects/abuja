@@ -16,11 +16,14 @@ All permitted events carry the canonical page URL, a sanitized referrer, `page_l
 | --- | --- |
 | `page_view` | First eligible view of a consented document |
 | `service_view` | Dedicated service page view, `service_name` |
-| `service_click` | Homepage service selector or tagged service link, `service_name` |
+| `service_click` | Service selector or tagged service link, `service_name` and originating `project_name` on case pages |
 | `case_study_view` | Dedicated case study view, `project_name` |
-| `portfolio_click` | Project link or expandable homepage story, `project_name` |
+| `portfolio_click` | Live website link or expandable homepage story, `project_name` and `target_type=website` for links |
+| `case_study_click` | Internal case link, `project_name`, `target_type=case` |
+| `case_demo_click` | Prototype or shop demo, `project_name`, `target_type=demo` |
+| `app_beta_click` | TestFlight invitation, `project_name`, `target_type=beta` |
 | `contact_form_start` | First consented edit of the inquiry form, `form_id` |
-| `quote_click` | A visitor opens the quote enquiry dialog from a service CTA, `cta_location` |
+| `quote_click` | A visitor clicks a quote CTA on a service, local or case page, `cta_location` |
 | `contact_form_error` | Validation, unavailability or delivery error, `form_id`, `error_type` |
 | `generate_lead` | Server confirms a real inquiry was accepted for mail delivery, `form_id` |
 | `whatsapp_click` | Click on a link to `wa.me` or `api.whatsapp.com`, with `contact_method` set to `whatsapp` |
@@ -39,7 +42,7 @@ All permitted events carry the canonical page URL, a sanitized referrer, `page_l
 
 Use `generate_lead` as the primary GA4 key event when deployment verifies genuine server-delivered inquiries. Count email drafts and WhatsApp clicks as engagement only. A WhatsApp click cannot establish whether the visitor sent a message. Verify delivery at the intended inbox before enabling the server form. The existing public form’s email-draft mode cannot produce a confirmed lead. Use only `generate_lead` for historical comparisons with dates when `contact_form_submit` also fired.
 
-Register event-scoped custom dimensions for the analysis you need, beginning with `page_language`, `page_type`, `service_name`, `project_name`, `contact_method`, `cta_location`, `target_language`, and `error_type`. The number of consented leads in GA4 will differ from the count received by the business.
+Register event-scoped custom dimensions for the analysis you need, beginning with `page_language`, `page_type`, `service_name`, `project_name`, `target_type`, `contact_method`, `cta_location`, `target_language`, and `error_type`. The number of consented leads in GA4 will differ from the count received by the business.
 
 ## Acceptance checks
 

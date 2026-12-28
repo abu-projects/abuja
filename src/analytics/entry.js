@@ -2,39 +2,10 @@ import './consent.css';
 import { mountConsent } from './consent.js';
 import { eventParameters, observeGuideUsage, pageContext, resolveConfig } from './core.js';
 import { createTransport } from './transport.js';
+import { identifyClick, projectStories } from './clicks.js';
 
 const serviceCards = [...document.querySelectorAll('[data-service]')].map(card => card.querySelector('[data-service-click]')?.dataset.serviceClick);
-const projectStories = { rail: 'rail-cycles', physio: 'physio-beckenboden-yoga', shuttle: 'transpara' };
 const visibilityThresholds = [25, 50, 75, 90];
-
-function identifyClick(target, send) {
-  const item = target.closest('a[href], [data-service-index], [data-service-click], [data-portfolio-click]');
-  if (!item) return;
-
-  const { serviceClick, serviceIndex, portfolioClick, languageSwitch } = item.dataset;
-  const serviceName = serviceClick ?? serviceCards[serviceIndex];
-  const projectName = portfolioClick ?? projectStories[item.closest('article.project')?.id];
-  if (serviceName) send('service_click', { service_name: serviceName });
-  if (projectName) send('portfolio_click', { project_name: projectName });
-
-  const language = languageSwitch ?? item.getAttribute('hreflang');
-  if (language === 'de' || language === 'de-CH' || language === 'en') {
-    send('language_switch', { target_language: language === 'en' ? 'en' : 'de-CH' });
-  }
-
-  const location = item.closest('footer') ? 'footer' : item.closest('header') ? 'header' : 'content';
-  if (item.hasAttribute('data-quote')) send('quote_click', { cta_location: location });
-  if (!item.matches('a[href]')) return;
-  const url = new URL(item.href, document.baseURI);
-  if (url.protocol === 'mailto:') return send('email_click', { contact_method: 'email' });
-  if (url.protocol === 'tel:') return send('phone_click', { contact_method: 'phone' });
-  if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') {
-    return send('whatsapp_click', { contact_method: 'whatsapp' });
-  }
-  if (!['https:', 'http:'].includes(url.protocol)) return;
-  if (item.hasAttribute('download') || /\.(pdf|docx?|xlsx?|zip)$/i.test(url.pathname)) return send('file_download');
-  if (url.origin !== window.location.origin) send('external_link_click', { destination_domain: url.hostname });
-}
 
 const canonicalHref = document.querySelector('link[rel="canonical"]')?.href;
 const canonical = canonicalHref ? new URL(canonicalHref) : undefined;
@@ -76,7 +47,7 @@ if (transport) {
 
   for (const type of ['click', 'auxclick']) {
     document.addEventListener(type, (event) => {
-      if (active && event.target instanceof Element && event.button < 2) identifyClick(event.target, send);
+      if (active && event.target instanceof Element && event.button < 2) identifyClick(event.target, send, pageType === 'case-study' ? pageTopic : undefined, serviceCards);
     }, { capture: true });
   }
 

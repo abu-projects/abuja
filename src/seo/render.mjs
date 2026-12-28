@@ -9,7 +9,7 @@ import { renderAbout } from "./about-layout.mjs";
 import { renderArticleMarkdown } from "./article-markdown.mjs";
 import { renderFooter } from "./footer.mjs";
 import { metadata } from "./metadata.mjs";
-import { projectLinks } from './project-links.mjs';
+import { projectLinks, projectTracking } from './project-links.mjs';
 import { renderService } from "./service-layout.mjs";
 import { renderWebsitePrice } from "./website-pricing.mjs";
 import { ancestors, catalog, escape, getPage, home, href, locales, opposite } from "./site.mjs";
@@ -153,7 +153,11 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
       ? `<li aria-current="page">${separator}<span>${escapeText(local.heading)}</span></li>`
       : `<li>${separator}${link(entry[locale].path, pageHeading(entry, locale), base)}</li>`;
   }).join("")}</ol></nav>`;
-  const sectionLink = ({ href: target, label }) => link(target, label, base);
+  const sectionLink = ({ href: target, label, service }) => {
+    if (!service) return link(target, label, base, projectTracking(target));
+    const entry = getPage(service);
+    return link(entry[locale].path, label, base, tracking(entry));
+  };
   const renderSection = ({ heading, text, items, links, followUp, websitePrice, anchor, priceActions = "" }) => `<section${isService ? ' class="service-text-section"' : ""}${websitePrice ? ' id="website-price"' : anchor ? ` id="${escape(anchor)}"` : ""}>
     <h2>${escapeText(heading)}</h2>
     ${websitePrice ? renderWebsitePrice(locale, serviceActions(locale, base)) : ""}
@@ -187,7 +191,7 @@ export function renderPage(template, page, locale, base = "/", staging = false) 
     ${contactActions(locale, base, de ? "Projekt besprechen" : "Discuss your project", { quote: true })}
   </section>` : missing ? link(locales[locale].home, l.home, base, ' class="pill"')
     : ["legal", "privacy", "service"].includes(page.type) ? ""
-    : contactActions(locale, base, isArticle ? l.articleContact : l.ask);
+    : contactActions(locale, base, isArticle ? l.articleContact : l.ask, { quote: page.type === "service-hub" });
   const switchTarget = missing ? locales[other].home : page[other]?.path;
   const articleAside = isArticle ? relatedArticles(page, locale, base) : "";
   const mainClass = isArticle ? " seo-main--article" : isArchive ? " seo-main--archive" : isService ? " seo-main--service" : ["project", "service-hub"].includes(page.type) ? " seo-main--work" : "";

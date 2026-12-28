@@ -2,6 +2,8 @@
 
 **CHF 4’000 bis 8’000** nennt [Brackmedia](https://brackmedia.ch/webshop-erstellen-lassen-kosten/) als Richtwert für einen kleinen Shop mit einer Designvorlage und bis zu rund 50 Produkten. Wenn dein Shop die Preise jedes Firmenkunden aus der Warenwirtschaft holen soll, brauchst du eine andere Kalkulation.
 
+**Budget für das erste Jahr.** Rechne Aufbau, Produktimport, zwölf Monate Betrieb und die Gebühren pro Zahlung zusammen. Eine Rösterei pflegt ihre Produkte selbst und zahlt zum Beispiel CHF 5’000 für den Aufbau inklusive Import und CHF 100 im Monat für den Betrieb. Das ergibt CHF 6’200 vor Zahlungsgebühren. Ab dem zweiten Jahr bleiben bei gleichem Tarif CHF 1’200 plus Gebühren und allfällige Änderungen.
+
 ## Richtwerte für Aufbau und Betrieb
 
 Die folgenden Spannen stammen aus derselben Schweizer Anbieterübersicht. Die Monatsbeträge berücksichtigen Hosting, Lizenzen, kostenpflichtige Erweiterungen und Grundwartung. Zahlungsgebühren und Marketing kommen dazu.
@@ -27,4 +29,4 @@ Passt der Shop ins kleinste Beispiel, ergibt der Aufbau plus zwölf Monate Betri
 3. Nenne bestehende Systeme und kläre, wo dein Team den Lagerbestand pflegt.
 4. Lass dir Datenimport, Schulung, Support und MWST getrennt ausweisen.
 
-Wenn du noch zwischen [Standardshop und individueller Entwicklung](/wissen/fertiger-oder-individueller-onlineshop/) abwägst, frag nach den Kosten für beide Varianten mit demselben Umfang. ABUJA entwickelt [professionelle Onlineshops zu wettbewerbsfähigen Preisen](/leistungen/onlineshop/). Unsere Offerte richtet sich nach deinem Sortiment und deinem Bestellablauf. Die Richtwerte oben stammen von anderen Anbietern.
+Wenn du noch zwischen [Standardshop und individueller Entwicklung](/wissen/fertiger-oder-individueller-onlineshop/) abwägst, frag nach den Kosten für beide Varianten mit demselben Umfang. Für eine [Shop-Offerte von ABUJA](/leistungen/onlineshop/) schick uns die Anzahl Produkte, ein Beispiel mit Varianten und deine gewünschten Zahlungsarten. Die Richtwerte oben stammen von anderen Anbietern.

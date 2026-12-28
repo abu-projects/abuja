@@ -53,7 +53,7 @@ export const articles = [
   editorial('online-store-cost', ['ecommerce', 'store-budget'], {
     de: ['onlineshop-kosten-schweiz', 'Shop-Budget', 'Vergleiche Schweizer Preise für Aufbau und Betrieb und berechne am Beispiel einer Rösterei, was ein Shop im ersten Jahr kostet.', 'Modeshop von House of R-Martin auf einem Laptop'],
     en: ['online-store-cost-switzerland', 'Shop budget', 'Compare Swiss prices for building and running an online store and work out the first year’s cost for a coffee roaster.', 'House of R-Martin fashion store on a laptop'],
-  }, { cover: portfolioCover('r-martin', 680, 453), dateModified: '2026-12-14', supplement: developmentOffer('ecommerce') }),
+  }, { cover: portfolioCover('r-martin', 680, 453), dateModified: '2026-12-28', supplement: developmentOffer('ecommerce') }),
   editorial('app-development-cost', ['apps', 'software-budget'], {
     de: ['app-entwicklung-kosten-schweiz', 'App-Entwicklung', 'Was kosten iOS und Android? Vergleiche Schweizer Richtwerte, den Aufwand für gemeinsame Funktionen und die Gebühren der App-Stores.', 'StyleIQ mit Outfitvorschlägen auf einem Smartphone'],
     en: ['app-development-cost-switzerland', 'App development', 'Compare Swiss iOS and Android estimates, see how shared features affect the scope and budget for app store fees.', 'StyleIQ outfit suggestions on a smartphone'],
@@ -73,7 +73,7 @@ export const articles = [
   editorial('monthly-store-costs', ['ecommerce', 'store-budget'], {
     de: ['onlineshop-monatliche-kosten', 'Laufende Kosten', 'Rechne Abo und Zahlungsgebühren für 100 Bestellungen durch und prüfe, bei welchem Umsatz sich ein Tarifwechsel lohnt.', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'],
     en: ['monthly-online-store-costs', 'Running costs', 'Calculate subscription and payment fees for 100 orders and see when the savings on card fees could pay for a different plan.', 'Calculator, notebook and laptop on a desk'],
-  }, { cover: articleCover('website-cost'), dateModified: '2026-12-12' }),
+  }, { cover: articleCover('website-cost'), dateModified: '2026-12-28' }),
   editorial('custom-software', ['software-planning', 'software-budget'], {
     de: ['individualsoftware-kmu', 'Software für KMU', 'Vom Arbeitsrapport bis zur Rechnung. Prüfe, ob eine Schnittstelle genügt und wie viele Stunden eine eigene Anwendung einspart.', 'Drei Smartphones mit Startseite, Einführung und Anmeldung von RECZ'],
     en: ['custom-software-for-smes', 'Software for SMEs', 'Follow a job sheet through to invoicing. Check whether an integration will do and how many hours a custom application could save.', 'Three phones showing the RECZ welcome, introduction and sign-in screens'],
@@ -116,7 +116,7 @@ export const articles = [
   editorial('website-cost', ['website-budget', 'website-planning'], {
     de: ['website-kosten-kmu-schweiz', 'Kosten & Budget', 'Vergleiche Schweizer Richtpreise für Websites und rechne am Beispiel einer Praxis aus, was Aufbau und Betrieb über fünf Jahre kosten.', 'Taschenrechner, Notizbuch und Laptop auf einem Schreibtisch'],
     en: ['website-cost-swiss-sme', 'Costs & Budget', 'Compare Swiss website price ranges and use a sample practice website to work out what you would spend over five years.', 'Calculator, notebook and laptop on a desk'],
-  }, { dateModified: '2026-12-13', supplement: designNote }),
+  }, { dateModified: '2026-12-28', supplement: designNote }),
   editorial('multilingual-website', ['website-planning', 'relaunch'], {
     de: ['mehrsprachige-website-schweiz', 'Internationalisierung', 'So planst du Sprachversionen, Seitenadressen, Übersetzungen und Kontaktformulare für eine mehrsprachige Website in der Schweiz.', 'Varianten eines Website-Layouts als Ausdrucke auf einem Tisch'],
     en: ['multilingual-website-switzerland', 'Internationalisation', 'Plan language versions, URLs, translations and contact forms for a multilingual business website in Switzerland.', 'Printed variations of a website layout on a table'],

@@ -7,7 +7,7 @@ export const shopCases = [
     de: {
       ...fashion,
       path: '/praxis/mode-shop/',
-      externalLabel: 'House of R-Martin auf Englisch öffnen',
+      externalLabel: 'Shop-Demo von House of R-Martin öffnen',
       title: 'House of R-Martin · Produktseiten für Mode | ABUJA',
       heading: 'House of R-Martin · Vom Lookbook zum Versand',
       description: 'Wie der Entwurf für einen Modeshop die Kollektion, eine Grössentabelle und die Verfügbarkeit einzelner Varianten miteinander verbindet.',

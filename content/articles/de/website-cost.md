@@ -2,6 +2,8 @@
 
 **CHF 5’000 bis 15’000** veranschlagt [Beyondweb im Schweizer Preisvergleich 2026](https://www.beyondweb.ch/blog/was-kostet-eine-webseite-in-der-schweiz/) für eine typische KMU-Website bei einer Agentur. Die Analyse umfasst 36 Schweizer Agenturen. Die Zahlen in diesem Vergleich sind Richtwerte aus dem Markt. Für dein Projekt erstellt ABUJA eine eigene Offerte.
 
+**So vergleichst du zwei Offerten über fünf Jahre.** Addiere den Aufbau, fünf Jahresrechnungen und 60 Monatsraten. Prüfe zuerst, ob Hosting, Backups und Lizenzen im Wartungspaket enthalten sind. Ein separates Buchungstool für CHF 25 im Monat macht über fünf Jahre CHF 1’500 aus.
+
 ## Welche Website brauchst du?
 
 Eine Physiopraxis möchte ihre Behandlungen vorstellen und Termine anbieten. Hat sie bereits einen Onlinekalender, genügt vielleicht ein Link zur Buchung. Soll die Website freie Termine für mehrere Standorte anzeigen und Änderungen direkt in die Praxissoftware übertragen, braucht es eine Schnittstelle. In beiden Fällen sieht die Kundschaft denselben Button «Termin buchen». Für den zweiten Fall lohnt sich ein Blick auf die [Kosten einer Web-App](/wissen/web-app-entwicklung-kosten/).
@@ -37,4 +39,4 @@ Mit unserer [Checkliste zum Vergleich von Webdesign-Offerten](/wissen/webdesign-
 
 ## Was kostet deine Website bei ABUJA?
 
-Bei ABUJA bekommst du professionelles Webdesign und Entwicklung zu sehr wettbewerbsfähigen Preisen. Schick uns deine aktuelle Website oder beschreibe kurz, was deine Kundschaft online erledigen soll. Gemeinsam klären wir, welche Funktionen du zum Start brauchst und was später dazukommen kann. So erhältst du eine [Offerte für deine Website](/leistungen/webentwicklung/), die zu deinem Vorhaben passt.
+Schick uns deine aktuelle Website oder beschreibe kurz, was deine Kundschaft online erledigen soll. Gemeinsam klären wir, welche Funktionen du zum Start brauchst und was später dazukommen kann. So erhältst du eine [Offerte für deine Website](/leistungen/webentwicklung/), die zu deinem Vorhaben passt.

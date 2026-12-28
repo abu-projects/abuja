@@ -1,3 +1,4 @@
+import { projectTracking } from './project-links.mjs';
 import { escape, href } from './site.mjs';
 
 // Escape source text and render only supported Markdown elements.
@@ -13,7 +14,7 @@ const inline = (text, base) => {
     } else {
       const target = wrapped ?? plain;
       const allowed = /^(?:https:\/\/|\/(?!\/))/.test(target) && !target.includes('\\');
-      html += allowed ? `<a href="${escape(href(target, base))}">${escape(label)}</a>` : escape(label);
+      html += allowed ? `<a href="${escape(href(target, base))}"${projectTracking(target)}>${escape(label)}</a>` : escape(label);
     }
     offset = match.index + raw.length;
   }

@@ -318,7 +318,7 @@ export const services = [
     intro: 'Wir richten deinen Shop mit WooCommerce auf WordPress ein oder entwickeln einen individuellen Shop für dein Sortiment und deine Bestellabläufe.',
     landing: {
       pricing: developmentPricing('ecommerce', 'de'),
-      demo: { id: 'mode-shop', label: 'House of R-Martin auf Englisch öffnen' },
+      demo: { id: 'mode-shop', label: 'Shop-Demo von House of R-Martin öffnen' },
       cards: ['WooCommerce auf WordPress', 'Individueller Shop', 'Anbindungen'],
       benefitHeading: 'So arbeitet dein Team mit WeShop',
       benefits: [

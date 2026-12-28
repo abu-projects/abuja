@@ -2,6 +2,8 @@
 
 With 100 orders at CHF 80 each, our example comes to **CHF 295 per month** for the shop subscription and card payments. The subscription accounts for just CHF 29. Use your last monthly statement to see how the figures compare with your own store.
 
+**Monthly technical costs.** Add the base subscription, one twelfth of annual licence fees and the charges for each payment method. An extra plugin at CHF 240 a year takes the example from CHF 295 to CHF 315 a month. If your plan includes the plugin, the total stays at CHF 295.
+
 ## Work out your payment fees
 
 [Shopify Switzerland](https://www.shopify.com/ch/preise) lists Basic at CHF 29 on monthly billing, with card fees starting at 2.95% plus CHF 0.30 per payment. We assume every order qualifies for that starting rate and use the regular subscription price.

@@ -2,6 +2,8 @@
 
 Bei 100 Bestellungen zu je CHF 80 ergeben sich im folgenden Beispiel **CHF 295 pro Monat** für das Shop-Abo und die Kartenzahlungen. Davon entfallen nur CHF 29 auf das Abo. Wie viel du für den Betrieb insgesamt einplanen solltest, kannst du mit deiner letzten Monatsabrechnung prüfen.
 
+**Monatsbudget für die Technik.** Addiere die Grundgebühr, ein Zwölftel der Jahreslizenzen und die Kosten je Zahlungsart. Ein zusätzliches Plugin für CHF 240 im Jahr erhöht die CHF 295 im Beispiel auf CHF 315 pro Monat. Ist es im Abo enthalten, bleibt es bei CHF 295.
+
 ## So rechnest du die Zahlungen nach
 
 [Shopify Schweiz](https://www.shopify.com/ch/preise) nennt für Basic bei monatlicher Zahlung CHF 29 und Kartengebühren ab 2,95 % plus CHF 0.30 pro Zahlung. Wir rechnen mit diesem Einstiegstarif und nehmen an, dass jede Bestellung mit einer passenden Karte bezahlt wird. Aktionstarife lassen wir weg.
